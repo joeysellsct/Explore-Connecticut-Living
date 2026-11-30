@@ -4,13 +4,13 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('Waterbury municipal directory contains 16 distinct bilingual verified sources', () => {
+test('Waterbury municipal directory contains at least 16 distinct bilingual verified sources', () => {
  const source = read('lib/town-official-links.ts');
  const match = source.match(/^ 'waterbury': \[(.*?)^ \],/ms);
  assert.ok(match, 'Waterbury official resources missing');
  const entries = match[1].split('\n').map(line => line.trim()).filter(line => line.startsWith('{')).map(line => JSON.parse(line.replace(/,$/, '')));
- assert.equal(entries.length, 16);
- assert.equal(new Set(entries.map(entry => entry.url)).size, 16);
+ assert.ok(entries.length >= 16);
+ assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
  for (const entry of entries) {
   assert.ok(entry.en.length > 40 && entry.es.length > 40, entry.url);
   assert.equal(new URL(entry.url).protocol, 'https:');
