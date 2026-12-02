@@ -15,7 +15,23 @@ test('Southbury has at least 15 distinct bilingual town and moving resources', (
   assert.ok(entry.en.length > 35 && entry.es.length > 35);
   assert.equal(new URL(entry.url).protocol, 'https:');
  }
- assert.ok(entries.every(entry => new URL(entry.url).hostname.endsWith('southbury-ct.org')));
+ // Municipal resources coexist with explicitly approved state and federal research portals.
+ const municipalHosts = new Set(['southbury-ct.org', 'www.southbury-ct.org']);
+ const publicResources = new Set([
+  'https://msc.fema.gov/portal/home',
+  'https://www.energizect.com/rate-board/about-the-rate-board',
+  'https://broadbandmap.fcc.gov/',
+  'https://portal.ct.gov/DESPP/Division-of-State-Police/Crimes-Analysis-Unit/Crimes-Analysis-Unit',
+  'https://data.census.gov/',
+  'https://portal.ct.gov/dmv/licenses-permits-ids/change-driver-license',
+  'https://portal.ct.gov/deep/reduce-reuse-recycle/local-municipal-recycling-coordinators',
+  'https://public-edsight.ct.gov/Overview/Find-Schools',
+  'https://portal.ct.gov/sots/election-services/voter-information/voter-registration-information',
+ ]);
+ assert.ok(entries.filter(entry => municipalHosts.has(new URL(entry.url).hostname)).length >= 15);
+ for (const entry of entries) {
+  assert.ok(municipalHosts.has(new URL(entry.url).hostname) || publicResources.has(entry.url), entry.url);
+ }
  assert.ok(entries.some(entry => entry.en.includes('25.4 mills') && entry.es.includes('25,4 mills')));
  assert.ok(entries.some(entry => entry.en.includes('no municipal sewage system')));
  assert.ok(entries.some(entry => entry.en.includes('Housatonic Valley Health District')));
