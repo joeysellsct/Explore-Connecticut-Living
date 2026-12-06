@@ -1,3 +1,4 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -149,9 +150,7 @@ test('Fairfield and Westport expose official bilingual municipal resources',()=>
  const resources=read('lib/town-official-links.ts');
  const townPage=read('app/[locale]/towns/[slug]/page.tsx');
  for(const slug of ['fairfield','westport']){
-  const match=resources.match(new RegExp("'"+slug+"':\\[([\\s\\S]*?)\\],"));
-  assert.ok(match,slug+' has official resource links');
-  for(const field of ['en','es','url'])assert.equal((match[1].match(new RegExp(field+':','g'))||[]).length,3,slug+' has three bilingual '+field+' values');
+  assertResources(townOfficialLinks[slug], 12);
  }
  assert.match(resources,/gis\.vgsi\.com\/fairfieldct/);
  assert.match(resources,/westportct\.gov\/how-do-i\/access-property-information/);
@@ -178,11 +177,9 @@ test('Greenwich bilingual guide, restaurant sourcing and municipal resources',()
  assert.equal((match[1].match(/"rating":/g)||[]).length,0,'No invented ratings');
  for(const name of ['Harvest Wine Bar & Restaurant','Elm Street Oyster House','Townhouse','Miku Sushi','Mediterraneo'])
   assert.ok(match[1].includes(name),name);
- const links=resources.match(/'greenwich':\[([\s\S]*?)\],/);
- assert.ok(links,'Greenwich official resources exist');
- for(const field of ['en','es','url'])
-  assert.equal((links[1].match(new RegExp('"'+field+'":','g'))||[]).length,4,'Four bilingual '+field+' fields');
- assert.match(links[1],/greenwichct\.gov\/319\/Town-Clerk/);
+ const links=townOfficialLinks.greenwich;
+ assertResources(links, 13);
+ assert.ok(links.some(link=>/greenwichct\.gov\/319\/Town-Clerk/.test(link.url)));
 });
 
 
@@ -204,11 +201,9 @@ test('Farmington bilingual guide and official dining sources',()=>{
  assert.equal((match[1].match(/"rating":/g)||[]).length,0,'No invented ratings');
  for(const name of ['Fork & Fire','Butchers & Bakers','Piccolo Arancio','Naples Pizza','Bamboo Asian Cuisine'])
   assert.ok(match[1].includes(name),name);
- const links=resources.match(/'farmington':\[([\s\S]*?)\],/);
- assert.ok(links,'Farmington official resources exist');
- for(const field of ['en','es','url'])
-  assert.equal((links[1].match(new RegExp('"'+field+'":','g'))||[]).length,4,'Four bilingual '+field+' fields');
- assert.match(links[1],/farmington-ct\.org\/departments\/town-clerk\/land-records/);
+ const links=townOfficialLinks.farmington;
+ assertResources(links, 6);
+ assert.ok(links.some(link=>/farmington-ct\.org\/departments\/town-clerk\/land-records/.test(link.url)));
 });
 
 
@@ -229,11 +224,9 @@ test('Simsbury bilingual guide and sourced resources',()=>{
  assert.equal((dining[1].match(/"rating":/g)||[]).length,0,'No invented ratings');
  for(const name of ['Metro Bis',"Abigail's Grille & Wine Bar",'Old Well Tavern','Maple Tree Cafe','Pop Over Eatery'])
   assert.ok(dining[1].includes(name),name);
- const links=resources.match(/'simsbury':\[([\s\S]*?)\],/);
- assert.ok(links,'Simsbury official links exist');
- for(const field of ['en','es','url'])
-  assert.equal((links[1].match(new RegExp('"'+field+'":','g'))||[]).length,5,'Five bilingual '+field+' fields');
- assert.match(links[1],/simsbury-ct\.gov\/370\/Town-Clerk/);
+ const links=townOfficialLinks.simsbury;
+ assertResources(links, 10);
+ assert.ok(links.some(link=>/simsbury-ct\.gov\/370\/Town-Clerk/.test(link.url)));
 });
 
 
@@ -254,11 +247,9 @@ test('Avon bilingual guide and sourced resources',()=>{
  assert.equal((dining[1].match(/"rating":/g)||[]).length,0,'No invented ratings');
  for(const name of ['The North House','Max A Mia Ristorante','Market Place Kitchen & Bar','Max Burger','Seasons Restaurant & Tap Room'])
   assert.ok(dining[1].includes(name),name);
- const links=resources.match(/'avon':\[([\s\S]*?)\],/);
- assert.ok(links,'Avon official links exist');
- for(const field of ['en','es','url'])
-  assert.equal((links[1].match(new RegExp('"'+field+'":','g'))||[]).length,5,'Five bilingual '+field+' fields');
- assert.match(links[1],/avonct\.gov\/departments\/building\/index\.php/);
+ const links=townOfficialLinks.avon;
+ assertResources(links, 10);
+ assert.ok(links.some(link=>/avonct\.gov\/departments\/building\/index\.php/.test(link.url)));
 });
 
 
@@ -278,10 +269,9 @@ test('Canton has sourced bilingual town, restaurant and municipal guides',()=>{
   assert.equal((dining[1].match(new RegExp('"'+field+'":','g'))||[]).length,5,'Five sourced restaurant '+field+' fields');
  assert.equal((dining[1].match(/"rating":/g)||[]).length,0,'No invented restaurant ratings');
  for(const name of ['LaSalle Market & Deli','Crown & Hammer Restaurant & Pub','Mercato Italian Kitchen & Bar','American Flatbread','Saybrook Fish House'])assert.ok(dining[1].includes(name),name);
- const links=resources.match(/'canton':\s*\[([\s\S]*?)\],/);
- assert.ok(links,'Canton official resource links exist');
- for(const field of ['en','es','url'])assert.equal((links[1].match(new RegExp('"'+field+'":','g'))||[]).length,6,'Six bilingual official '+field+' fields');
- assert.match(links[1],/townofcantonct\.gov\/756\/Building-Department/);
+ const links=townOfficialLinks.canton;
+ assertResources(links, 11);
+ assert.ok(links.some(link=>/townofcantonct\.gov\/756\/Building-Department/.test(link.url)));
  const picks=read('lib/town-restaurants.ts').split('export const joeyTopPicks')[1]||'';
  assert.doesNotMatch(picks,/^\s*'canton':/m,'Canton must not appear among Joey personal picks');
 });
@@ -341,7 +331,7 @@ test('Middletown town profile, restaurants and official links are bilingual and 
  const links=read('lib/town-official-links.ts').match(/'middletown':\s*\[([\s\S]*?)\],/);
  assert.ok(links,'Middletown official resource directory exists');
  const resources=[...links[1].matchAll(/\{[^\n]+\}/g)].map(m=>JSON.parse(m[0]));
- assert.equal(resources.length,6);
+ assertResources(resources, 8);
  for(const r of resources)assert.ok(r.en && r.es && r.url.startsWith('https://'));
  const picks=source.split('export const joeyTopPicks')[1]||'';
  assert.doesNotMatch(picks,/^\s*'middletown':/m,'Do not add Middletown as a Joey personal pick');
@@ -524,3 +514,12 @@ test('Milford school and building-permit links stay bilingual and distinct',()=>
  assert.equal(new Set(urls).size,urls.length,'Milford links are not duplicated');
  assert.ok(urls.length>=21,'Milford retains its earlier verified resources');
 });
+
+function assertResources(links, expectedCount) {
+ assert.equal(links.length, expectedCount);
+ assert.equal(new Set(links.map(link=>link.url)).size, expectedCount);
+ for (const link of links) {
+  assert.ok(link.en.trim() && link.es.trim());
+  assert.equal(new URL(link.url).protocol, 'https:');
+ }
+}

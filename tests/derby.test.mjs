@@ -1,18 +1,11 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
+import { townRestaurants } from '../lib/town-restaurants.ts';
+import { townPhotography } from '../lib/town-photography.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const townArray = (path, slug) => {
-  const source = read(path);
-  const anchor = "'" + slug + "': [";
-  const start = source.indexOf(anchor);
-  assert.ok(start >= 0, 'Missing ' + slug + ' in ' + path);
-  const left = source.indexOf('[', start + anchor.length - 1);
-  const right = source.indexOf('],', left);
-  assert.ok(right > left, 'Missing closing town array in ' + path);
-  return JSON.parse(source.slice(left, right + 1).replace(/,\s*]/g, ']'));
-};
 
 test('Derby has substantive bilingual guide with accurate taxes, sewer and rail cautions', () => {
   const match = read('lib/town-highlights.ts').match(/^  'derby':(\{.*\}),$/m);
@@ -27,10 +20,10 @@ test('Derby has substantive bilingual guide with accurate taxes, sewer and rail 
   }
 });
 
-test('Derby has fifteen unique bilingual public research links', () => {
-  const links = townArray('lib/town-official-links.ts', 'derby');
-  assert.equal(links.length, 15);
-  assert.equal(new Set(links.map(x => x.url)).size, 15);
+test('Derby has thirty unique bilingual public research links', () => {
+  const links = townOfficialLinks['derby'];
+  assert.equal(links.length, 30);
+  assert.equal(new Set(links.map(x => x.url)).size, 30);
   for (const item of links) {
     assert.ok(item.en && item.es);
     assert.equal(new URL(item.url).protocol, 'https:');
@@ -41,7 +34,7 @@ test('Derby has fifteen unique bilingual public research links', () => {
 });
 
 test('Derby dining directory has five verified bilingual editorial listings', () => {
-  const items = townArray('lib/town-restaurants.ts', 'derby');
+  const items = townRestaurants['derby'];
   assert.equal(items.length, 5);
   assert.equal(new Set(items.map(x => x.name)).size, 5);
   for (const item of items) {
@@ -55,7 +48,7 @@ test('Derby dining directory has five verified bilingual editorial listings', ()
 });
 
 test('Derby photo credits preserve three distinct Commons licenses', () => {
-  const photos = townArray('lib/town-photography.ts', 'derby');
+  const photos = townPhotography['derby'];
   assert.equal(photos.length, 3);
   assert.equal(new Set(photos.map(x => x.file)).size, 3);
   for (const photo of photos) {

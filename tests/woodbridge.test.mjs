@@ -47,7 +47,7 @@ test('Woodbridge restaurant directory has five current operator-sourced bilingua
 test('Woodbridge links and restaurants use shared town template and do not add personal Top Picks', () => {
  const page = read('app/[locale]/towns/[slug]/page.tsx');
  assert.match(page, /townOfficialLinks\[slug\]/);
- assert.match(page, /townRestaurants\[slug\]\.map/);
+ assert.match(page, /restaurants\.map/);
  const picks = read('lib/town-restaurants.ts').split('export const joeyTopPicks:')[1] || '';
  assert.doesNotMatch(picks, /^\s*'woodbridge':/m);
 });

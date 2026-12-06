@@ -88,7 +88,7 @@ test('Southbury dining has five sourced bilingual listings without invented rati
   assert.ok(entries.some(entry => entry.name === name), name);
  }
  const page = read('app/[locale]/towns/[slug]/page.tsx');
- assert.match(page, /townRestaurants\[slug\]\.map/);
+ assert.match(page, /restaurants\.map/);
  const picks = source.split('export const joeyTopPicks:')[1] || '';
  assert.doesNotMatch(picks, /^\s*'southbury':/m);
 });

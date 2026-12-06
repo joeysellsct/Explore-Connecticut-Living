@@ -1,3 +1,4 @@
+import { townHighlights } from '../lib/town-highlights.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,10 +26,8 @@ test('Middlebury municipal and moving links contain at least 12 distinct bilingu
 });
 
 test('Middlebury guide contains at least four substantive English and Spanish paragraphs', () => {
- const source = read('lib/town-highlights.ts');
- const line = source.split('\n').find(item => item.trimStart().startsWith("'middlebury':{"));
- assert.ok(line, 'Middlebury town guide missing');
- const guide = JSON.parse(line.slice(line.indexOf('{')).replace(/,$/, ''));
+ const guide = townHighlights.middlebury;
+ assert.ok(guide, 'Middlebury town guide missing');
  assert.ok(guide.en.length > 2000 && guide.es.length > 2200);
  assert.ok(guide.en.split('\n\n').length >= 4);
  assert.ok(guide.es.split('\n\n').length >= 4);

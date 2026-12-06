@@ -39,7 +39,7 @@ test('Rocky Hill restaurant directory has five verified bilingual listings witho
 
 test('Rocky Hill has official moving resources and two licensed, credited local photos', () => {
   const links = townEntry('lib/town-official-links.ts', 'rocky-hill', '[', ']');
-  assert.equal((links.match(/"url":/g) || []).length, 8);
+  assert.equal((links.match(/"url":/g) || []).length, 10);
   for (const url of ['rockyhillct.gov/194/Assessor', 'rockyhillct.gov/423/Land-Records', 'rockyhillct.gov/195/Building-Department-Permits', 'ctparks.com/parks/dinosaur-state-park']) {
     assert.ok(links.includes(url), 'Missing official link ' + url);
   }

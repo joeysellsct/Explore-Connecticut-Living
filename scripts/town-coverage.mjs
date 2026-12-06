@@ -1,70 +1,39 @@
 // Development-only inventory. Counts data records, not source verification or launch readiness.
 // Run: node scripts/town-coverage.mjs
-import { readFileSync } from 'node:fs';
-const read = name => readFileSync(new URL('../lib/' + name, import.meta.url), 'utf8');
-const towns = [...read('connecticut-towns.ts').matchAll(/"name":\s*"([^"]+)",\s*"county":\s*"([^"]+)",\s*"fips":\s*"[^"]+",\s*"slug":\s*"([^"]+)"/g)]
-  .map(([, name, county, slug]) => ({ name, county, slug }));
+import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
+import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
+import { townHighlights } from '../lib/town-highlights.ts';
+import { townOfficialLinks } from '../lib/town-official-links.ts';
+import { townPhotography } from '../lib/town-photography.ts';
+import { townRestaurants } from '../lib/town-restaurants.ts';
+import { getVerifiedTownRestaurants } from '../lib/verified-town-restaurants.ts';
+
 if (towns.length !== 169) throw new Error('Expected 169 Connecticut towns, found ' + towns.length);
-function sections(file, start, end) {
-  const raw = read(file);
-  const startAt = raw.indexOf(start);
-  if (startAt < 0) throw new Error('Missing section marker ' + start + ' in ' + file);
-  const endAt = end ? raw.indexOf(end, startAt + start.length) : -1;
-  if (end && endAt < 0) throw new Error('Missing end marker ' + end + ' in ' + file);
-  const region = raw.slice(startAt, endAt < 0 ? undefined : endAt);
-  const result = new Map();
-  // Top-level town keys can be single-quoted, double-quoted or bare.
-  const keys = [...region.matchAll(/^ ['"]?([a-z][a-z0-9_-]*)['"]?:\s*(\[|\{)/gm)];
-  for (let i = 0; i < keys.length; i++) {
-    const slug = keys[i][1];
-    if (result.has(slug)) throw new Error('Duplicate town key ' + slug + ' in ' + file);
-    const from = keys[i].index + keys[i][0].length;
-    const to = i + 1 < keys.length ? keys[i + 1].index : region.length;
-    result.set(slug, region.slice(from, to));
-  }
-  return result;
-}
-const resources = sections('town-official-links.ts', 'export const townOfficialLinks');
-const restaurants = sections('town-restaurants.ts', 'export const townRestaurants', '// Personal recommendations');
-const verifiedRestaurants = sections('verified-town-restaurants.ts', 'export const verifiedTownRestaurants');
-const photos = sections('town-photography.ts', 'export const townPhotography');
-const highlights = sections('town-highlights.ts', 'export const townHighlights');
-const rates = new Set([...read('fy2027-mill-rates.ts').matchAll(/'([^']+)':\s*\d/g)].map(m => m[1]));
-// Curated restaurant research uses underscore town keys; combine both datasets
-// by business name to avoid counting overlapping entries twice.
-// Merge legacy underscore and canonical hyphen keys rather than silently ignoring one.
-// This is a source-record inventory, not proof that either set of records is verified.
-const townBlock = (map, slug) => [...new Set([slug, slug.replace(/-/g, '_')])]
-  .map(key => map.get(key) ?? '').filter(Boolean).join('\n');
-const count = (map, slug, token) => (townBlock(map, slug).match(token) ?? []).length;
-// Duplicate source URLs can trigger content regression tests even when each entry is bilingual.
-// Compare within each municipality only; the same statewide resource may legitimately serve many towns.
+
 const duplicateMunicipalUrls = slug => {
-  const urls = [...townBlock(resources, slug).matchAll(/(?:\burl\s*:|"url"\s*:)\s*["']([^"']+)["']/g)].map(m => m[1]);
   const seen = new Set();
-  return [...new Set(urls.filter(url => seen.has(url) || !seen.add(url)))];
+  const duplicates = new Set();
+  for (const {url} of townOfficialLinks[slug] ?? []) {
+    if (seen.has(url)) duplicates.add(url);
+    seen.add(url);
+  }
+  return [...duplicates];
 };
-// Identify resource entries that are not usable in both site languages. This is a
-// structural check only; it does not validate translations or the linked pages.
-const incompleteMunicipalTranslations = slug => {
-  const block = townBlock(resources, slug);
-  const entries = [...block.matchAll(/\{\s*(?:(?:["']?en["']?|["']?es["']?)\s*:)[\s\S]*?\}/g)].map(m => m[0]);
-  return entries.filter(entry => !/(?:\ben\s*:|"en"\s*:)/.test(entry) || !/(?:\bes\s*:|"es"\s*:)/.test(entry)).length;
-};
-const restaurantNames = (block) => [...(block ?? '').matchAll(/(?:\bname\s*:|"name"\s*:)\s*["']([^"']+)["']/g)].map(m => m[1].toLocaleLowerCase('en-US').replace(/[’']/g, '').trim());
+const incompleteMunicipalTranslations = slug =>
+  (townOfficialLinks[slug] ?? []).filter(link => !link.en?.trim() || !link.es?.trim()).length;
+
 const restaurantCount = slug => {
-  const keys = [slug, slug.replace(/-/g, '_')];
-  const names = keys.flatMap(key => [...restaurantNames(restaurants.get(key)), ...restaurantNames(verifiedRestaurants.get(key))]);
-  return new Set(names).size;
+  const listings = [...(townRestaurants[slug] ?? []), ...getVerifiedTownRestaurants(slug)];
+  return new Set(listings.map(({name}) => name.toLocaleLowerCase('en-US').replace(/[’']/g, '').trim())).size;
 };
-// Both quoted JSON-style and unquoted TypeScript object keys occur in the curated data.
-const rows = towns.map(t => ({
-  ...t,
-  bilingualGuide: /(?:\ben\s*:|"en"\s*:)/.test(townBlock(highlights, t.slug)) && /(?:\bes\s*:|"es"\s*:)/.test(townBlock(highlights, t.slug)),
-  municipalLinks: count(resources, t.slug, /(?:\burl\s*:|"url"\s*:)/g),
-  restaurants: restaurantCount(t.slug),
-  photos: count(photos, t.slug, /(?:\blicenseUrl\s*:|"licenseUrl"\s*:)/g),
-  fy2027BaseRate: rates.has(t.slug)
+
+const rows = towns.map(town => ({
+  ...town,
+  bilingualGuide: Boolean(townHighlights[town.slug]?.en?.trim() && townHighlights[town.slug]?.es?.trim()),
+  municipalLinks: townOfficialLinks[town.slug]?.length ?? 0,
+  restaurants: restaurantCount(town.slug),
+  photos: townPhotography[town.slug]?.length ?? 0,
+  fy2027BaseRate: Object.hasOwn(fy2027MillRates, town.slug)
 }));
 const countyOrder = ['New Haven', 'Fairfield', 'Hartford', 'Litchfield', 'Middlesex', 'New London', 'Tolland', 'Windham'];
 const priority = slug => slug === 'milford' ? 0 : slug === 'west-haven' ? 1 : 2;

@@ -354,3 +354,8 @@ export const verifiedTownRestaurants: Record<string, VerifiedRestaurant[]> = {
     { name: "The Little Rendezvous", address: "256 Pratt Street, Meriden, CT 06450", cuisineEn: "Coal-fired pizza", cuisineEs: "Pizza al horno de carbón", descriptionEn: "A Pratt Street pizzeria specializing in coal-fired pies; consult the restaurant website for current opening hours and service updates.", descriptionEs: "Pizzería de Pratt Street especializada en pizzas al horno de carbón; consulta el sitio oficial para confirmar horarios y novedades del servicio.", sourceUrl: "https://thelittlevous.com/", verifiedOn: "2026-11-15" }
   ],
 };
+
+export function getVerifiedTownRestaurants(slug: string): VerifiedRestaurant[] {
+  const legacySlug = slug === 'old-saybrook' ? 'oldSaybrook' : slug.replace(/-/g, '_');
+  return verifiedTownRestaurants[slug] ?? verifiedTownRestaurants[legacySlug] ?? [];
+}

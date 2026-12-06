@@ -1,3 +1,6 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
+import { townRestaurants } from '../lib/town-restaurants.ts';
+import { townPhotography } from '../lib/town-photography.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -20,10 +23,7 @@ test('Branford has original detailed bilingual local and moving guidance', () =>
 });
 
 test('Branford municipal resources are bilingual and point to verified official sites', () => {
-  const source = read('lib/town-official-links.ts');
-  const match = source.match(/'branford':\s*(\[[\s\S]*?\]),\n/);
-  assert.ok(match, 'Branford municipal links should exist');
-  const links = JSON.parse(match[1].replace(/^\s*\/\/.*$/gm, ''));
+  const links = townOfficialLinks.branford;
   assert.ok(links.length >= 12, 'Preserve the original 12 verified municipal resources');
   assert.equal(new Set(links.map(link => link.url)).size, links.length);
   for (const link of links) {
@@ -51,10 +51,7 @@ test('Branford additions preserve staging SEO, housing and affiliate safeguards'
 });
 
 test('Branford restaurant directory has five sourced bilingual entries without invented ratings', () => {
-  const source = read('lib/town-restaurants.ts');
-  const match = source.match(/'branford':\s*(\[[\s\S]*?\]),\n\s*(?:\/\/[^\n]*\n\s*)*'orange':/);
-  assert.ok(match, 'Branford restaurant directory should exist');
-  const restaurants = JSON.parse(match[1]);
+  const restaurants = townRestaurants.branford;
   assert.ok(restaurants.length >= 5, 'Preserve at least five verified restaurants while allowing sourced additions');
   assert.equal(new Set(restaurants.map(restaurant => restaurant.name)).size, restaurants.length);
   for (const restaurant of restaurants) {
@@ -65,10 +62,7 @@ test('Branford restaurant directory has five sourced bilingual entries without i
 });
 
 test('Branford photo licenses and attribution are recorded for two town-specific images', () => {
-  const source = read('lib/town-photography.ts');
-  const match = source.match(/'branford':\s*(\[[\s\S]*?\]),\n/);
-  assert.ok(match, 'Branford photo gallery should exist');
-  const photos = JSON.parse(match[1]);
+  const photos = townPhotography.branford;
   assert.ok(photos.length >= 2, 'Preserve both licensed Branford photographs while allowing verified additions');
   for (const photo of photos) {
     assert.ok(photo.title && photo.titleEs && photo.credit && photo.file);

@@ -1,3 +1,4 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -17,13 +18,7 @@ test('Orange has a substantive sourced English-Spanish guide', () => {
 });
 
 test('Orange maintains at least twelve distinct official bilingual property research links', () => {
-  const source = read('lib/town-official-links.ts');
-  const anchor = " 'orange': [";
-  const start = source.indexOf(anchor);
-  assert.ok(start >= 0);
-  const left = source.indexOf('[', start + anchor.length - 1);
-  const right = source.indexOf('],', left);
-  const links = JSON.parse(source.slice(left, right + 1).replace(/^\s*\/\/.*$/gm, '').replace(/,\s*]/g, ']'));
+  const links = townOfficialLinks.orange;
   assert.ok(links.length >= 12, `Expected at least 12 Orange resources, found ${links.length}`);
   assert.equal(new Set(links.map(x => x.url)).size, links.length);
   for (const link of links) {

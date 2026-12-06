@@ -1,18 +1,11 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
+import { townRestaurants } from '../lib/town-restaurants.ts';
+import { townPhotography } from '../lib/town-photography.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const arrayFor = (path, slug) => {
-  const source = read(path);
-  const anchor = "'" + slug + "':";
-  const start = source.indexOf(anchor);
-  assert.ok(start >= 0, 'Missing ' + slug + ' in ' + path);
-  const left = source.indexOf('[', start + anchor.length);
-  const right = source.indexOf('],', left);
-  assert.ok(left > start && right > left, 'Missing array in ' + path);
-  return JSON.parse(source.slice(left, right + 1));
-};
 
 test('Cheshire has detailed original bilingual town and homebuyer guidance', () => {
   const match = read('lib/town-highlights.ts').match(/^ 'cheshire':(\{.*\}),$/m);
@@ -28,13 +21,13 @@ test('Cheshire has detailed original bilingual town and homebuyer guidance', () 
 });
 
 test('Cheshire links to twelve sourced bilingual municipal and moving resources', () => {
-  const links = arrayFor('lib/town-official-links.ts', 'cheshire');
+  const links = townOfficialLinks['cheshire'];
   assert.ok(links.length >= 12, 'Cheshire must retain at least twelve official resources');
   assert.equal(new Set(links.map(x => x.url)).size, links.length, 'Official resource URLs must be unique');
   for (const x of links) {
     assert.ok(x.en && x.es && x.url);
     assert.equal(new URL(x.url).protocol, 'https:');
-    assert.ok(['cheshirect.gov', 'www.cheshirect.gov', 'cheshire.mapxpress.net', 'portal.ct.gov', 'www.census.gov', 'public-edsight.ct.gov'].includes(new URL(x.url).hostname));
+    assert.ok(['cheshirect.gov', 'www.cheshirect.gov', 'cheshire.mapxpress.net', 'portal.ct.gov', 'www.census.gov', 'public-edsight.ct.gov', 'www.211ct.org', 'www.energizect.com', 'broadbandmap.fcc.gov', 'msc.fema.gov', 'data.census.gov', 'data.ct.gov'].includes(new URL(x.url).hostname));
   }
   for (const path of ['/184/Assessor', '/258/Land-Records', '/186/Building-Department', '/208/Regulations-Permits-Forms', '/231/Sewer-Division-WPCD']) {
     assert.ok(links.some(x => x.url.includes(path)), 'Missing official resource: ' + path);
@@ -42,7 +35,7 @@ test('Cheshire links to twelve sourced bilingual municipal and moving resources'
 });
 
 test('Cheshire dining lists five sourced bilingual editorial businesses without ratings', () => {
-  const restaurants = arrayFor('lib/town-restaurants.ts', 'cheshire');
+  const restaurants = townRestaurants['cheshire'];
   assert.equal(restaurants.length, 5);
   for (const r of restaurants) {
     assert.ok(r.name && r.cuisine && r.cuisineEs && r.website && r.sourceUrl);
@@ -54,7 +47,7 @@ test('Cheshire dining lists five sourced bilingual editorial businesses without 
 });
 
 test('Cheshire photography credits two real Commons files in both languages', () => {
-  const photos = arrayFor('lib/town-photography.ts', 'cheshire');
+  const photos = townPhotography['cheshire'];
   assert.equal(photos.length, 2);
   for (const p of photos) {
     assert.ok(p.title && p.titleEs && p.credit && p.licenseUrl);

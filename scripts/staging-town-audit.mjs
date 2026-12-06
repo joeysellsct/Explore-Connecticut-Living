@@ -263,7 +263,7 @@ for (const locale of ['en', 'es']) {
     const restaurantSources = [
       ['Stonebridge Restaurant', 'https://stonebridgerestaurant.com/'],
       ['Dockside Brewery', 'https://docksidebrewery.com/contact'],
-      ['SBC Restaurant & Beer Bar', 'https://www.sbcrestaurants.com/'],
+      ['SBC Restaurant & Beer Bar', 'https://www.sbcrestaurants.com/about'],
       ['Bin 100 Restaurant', 'https://www.bin100.com/'],
       ['Gusto Trattoria', 'https://gustotrattoria.com/']
     ];

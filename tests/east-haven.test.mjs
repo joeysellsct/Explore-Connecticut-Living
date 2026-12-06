@@ -1,18 +1,11 @@
+import { townOfficialLinks } from '../lib/town-official-links.ts';
+import { townRestaurants } from '../lib/town-restaurants.ts';
+import { townPhotography } from '../lib/town-photography.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const listFor = (path, slug) => {
-  const source = read(path);
-  const anchor = "'" + slug + "':";
-  const start = source.indexOf(anchor);
-  assert.ok(start >= 0, 'Missing ' + slug + ' in ' + path);
-  const left = source.indexOf('[', start + anchor.length);
-  const right = source.indexOf('],', left);
-  assert.ok(left > start && right > left, 'Missing array in ' + path);
-  return JSON.parse(source.slice(left, right + 1).replace(/,\s*]/g, ']'));
-};
 
 test('East Haven has detailed original English and Spanish research', () => {
   const match = read('lib/town-highlights.ts').match(/^ 'east-haven':(\{.*\}),$/m);
@@ -27,14 +20,14 @@ test('East Haven has detailed original English and Spanish research', () => {
   }
 });
 
-test('East Haven offers thirteen unique official bilingual links', () => {
-  const links = listFor('lib/town-official-links.ts', 'east-haven');
-  assert.equal(links.length, 13);
-  assert.equal(new Set(links.map(x => x.url)).size, 13);
+test('East Haven offers twenty-four unique official bilingual links', () => {
+  const links = townOfficialLinks['east-haven'];
+  assert.equal(links.length, 24);
+  assert.equal(new Set(links.map(x => x.url)).size, 24);
   for (const link of links) {
     assert.ok(link.en && link.es && link.url);
     assert.equal(new URL(link.url).protocol, 'https:');
-    assert.ok(['www.easthaven-ct.gov', 'easthaven-ct.gov', 'ctparks.com', 'shorelinetrolley.org'].includes(new URL(link.url).hostname));
+    assert.ok(['www.easthaven-ct.gov', 'easthaven-ct.gov', 'ctparks.com', 'shorelinetrolley.org', 'www.211ct.org', 'data.census.gov', 'portal.ct.gov', 'www.census.gov', 'www.uinet.com', 'public-edsight.ct.gov', 'esdhd.org'].includes(new URL(link.url).hostname));
   }
   for (const suffix of ['/162/Assessor', '/196/Tax-Department', '/201/Town-Clerk', '/168/Building-Department', '/183/Planning-Zoning-Department', '/286/Permit-Parking---East-Haven-Town-Beach']) {
     assert.ok(links.some(x => x.url.includes(suffix)), 'Missing source ' + suffix);
@@ -42,7 +35,7 @@ test('East Haven offers thirteen unique official bilingual links', () => {
 });
 
 test('East Haven restaurant entries are five sourced bilingual editorial listings', () => {
-  const restaurants = listFor('lib/town-restaurants.ts', 'east-haven');
+  const restaurants = townRestaurants['east-haven'];
   assert.equal(restaurants.length, 5);
   for (const restaurant of restaurants) {
     assert.ok(restaurant.name && restaurant.cuisine && restaurant.cuisineEs && restaurant.website && restaurant.sourceUrl);
@@ -53,7 +46,7 @@ test('East Haven restaurant entries are five sourced bilingual editorial listing
 });
 
 test('East Haven photos credit three named Commons files and compatible licenses', () => {
-  const photos = listFor('lib/town-photography.ts', 'east-haven');
+  const photos = townPhotography['east-haven'];
   assert.equal(photos.length, 3);
   for (const photo of photos) {
     assert.ok(photo.title && photo.titleEs && photo.credit && photo.license && photo.licenseUrl);
@@ -69,7 +62,7 @@ test('East Haven custom layout actually renders the new town data', () => {
   assert.ok(page.includes('(townOfficialLinks[slug]||[]).map'));
   assert.ok(page.includes('(townPhotography[slug]||[]).map'));
   assert.ok(page.includes('photo.licenseUrl'));
-  assert.ok(page.includes('townRestaurants[slug].map'));
+  assert.ok(page.includes('restaurants.map'));
   assert.ok(page.includes('TownMovingResources'));
   assert.ok(read('app/[locale]/layout.tsx').includes('robots:{index:allowIndexing,follow:allowIndexing}'));
   assert.ok(read('app/robots.ts').includes("disallow:'/'"));

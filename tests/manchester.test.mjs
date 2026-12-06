@@ -38,9 +38,9 @@ test('Manchester restaurants are five bilingual source-checked listings without 
 
 test('Manchester municipal links are bilingual and use official town domains', () => {
   const text = section('lib/town-official-links.ts', '\n],');
-  assert.equal(text.split('"en"').length - 1, 7);
-  assert.equal(text.split('"es"').length - 1, 7);
-  assert.equal(text.split('"url"').length - 1, 7);
+  assert.equal(text.split('"en"').length - 1, 11);
+  assert.equal(text.split('"es"').length - 1, 11);
+  assert.equal(text.split('"url"').length - 1, 11);
   assert.equal(text.split('https://www.manchesterct.gov/').length - 1, 7);
   for (const token of ['Tax-Public-Computer', 'Land-Records', 'Building-Inspection-Division', 'Planning-and-Economic-Development']) assert.ok(text.includes(token), token);
 });

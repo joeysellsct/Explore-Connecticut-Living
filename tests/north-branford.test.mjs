@@ -1,3 +1,4 @@
+import { townHighlights } from '../lib/town-highlights.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,8 +12,8 @@ test('North Branford has bilingual property and moving resources with current so
  const end = source.indexOf('\n ],', start);
  assert.ok(end > start);
  const entries = source.slice(start, end).split('\n').map(s => s.trim()).filter(s => s.startsWith('{')).map(s => JSON.parse(s.replace(/,$/, '')));
- assert.equal(entries.length, 13);
- assert.equal(new Set(entries.map(x => x.url)).size, 12); // Engineering is intentionally linked for both sewer and streetlights.
+ assert.equal(entries.length, 21);
+ assert.equal(new Set(entries.map(x => x.url)).size, 20); // Engineering is intentionally linked for both sewer and streetlights.
  for (const item of entries) {
   assert.ok(item.en.length > 55 && item.es.length > 55, item.url);
   assert.equal(new URL(item.url).protocol, 'https:');
@@ -25,10 +26,8 @@ test('North Branford has bilingual property and moving resources with current so
 });
 
 test('North Branford town guide has four original paragraphs per language and property caveats', () => {
- const source = read('lib/town-highlights.ts');
- const line = source.split('\n').find(x => x.trimStart().startsWith("'north-branford':{"));
- assert.ok(line);
- const guide = JSON.parse(line.slice(line.indexOf('{')).replace(/,$/, ''));
+ const guide = townHighlights['north-branford'];
+ assert.ok(guide);
  assert.ok(guide.en.length > 2400 && guide.es.length > 2600);
  assert.equal(guide.en.split('\n\n').length, 4);
  assert.equal(guide.es.split('\n\n').length, 4);

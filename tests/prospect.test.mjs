@@ -1,3 +1,4 @@
+import { townHighlights } from '../lib/town-highlights.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -24,10 +25,8 @@ test('Prospect resources are bilingual, sourced and deduplicated', () => {
 });
 
 test('Prospect guide is bilingual, substantial, four paragraphs and cautious about property facts', () => {
- const source = read('lib/town-highlights.ts');
- const line = source.split('\n').find(x => x.trimStart().startsWith("'prospect': "));
- assert.ok(line);
- const guide = JSON.parse(line.slice(line.indexOf('{')).replace(/,$/, ''));
+ const guide = townHighlights['prospect'];
+ assert.ok(guide);
  assert.ok(guide.en.length >= 2400 && guide.es.length >= 2700);
  assert.equal(guide.en.split('\n\n').length, 4);
  assert.equal(guide.es.split('\n\n').length, 4);

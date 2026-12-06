@@ -1,3 +1,4 @@
+import { townHighlights } from '../lib/town-highlights.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -24,10 +25,8 @@ test('Wolcott municipal links are bilingual, unique and sourced', () => {
 });
 
 test('Wolcott has a four-paragraph English and Spanish guide with careful property claims', () => {
- const source = read('lib/town-highlights.ts');
- const line = source.split('\n').find(x => x.trimStart().startsWith("'wolcott': "));
- assert.ok(line);
- const guide = JSON.parse(line.slice(line.indexOf('{')).replace(/,$/, ''));
+ const guide = townHighlights['wolcott'];
+ assert.ok(guide);
  assert.ok(guide.en.length >= 2400 && guide.es.length >= 2600);
  assert.equal(guide.en.split('\n\n').length, 4);
  assert.equal(guide.es.split('\n\n').length, 4);
