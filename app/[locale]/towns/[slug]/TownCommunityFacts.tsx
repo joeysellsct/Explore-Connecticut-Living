@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import { townEstablished } from '../../../../lib/town-established';
 
 type Props={town:string;locale:string};
 const sources=[
@@ -13,6 +13,7 @@ export default function TownCommunityFacts({town,locale}:Props){
   <span className="towns-kicker">{es?'DATOS OFICIALES DE LA COMUNIDAD':'OFFICIAL COMMUNITY RESEARCH'}</span>
   <h2>{es?`Datos y estadísticas de ${town}`:`${town} community facts & statistics`}</h2>
   <p className="community-facts-lead">{es?'Investiga las escuelas, los delitos denunciados, la población y la demografía utilizando fuentes públicas oficiales. Los datos cambian según el año y el área geográfica.':'Research schools, reported crime, population and demographics using official public sources. Data can vary by reporting year and geographic boundaries.'}</p>
+  <p>{es ? `Año de establecimiento de ${town}: ${townEstablished[town]}.` : `Year ${town} was established: ${townEstablished[town]}.`} <a href="https://portal.ct.gov/csl/research/ct-towns-counties">{es ? 'Historia municipal en la Biblioteca Estatal de Connecticut' : 'Municipal history at the Connecticut State Library'}</a></p>
   <div className="community-facts-grid">{sources.map(item=><article key={item.id} className="community-fact-card">
    <h3>{es?item.es:item.en}</h3>
    <p>{es?item.esBody:item.enBody}</p>
