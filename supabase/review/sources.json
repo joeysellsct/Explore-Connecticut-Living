@@ -1,0 +1,14 @@
+{
+  "subdivisions": {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_gaz_cousubs_09.txt",
+    "sha256": "81076f866a603efa3beb70087a04bc83acd54aa5234a1078c9f058626aab96b4",
+    "lastModified": "Wed, 10 Sep 2025 17:30:11 GMT",
+    "checkedAt": "2026-12-17T13:40:17+00:00"
+  },
+  "planningRegions": {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_gaz_counties_09.txt",
+    "sha256": "43893555bdd30bea5724775eb9ff93633e8e977848f1d59be24d0f021a290934",
+    "lastModified": "Wed, 10 Sep 2025 17:30:11 GMT",
+    "checkedAt": "2026-12-17T13:40:17+00:00"
+  }
+}

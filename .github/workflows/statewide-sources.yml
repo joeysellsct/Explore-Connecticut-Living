@@ -38,6 +38,9 @@ jobs:
       - name: Check five government sources against the reviewed records
         if: always()
         run: python scripts/statewide-data.py
+      - name: Reconcile the Census planning-region reference files
+        if: always()
+        run: python scripts/town-reference.py --check
       - name: Preserve evidence for human review
         if: always()
         uses: actions/upload-artifact@v4
@@ -45,6 +48,7 @@ jobs:
           name: statewide-source-evidence
           path: |
             artifacts/statewide/
+            artifacts/town-reference/
             artifacts/source-watch/report.json
           retention-days: 45
           if-no-files-found: error

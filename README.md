@@ -42,6 +42,8 @@ Run `python scripts/statewide-data.py` and review the reports in `artifacts/stat
 
 Keep credentials out of Git, reports, logs and screenshots. Configure provider secrets in the appropriate environment. Review the existing Supabase migration and use `supabase/verification/verify_phase1.sql` for read-only checks on an authorized project. Have an approved owner review role grants and retention settings before using live lead or account data.
 
+The [town reference CSV](supabase/review/towns.csv) is a review candidate. Verify its Census source hashes and geography matches with `python scripts/town-reference.py --check`. This command does not connect to a database.
+
 ## Release safeguards
 
 Keep production indexing disabled until domain routing, compliance and visual approval are confirmed. Protect Equal Housing branding, licensing language, legal pages, sponsored links and compensation disclosures. The three personal selections are Zuppardi’s Apizza in West Haven, Rosso Vino in Branford and Fuoco Pizza in Cheshire. Other restaurant listings are research resources. Do not use demographics or crime counts to rank towns or steer buyers.

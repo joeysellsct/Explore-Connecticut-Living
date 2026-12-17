@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -103,4 +104,24 @@ test('Every town appears in the read-only watch and no affiliate links are probe
     assert.match(source.sha256,/^[a-f0-9]{64}$/);
     assert.equal(new URL(source.url).protocol,'https:');
   }
+});
+test('Town review CSV keeps historical and planning-region Census identifiers distinct',()=>{
+  const [header,...rows]=readFileSync('supabase/review/towns.csv','utf8').trim().split('\n');
+  assert.equal(header,'name,slug,county_id,planning_region_id,census_geoid,latitude,longitude');
+  assert.equal(rows.length,169);
+  const names=['Fairfield','Hartford','Litchfield','Middlesex','New Haven','New London','Tolland','Windham'];
+  const geoids=new Set(),seen=new Set();
+  for(const line of rows){
+    const [name,slug,county,region,geoid,lat,lon]=line.split(',');
+    const town=towns.find(t=>t.slug===slug);
+    assert.equal(town.name,name);
+    assert.equal(names[Number(county)-1],town.county);
+    assert.match(region,/^[1-9]$/);
+    assert.equal(geoid,'091'+region+'0'+town.fips.slice(-5));
+    assert.notEqual(geoid,town.fips);
+    assert.ok(Number(lat)>40.9&&Number(lat)<42.1&&Number(lon)>-73.8&&Number(lon)<-71.7);
+    geoids.add(geoid);seen.add(slug);
+  }
+  assert.equal(geoids.size,169);
+  assert.deepEqual([...seen].sort(),slugs);
 });
