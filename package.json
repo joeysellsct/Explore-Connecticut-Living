@@ -11,7 +11,8 @@
     "build:worker": "opennextjs-cloudflare build",
     "deploy:worker": "opennextjs-cloudflare deploy",
     "preview:worker": "opennextjs-cloudflare preview",
-    "prebuild:worker": "node scripts/check-town-syntax.mjs"
+    "prebuild:worker": "node scripts/check-town-syntax.mjs",
+    "postbuild:worker": "opennextjs-cloudflare populateCache local"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.12",

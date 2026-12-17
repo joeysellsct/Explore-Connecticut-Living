@@ -1,3 +1,4 @@
+import '../globals.css';
 import {isProductionOrigin} from '../../lib/indexing';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
@@ -17,10 +18,17 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  const allowIndexing=process.env.ENABLE_PRODUCTION_INDEXING==='true'&&!preview&&siteUrl.startsWith('https://')&&isProductionOrigin(siteUrl);
  return {...localizedSeo(locale,'',title,description),metadataBase:new URL(siteUrl),robots:{index:allowIndexing,follow:allowIndexing}};
 }
+// The URL segment supplies the document language at build time, so the Worker
+// can serve both locales directly from its immutable prerender cache.
+export function generateStaticParams() {
+  return ['en','es'].map(locale=>({locale}));
+}
+export const dynamicParams = false;
+
 export default async function LocaleLayout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}) {
   const {locale}=await params;
   if(!['en','es'].includes(locale))notFound();
-  return <>
+  return <html lang={locale}><body>
     <header className="brand-header">
       <Link href={`/${locale}`} className="site-logo"><span className="logo-symbol" aria-hidden="true">CT<span className="logo-dot">.</span></span><span className="logo-wordmark">EXPLORE <strong>CONNECTICUT</strong><small>LIVING</small></span></Link>
       <nav className="main-nav" aria-label={locale==='es'?'Navegación principal':'Main navigation'}><Link href={`/${locale}/towns`}>{locale==='es'?'Municipios':'Explore Towns'}</Link><Link href={`/${locale}/town-match`}>{locale==='es'?'Encuentra tu municipio':'Town Match'}</Link><Link href={`/${locale}/compare`}>{locale==='es'?'Comparar':'Compare'}</Link><details className="nav-more"><summary>{locale==='es'?'Más':'More'}</summary><div className="nav-more-menu"><Link href={`/${locale}/moving-resources`}>{locale==='es'?'Recursos de mudanza':'Moving Resources'}</Link><Link href={`/${locale}/about`}>{locale==='es'?'Conoce a Joey':'Meet Joey'}</Link></div></details><LocaleSwitcher locale={locale}/><a className="header-cta" href="mailto:JoeySellsCT@gmail.com">{locale==='es'?'Contactar':'Contact Joey'}</a></nav>
@@ -37,5 +45,5 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
         <small>{locale==='es'?'Sitio informativo y de marketing inmobiliario de Joey McVety, agente de mygoodagent LLC; no es una correduría independiente.':'Real estate information and marketing website operated by Joey McVety, an agent affiliated with mygoodagent LLC; not a separate brokerage.'}</small>
       </div>
     </footer>
-  </>;
+  </body></html>;
 }

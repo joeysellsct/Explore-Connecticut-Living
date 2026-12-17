@@ -16,12 +16,8 @@ function approvedForIndexing(request:NextRequest){
   host===production.hostname.toLowerCase();
 }
 
-// Keep the document's language in sync with the URL for assistive technology.
 export function proxy(request:NextRequest){
- const requestHeaders=new Headers(request.headers);
- const locale=request.nextUrl.pathname==='/es'||request.nextUrl.pathname.startsWith('/es/')?'es':'en';
- requestHeaders.set('x-site-locale',locale);
- const response=NextResponse.next({request:{headers:requestHeaders}});
+ const response=NextResponse.next();
  if(!approvedForIndexing(request)||/^\/(admin|auth)(\/|$)/.test(request.nextUrl.pathname))response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
  return response;
 }

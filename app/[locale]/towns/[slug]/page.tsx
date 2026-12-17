@@ -27,7 +27,8 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
  const description=candidate.length<=160?candidate:candidate.slice(0,159).replace(/\s+\S*$/,'')+'…';
  return localizedSeo(locale,`towns/${slug}`,title,description);
 }
-export function generateStaticParams(){return ['en','es'].flatMap(locale=>connecticutTowns.map(t=>({locale,slug:t.slug})));}
+export const dynamicParams = false;
+export function generateStaticParams(){return connecticutTowns.map(({slug})=>({slug}));}
 export default async function TownProfile({params}:{params:Promise<{locale:string;slug:string}>}){
   const {locale,slug}=await params;
   const town=connecticutTowns.find(t=>t.slug===slug);
