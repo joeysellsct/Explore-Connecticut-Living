@@ -1,110 +1,112 @@
-// Development-only inventory. Counts data records, not source verification or launch readiness.
-// Run: node scripts/town-coverage.mjs
-import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
-import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
-import { townHighlights } from '../lib/town-highlights.ts';
-import { townOfficialLinks } from '../lib/town-official-links.ts';
-import { townPhotography } from '../lib/town-photography.ts';
-import { townRestaurants } from '../lib/town-restaurants.ts';
-import { getVerifiedTownRestaurants } from '../lib/verified-town-restaurants.ts';
+// Deterministic inventory of what the public components can render.
+// A populated field never implies a town has passed editorial or launch review.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {connecticutTowns as towns} from '../lib/connecticut-towns.ts';
+import {fy2027MillRates} from '../lib/fy2027-mill-rates.ts';
+import {townHighlights} from '../lib/town-highlights.ts';
+import {shorelineGuides} from '../lib/shoreline-guides.ts';
+import {townOfficialLinks} from '../lib/town-official-links.ts';
+import {townPhotography} from '../lib/town-photography.ts';
+import {townRestaurants} from '../lib/town-restaurants.ts';
+import {getVerifiedTownRestaurants} from '../lib/verified-town-restaurants.ts';
+import {uiElectricTowns} from '../lib/moving-resources.ts';
+import sites from '../lib/community/municipal-sites.json' with {type:'json'};
+import census from '../lib/community/census.json' with {type:'json'};
+import schools from '../lib/community/school.json' with {type:'json'};
+import crime from '../lib/community/crime.json' with {type:'json'};
+import sources from '../lib/community-sources.json' with {type:'json'};
 
-if (towns.length !== 169) throw new Error('Expected 169 Connecticut towns, found ' + towns.length);
-
-const duplicateMunicipalUrls = slug => {
-  const seen = new Set();
-  const duplicates = new Set();
-  for (const {url} of townOfficialLinks[slug] ?? []) {
-    if (seen.has(url)) duplicates.add(url);
-    seen.add(url);
-  }
-  return [...duplicates];
-};
-const incompleteMunicipalTranslations = slug =>
-  (townOfficialLinks[slug] ?? []).filter(link => !link.en?.trim() || !link.es?.trim()).length;
-
-const restaurantCount = slug => {
-  const listings = [...(townRestaurants[slug] ?? []), ...getVerifiedTownRestaurants(slug)];
-  return new Set(listings.map(({name}) => name.toLocaleLowerCase('en-US').replace(/[’']/g, '').trim())).size;
-};
-
-const rows = towns.map(town => ({
-  ...town,
-  bilingualGuide: Boolean(townHighlights[town.slug]?.en?.trim() && townHighlights[town.slug]?.es?.trim()),
-  municipalLinks: townOfficialLinks[town.slug]?.length ?? 0,
-  restaurants: restaurantCount(town.slug),
-  photos: townPhotography[town.slug]?.length ?? 0,
-  fy2027BaseRate: Object.hasOwn(fy2027MillRates, town.slug)
-}));
-const countyOrder = ['New Haven', 'Fairfield', 'Hartford', 'Litchfield', 'Middlesex', 'New London', 'Tolland', 'Windham'];
-const priority = slug => slug === 'milford' ? 0 : slug === 'west-haven' ? 1 : 2;
-rows.sort((a,b) => countyOrder.indexOf(a.county)-countyOrder.indexOf(b.county) || priority(a.slug)-priority(b.slug) || a.name.localeCompare(b.name));
-const total = (fn) => rows.filter(fn).length;
-if (!process.argv.includes('--json')) console.log('Inventory only; presence does not establish accuracy, licensing, accessibility, or certification.');
-if (!process.argv.includes('--json')) console.log(JSON.stringify({
-  towns: rows.length, bilingualGuides: total(r=>r.bilingualGuide),
-  municipalDirectories: total(r=>r.municipalLinks>0),
-  restaurantDirectories: total(r=>r.restaurants>0),
-  restaurantDirectoriesWithFive: total(r=>r.restaurants>=5),
-  photographyCollections: total(r=>r.photos>0),
-  fy2027BaseRates: total(r=>r.fy2027BaseRate)
-}, null, 2));
-// Optional machine-readable inventory for repeatable hourly progress comparisons.
-// Counts indicate record presence only, never source validation or launch certification.
-if (process.argv.includes('--json')) {
-  const summary = {
-    towns: rows.length,
-    bilingualGuides: total(r=>r.bilingualGuide),
-    municipalDirectories: total(r=>r.municipalLinks>0),
-    restaurantDirectories: total(r=>r.restaurants>0),
-    restaurantDirectoriesWithFive: total(r=>r.restaurants>=5),
-    photographyCollections: total(r=>r.photos>0),
-    fy2027BaseRates: total(r=>r.fy2027BaseRate)
-  };
-  // Record-presence progress across the five tracked categories; not launch readiness.
-  const categoryCounts = {
-    bilingualGuide: summary.bilingualGuides,
-    municipalResources: summary.municipalDirectories,
-    restaurantsAtLeastFive: summary.restaurantDirectoriesWithFive,
-    licensedPhotoRecord: summary.photographyCollections,
-    fy2027BaseRateRecord: summary.fy2027BaseRates
-  };
-  const categoryCoveragePercent = Object.fromEntries(Object.entries(categoryCounts)
-    .map(([category, count]) => [category, Number((100 * count / towns.length).toFixed(1))]));
-  const fullyPopulatedInTrackedCategories = rows.filter(r => r.bilingualGuide && r.municipalLinks > 0 && r.restaurants >= 5 && r.photos > 0 && r.fy2027BaseRate).length;
-  // County-level counts expose uneven coverage without implying source verification.
-  const byCounty = countyOrder.map(county => {
-    const subset = rows.filter(r => r.county === county);
-    return {
-      county, towns: subset.length,
-      bilingualGuides: subset.filter(r => r.bilingualGuide).length,
-      municipalDirectories: subset.filter(r => r.municipalLinks > 0).length,
-      restaurantDirectoriesWithFive: subset.filter(r => r.restaurants >= 5).length,
-      photographyCollections: subset.filter(r => r.photos > 0).length,
-      fy2027BaseRates: subset.filter(r => r.fy2027BaseRate).length
-    };
-  });
-  const gaps = rows.map(r => ({
-    county:r.county, town:r.name, slug:r.slug,
+if(towns.length!==169||new Set(towns.map(t=>t.slug)).size!==169)throw Error('Expected 169 distinct municipalities');
+const countyOrder=['New Haven','Fairfield','Hartford','Litchfield','Middlesex','New London','Tolland','Windham'];
+const priority=slug=>slug==='milford'?0:slug==='west-haven'?1:2;
+const bilingual=g=>Boolean(g?.en?.trim()&&g?.es?.trim()&&g.en!==g.es);
+const completeCredit=p=>p.file&&p.credit&&p.license&&p.licenseUrl&&p.title&&p.titleEs;
+const diningKey=r=>r.name.toLowerCase().replace(/[’']/g,'').trim();
+const gaps=towns.map(({slug,county,name})=>{
+  const guides=[townHighlights[slug],shorelineGuides[slug]].filter(bilingual);
+  const links=townOfficialLinks[slug]??[];
+  const urls=links.map(x=>x.url);
+  const restaurantRows=[...(townRestaurants[slug]||[]),...getVerifiedTownRestaurants(slug)];
+  const dated=restaurantRows.filter(x=>x.sourceUrl&&(x.checkedOn||x.verifiedOn));
+  const restaurants=new Set(dated.map(diningKey)).size;
+  const photos=townPhotography[slug]??[];
+  const row={
+    county,town:name,slug,bilingualGuide:guides.length>0,
+    pointsOfInterest:new Set(guides.flatMap(g=>g.places).filter(Boolean)).size,
+    schoolDirectory:!!schools[slug]?.code,census:!!census[slug]?.population,
+    crimeReportingAreas:crime[slug]?.length||0,fy2027BaseRate:fy2027MillRates[slug]>0,
+    municipalSite:sites[slug]??null,municipalLinks:links.length,
+    duplicateMunicipalUrls:[...new Set(urls.filter((url,index)=>urls.indexOf(url)!==index))],
+    incompleteMunicipalTranslations:links.filter(l=>!bilingual(l)).length,
+    restaurants,operatorAndTourism:dated.filter(r=>r.website&&r.sourceUrl.startsWith('https://ctvisit.com/')).length,
+    oldestDiningCheck:dated.map(r=>r.checkedOn||r.verifiedOn).sort()[0]??null,
+    photos:photos.length,bilingualPhotoCredits:photos.filter(completeCredit).length,
+    datedPhotoChecks:photos.filter(p=>p.checkedOn&&completeCredit(p)).length,
+    electricServiceAreaUI:uiElectricTowns.has(slug),
     missing:[
-      ...(!r.bilingualGuide?['bilingual-guide']:[]),
-      ...(r.municipalLinks===0?['municipal-resources']:[]),
-      ...(r.restaurants<5?['restaurants-to-five']:[]),
-      ...(r.photos===0?['licensed-photography']:[]),
-      ...(!r.fy2027BaseRate?['verified-fy2027-base-rate']:[])
+      ...(!guides.length?['bilingual-guide']:[]),
+      ...(!guides.some(g=>g.places?.length)?['points-of-interest']:[]),
+      ...(!schools[slug]?['school-directory']:[]),...(!census[slug]?['census']:[]),
+      ...(!crime[slug]?.length?['crime']:[]),...(!fy2027MillRates[slug]?['verified-fy2027-base-rate']:[]),
+      ...(!links.length?['municipal-resources']:[]),...(!sites[slug]?['confirmed-municipal-homepage']:[]),
+      ...(restaurants<5?['restaurants-to-five']:[]),
+      ...(!photos.length?['licensed-photography']:[]),
+      ...(photos.some(p=>!completeCredit(p))?['bilingual-photo-credit']:[]),
+      ...(photos.some(p=>!p.checkedOn)?['structured-photo-review-date']:[]),
+      ...(!shorelineGuides[slug]?.checkedOn?['structured-guide-review-date']:[]),
     ],
-    restaurants:r.restaurants, municipalLinks:r.municipalLinks, photos:r.photos, duplicateMunicipalUrls:duplicateMunicipalUrls(r.slug), incompleteMunicipalTranslations:incompleteMunicipalTranslations(r.slug)
-  }));
-  // Prioritize incomplete towns in the existing county and Milford/West Haven order.
-  // This is a record-presence inventory, not evidence of source verification.
-  const priorityGaps = gaps.filter(r => r.missing.length > 0).slice(0, 25);
-  const missingByType = Object.fromEntries(
-    ['bilingual-guide','municipal-resources','restaurants-to-five','licensed-photography','verified-fy2027-base-rate']
-      .map(type => [type, gaps.filter(r => r.missing.includes(type)).length])
-  );
-  const townsWithDuplicateMunicipalUrls = gaps.filter(r => r.duplicateMunicipalUrls.length > 0).length;
-  const townsWithIncompleteMunicipalTranslations = gaps.filter(r => r.incompleteMunicipalTranslations > 0).length;
-  process.stdout.write(JSON.stringify({notice:'Inventory only. Missing means no counted record, not proof the source does not exist. Tax-rate gaps must not be filled by estimates.',summary,categoryCoveragePercent,fullyPopulatedInTrackedCategories,byCounty,missingByType,townsWithDuplicateMunicipalUrls,townsWithIncompleteMunicipalTranslations,priorityGaps,gaps},null,2)+'\n');
-  process.exit(0);
+    certified:false,
+  };
+  return row;
+}).sort((a,b)=>countyOrder.indexOf(a.county)-countyOrder.indexOf(b.county)||priority(a.slug)-priority(b.slug)||a.town.localeCompare(b.town,'en'));
+
+function totals(rows){
+  const count=fn=>rows.filter(fn).length;
+  const sum=k=>rows.reduce((n,r)=>n+r[k],0);
+  return {
+    towns:rows.length,bilingualGuides:count(r=>r.bilingualGuide),localPlaces:count(r=>r.pointsOfInterest>0),
+    schoolDirectory:count(r=>r.schoolDirectory),census:count(r=>r.census),crime:count(r=>r.crimeReportingAreas>0),
+    fy2027BaseRates:count(r=>r.fy2027BaseRate),municipalDirectories:count(r=>r.municipalLinks>0),
+    directMunicipalSites:count(r=>r.municipalSite),electricServiceAreaUI:count(r=>r.electricServiceAreaUI),
+    restaurantDirectories:count(r=>r.restaurants>0),restaurantDirectoriesWithFive:count(r=>r.restaurants>=5),
+    diningEntries:sum('restaurants'),photographyCollections:count(r=>r.photos>0),photos:sum('photos'),
+    bilingualPhotoCredits:sum('bilingualPhotoCredits'),datedPhotoChecks:sum('datedPhotoChecks'),
+    certified:count(r=>r.certified)
+  };
 }
-console.log('county,town,guide,municipal_links,restaurants,photos,fy2027_base_rate');
-for (const r of rows) console.log([r.county,r.name,+r.bilingualGuide,r.municipalLinks,r.restaurants,r.photos,+r.fy2027BaseRate].join(','));
+const summary=totals(gaps);
+const byCounty=countyOrder.map(county=>({county,...totals(gaps.filter(r=>r.county===county))}));
+const types=[...new Set(gaps.flatMap(r=>r.missing))].sort();
+const report={
+  notice:'Record coverage only. An empty missing array does not close shared review requirements. Every town remains uncertified.',
+  publicData:{census:'2020 PL 94-171 town population and housing',crime:'2025 DESPP Section 13 reporting areas',
+    school:'CSDE October 2026 directory example, not an assignment',tax:'OPM FY2027 municipal base only'},
+  sourceChecks:Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v.checkedAt])),
+  sharedResources:['bilingual moving checklist','PURA electric, gas and water contacts','DEEP sewer resources',
+    'FCC address lookup','brokerage search link','localized SEO templates and internal navigation'],
+  reviewRequiredForEveryTown:['department destinations and enrollment by address','local utility providers and service boundaries',
+    'restaurant operation and dates','photo rights, crop and bilingual captions','local prose and source dates',
+    'live bilingual SEO and links','manual accessibility and visual review','live deployment provenance'],
+  definitions:{municipalDirectories:'Includes state and federal research links. Direct municipal sites are counted separately.',
+    directMunicipalSites:'Municipal homepages that responded with an identifiable local government page at review time.',
+    electricServiceAreaUI:'Existing United Illuminating territory flag only. Other towns still have state directories.',
+    diningEntries:'Distinct names with source and date, including cafes. Operating status can change.',
+    datedPhotoChecks:'Complete bilingual photo credits with a structured check date. Historical dates in comments are excluded.'},
+  summary,byCounty,missingByType:Object.fromEntries(types.map(t=>[t,gaps.filter(r=>r.missing.includes(t)).length])),
+  townsWithDuplicateMunicipalUrls:gaps.filter(r=>r.duplicateMunicipalUrls.length).length,
+  townsWithIncompleteMunicipalTranslations:gaps.filter(r=>r.incompleteMunicipalTranslations).length,
+  priorityGaps:gaps.filter(r=>r.missing.some(m=>!m.startsWith('structured-'))).slice(0,25),
+  gaps
+};
+const target=new URL('../docs/statewide-coverage.json',import.meta.url);
+const encoded=JSON.stringify(report,null,2)+'\n';
+if(process.argv.includes('--write'))writeFileSync(target,encoded);
+if(process.argv.includes('--check')&&readFileSync(target,'utf8')!==encoded)throw Error('Refresh the inventory with node scripts/town-coverage.mjs --write');
+if(process.argv.includes('--json'))process.stdout.write(encoded);
+else {
+  console.log(report.notice,summary);
+  if(!process.argv.includes('--check')&&!process.argv.includes('--write')){
+    console.log('county,town,guide,municipal_links,restaurants,photos,fy2027_base_rate');
+    for (const r of gaps) console.log([r.county,r.town,+r.bilingualGuide,r.municipalLinks,r.restaurants,r.photos,+r.fy2027BaseRate].join(','));
+  }
+}
