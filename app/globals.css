@@ -302,3 +302,14 @@ body{background:var(--coastal-cream);color:var(--coastal-ink)}
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
+/* Do not reserve empty cells when only one or two photos have cleared review. */
+.eh-gallery-grid:has(>figure:only-child) {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: clamp(260px, 38vw, 460px);
+}
+.eh-gallery-grid:has(>figure:nth-child(2):last-child) {
+  grid-template-rows: 300px;
+}
+@media (max-width:700px) {
+  .eh-gallery-grid:has(>figure:nth-child(2):last-child) { grid-template-rows: repeat(2,250px); }
+}

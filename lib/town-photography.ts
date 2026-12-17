@@ -2,6 +2,344 @@
 // Wikimedia Commons file descriptions supply attribution and license information.
 export type TownPhoto={title:string;titleEs?:string;file:string;credit:string;license:string;licenseUrl:string;checkedOn?:string};
 export const townPhotography:Record<string,TownPhoto[]>={
+ "avon": [
+  {"title": "Lawn and ball fields at Sperry Park", "titleEs": "Césped y campos deportivos de Sperry Park", "file": "Sperry Park, Avon CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "berlin": [
+  {"title": "Entrance to the Berlin-Peck Memorial Library", "titleEs": "Entrada de la biblioteca Berlin-Peck Memorial", "file": "Berlin Peck Memorial Library, Berlin CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "bloomfield": [
+  {"title": "Black Lives Matter pavement mural at Bloomfield Town Hall", "titleEs": "Mural de Black Lives Matter sobre el pavimento junto a la alcaldía de Bloomfield", "file": "Black Lives Matter mural at Town Hall, Bloomfield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "bristol": [
+  {"title": "Steps and gardens outside Bristol Central High School", "titleEs": "Escaleras y jardines de Bristol Central High School", "file": "Bristol Central High School, Bristol CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "burlington": [
+  {"title": "Tree-lined parking area beside the Farmington River Trail", "titleEs": "Estacionamiento arbolado junto al sendero del río Farmington", "file": "Farmington River Trail parking lot, Burlington CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-granby": [
+  {"title": "Brick entrance and cupola of East Granby Public Library", "titleEs": "Entrada de ladrillo y cúpula de la biblioteca pública de East Granby", "file": "East Granby Public Library, East Granby CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-hartford": [
+  {"title": "Arched windows of the East Hartford Public Library", "titleEs": "Ventanas en arco de la biblioteca pública de East Hartford", "file": "East Hartford Public Library, East Hartford CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "enfield": [
+  {"title": "Little Free Library on Spruceland Road", "titleEs": "Pequeña biblioteca de intercambio en Spruceland Road", "file": "Little Free Library on Spruceland Road, Enfield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "farmington": [
+  {"title": "Barns at Don Tinty Family Park", "titleEs": "Graneros del parque familiar Don Tinty", "file": "Barns at Don Tinty Family Park, Farmington, CT.jpg", "credit": "Marty Aligata", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "granby": [
+  {"title": "Brick walkway to Granby Public Library", "titleEs": "Camino de ladrillo hacia la biblioteca pública de Granby", "file": "Granby Public Library, Granby CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "hartland": [
+  {"title": "Snow on the banks of Falls Brook in Tunxis State Forest", "titleEs": "Nieve a orillas de Falls Brook en el bosque estatal Tunxis", "file": "FallsBrookFalls-Hartland-CT-TunxisSF.JPG", "credit": "Morrowlong", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "marlborough": [
+  {"title": "Flagpole outside Marlborough Town Hall", "titleEs": "Mástil de la bandera frente a la alcaldía de Marlborough", "file": "Town Hall, Marlborough CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "newington": [
+  {"title": "Tree-lined sidewalk and storefronts on Main Street", "titleEs": "Acera arbolada y comercios en Main Street", "file": "Main Street, Newington CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "plainville": [
+  {"title": "Entrance to Plainville Public Library", "titleEs": "Entrada a la biblioteca pública de Plainville", "file": "Plainville, Connecticut public library.jpg", "credit": "Kenneth C. Zirkel", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "simsbury": [
+  {"title": "Shade trees in Schultz Park", "titleEs": "Árboles que dan sombra en el parque Schultz", "file": "Schultz Park, Simsbury CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "south-windsor": [
+  {"title": "Blue book exchange box in Veterans Memorial Park", "titleEs": "Caja azul de intercambio de libros en Veterans Memorial Park", "file": "Little Free Library at Veterans Memorial Park, South Windsor CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "southington": [
+  {"title": "Schoolhouse with columns in the Marion district", "titleEs": "Escuela con columnas en el distrito de Marion", "file": "1135 Marion Schoolhouse.jpg", "credit": "Sphilbrick", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "suffield": [
+  {"title": "Red book exchange box between two trees", "titleEs": "Caja roja de intercambio de libros entre dos árboles", "file": "Little Free Library, Suffield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "west-hartford": [
+  {"title": "Black birch at Westmoor Park Arboretum", "titleEs": "Abedul negro en el arboreto del parque Westmoor", "file": "Black Birch Tree at Westmoor Park, West Hartford, CT (November 2022).jpg", "credit": "Msact", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "windsor-locks": [
+  {"title": "Front drive at Windsor Locks Public Library", "titleEs": "Acceso a la biblioteca pública de Windsor Locks", "file": "Windsor Locks Public Library, Windsor Locks CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "bethlehem": [
+  {"title": "Homes and trees along Main Street South", "titleEs": "Casas y árboles a lo largo de Main Street South", "file": "Main St S, Bethlehem CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "bridgewater": [
+  {"title": "White facade of Bridgewater Town Hall", "titleEs": "Fachada blanca de la alcaldía de Bridgewater", "file": "Bridgewater Town Hall 031.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "colebrook": [
+  {"title": "Colebrook Historical Society and Museum", "titleEs": "Museo de la sociedad histórica de Colebrook", "file": "Colebrook Historical Society and Museum, Colebrook CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "goshen": [
+  {"title": "David Thompson House in the Goshen Historic District", "titleEs": "Casa de David Thompson en el distrito histórico de Goshen", "file": "GoshenHD DavidThompsonHouse 533.jpg", "credit": "Doncram", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "harwinton": [
+  {"title": "Walkway to Harwinton Public Library", "titleEs": "Camino hacia la biblioteca pública de Harwinton", "file": "Harwinton Public Library, Harwinton CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "kent": [
+  {"title": "Victorian facade and covered porch on North Main Street", "titleEs": "Fachada victoriana y porche cubierto en North Main Street", "file": "Hybrid - Late Victorian (Stick Style, Queen Anne) - Kent, CT - North Main Street (No. 67) (1).jpg", "credit": "Bmzuckerman", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "morris": [
+  {"title": "White steeple of the Congregational Church in Morris", "titleEs": "Campanario blanco de la iglesia congregacional de Morris", "file": "Congregational Church, Morris CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "new-hartford": [
+  {"title": "Brick facade of New Hartford Town Hall", "titleEs": "Fachada de ladrillo de la alcaldía de New Hartford", "file": "Town Hall, New Hartford CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "new-milford": [
+  {"title": "Boathouse at the GMS Rowing Center", "titleEs": "Cobertizo para botes del centro de remo GMS", "file": "GMS Rowing Center 042.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "norfolk": [
+  {"title": "Steep gable and shutters on North Street", "titleEs": "Tejado a dos aguas y contraventanas en North Street", "file": "Gothic Revival - Norfolk, CT - 30 North Street (1).jpg", "credit": "Bmzuckerman", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "north-canaan": [
+  {"title": "Shops at a Main Street intersection", "titleEs": "Comercios en una intersección de Main Street", "file": "Main Street, North Canaan CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "plymouth": [
+  {"title": "Autumn trees along Hancock Brook Lake", "titleEs": "Árboles en otoño junto al lago Hancock Brook", "file": "Hancock Brook Lake in Plymouth CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "roxbury": [
+  {"title": "View through the trees toward Roxbury Falls on the Shepaug River", "titleEs": "Vista entre los árboles de las cascadas de Roxbury en el río Shepaug", "file": "Roxbury Falls 073.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "salisbury": [
+  {"title": "Stone clock tower of Scoville Memorial Library", "titleEs": "Torre de piedra con reloj de la biblioteca Scoville Memorial", "file": "Scoville Memorial Library, Salisbury CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "thomaston": [
+  {"title": "Brick exterior of Thomaston Public Library", "titleEs": "Fachada de ladrillo de la biblioteca pública de Thomaston", "file": "Thomaston Public Library, Thomaston CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "torrington": [
+  {"title": "Baseball diamond and bleachers at Fuessenich Park", "titleEs": "Campo de béisbol y gradas del parque Fuessenich", "file": "FuessenichPark2014.jpg", "credit": "Kithira", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "warren": [
+  {"title": "White steeple of Warren Congregational Church", "titleEs": "Campanario blanco de la iglesia congregacional de Warren", "file": "Warren Congregational Church, Warren CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "washington": [
+  {"title": "Deck of the Hauser footbridge over the Shepaug River", "titleEs": "Pasarela del puente peatonal Hauser sobre el río Shepaug", "file": "Hauser footbridge 035.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "watertown": [
+  {"title": "View across wooded hills from Black Rock State Park", "titleEs": "Vista de colinas boscosas desde el parque estatal Black Rock", "file": "Black rock panorama.jpg", "credit": "Wmurph04", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "woodbury": [
+  {"title": "Columned entrance of Woodbury’s Old Town Hall", "titleEs": "Entrada con columnas de la antigua alcaldía de Woodbury", "file": "Greek Revival - Woodbury, CT - Woodbury Old Town Hall (1).jpg", "credit": "Bmzuckerman", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "chester": [
+  {"title": "Storefronts along Main Street in Chester", "titleEs": "Tiendas de Main Street en Chester", "file": "Main Street, Chester CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "cromwell": [
+  {"title": "Brick corner building on Main Street in Cromwell", "titleEs": "Edificio de ladrillo en una esquina de Main Street en Cromwell", "file": "Main Street, Cromwell CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "deep-river": [
+  {"title": "Fountain outside Deep River Town Hall", "titleEs": "Fuente frente a la alcaldía de Deep River", "file": "Town Hall, Deep River CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "durham": [
+  {"title": "White columned facade of Durham Town Hall", "titleEs": "Fachada blanca con columnas de la alcaldía de Durham", "file": "Town Hall, Durham CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-haddam": [
+  {"title": "Pavilion overlooking Lake Hayward", "titleEs": "Pabellón con vista al lago Hayward", "file": "Lake Hayward pavilion, East Haddam CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-hampton": [
+  {"title": "Spring blossoms outside East Hampton Public Library", "titleEs": "Flores de primavera frente a la biblioteca pública de East Hampton", "file": "East Hampton Public Library, East Hampton CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "essex": [
+  {"title": "View down Main Street in Essex", "titleEs": "Vista de Main Street en Essex", "file": "Downtown Essex.jpg", "credit": "AirportExpert", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "haddam": [
+  {"title": "Front steps of Brainerd Memorial Library", "titleEs": "Escalinata de la biblioteca Brainerd Memorial", "file": "Brainerd Memorial Library, Haddam CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "killingworth": [
+  {"title": "Entrance to Maloney Lodge at Deer Lake Camp", "titleEs": "Entrada de Maloney Lodge en el campamento Deer Lake", "file": "Maloney Lodge.jpg", "credit": "Authority1066", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "old-saybrook": [
+  {"title": "Wooden bridge pilings along the former Fenwick Branch railway", "titleEs": "Pilotes de madera junto al antiguo ramal ferroviario de Fenwick", "file": "Bridge remains along Fenwick Branch causeway, December 2016.JPG", "credit": "Pi.1415926535", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "portland": [
+  {"title": "Brownstone quarry and Arrigoni Bridge in Portland", "titleEs": "Cantera de arenisca y puente Arrigoni en Portland", "file": "Brownstone quarry and Arrigoni Bridge, 2022-4-15.jpg", "credit": "Artsistra", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "westbrook": [
+  {"title": "View east along Trolley Way", "titleEs": "Vista hacia el este por Trolley Way", "file": "Trolley Road, Westbrook, CT.JPG", "credit": "Pi.1415926535", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "bozrah": [
+  {"title": "Wooded entrance to Hopemead State Park", "titleEs": "Entrada arbolada del parque estatal Hopemead", "file": "Hopemead State Park entrance, Bozrah CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "colchester": [
+  {"title": "Red corner building on Main Street in Colchester", "titleEs": "Edificio rojo en una esquina de Main Street en Colchester", "file": "Main Street, Colchester CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-lyme": [
+  {"title": "Bride Brook marsh at Rocky Neck State Park", "titleEs": "Marisma de Bride Brook en el parque estatal Rocky Neck", "file": "Bride Brook Marsh Rocky Neck SP East Lyme CT 2012 Patrick J. Lynch CC-BY.jpg", "credit": "Patrick.lynch", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "franklin": [
+  {"title": "Snow outside Franklin Town Hall", "titleEs": "Nieve frente a la alcaldía de Franklin", "file": "Town Hall, Franklin CT.JPG", "credit": "John Phelan", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "griswold": [
+  {"title": "Public beach at Hopeville Pond State Park", "titleEs": "Playa pública del parque estatal Hopeville Pond", "file": "Hopeville Pond State Park.jpg", "credit": "Morrowlong", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "groton": [
+  {"title": "Chrome facade of Norm’s Diner on Bridge Street", "titleEs": "Fachada cromada de Norm’s Diner en Bridge Street", "file": "Norm's Diner, Groton, Connecticut.jpg", "credit": "Kenneth C. Zirkel", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "lebanon": [
+  {"title": "Veterans memorial in Trumbull Park", "titleEs": "Monumento a los veteranos en el parque Trumbull", "file": "Space Force at the Veterans Memorial in Trumbull Park, Lebanon CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "lisbon": [
+  {"title": "Railway arch over Kinsman Hill Road Extension", "titleEs": "Arco ferroviario sobre Kinsman Hill Road Extension", "file": "Arch bridge over Kinsman Hill Road Extension, December 2025.jpg", "credit": "Pi.1415926535", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "lyme": [
+  {"title": "Waterfall on the Eightmile River", "titleEs": "Cascada del río Eightmile", "file": "MMDA-Photos - 2014-02-22 - Waterfall, Lyme CT.jpg", "credit": "MMDA-Photos", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "north-stonington": [
+  {"title": "Stone trolley bridge in North Stonington", "titleEs": "Puente de piedra del antiguo tranvía en North Stonington", "file": "N&W bridge at Wheeler 1.JPG", "credit": "Pi.1415926535", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "old-lyme": [
+  {"title": "Shore of Rogers Lake at Hains Park", "titleEs": "Orilla del lago Rogers en el parque Hains", "file": "Hains Park, Rogers Lake - Old Lyme CT.jpg", "credit": "MitchQWarren", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "preston": [
+  {"title": "Preston Town Hall and its entrance", "titleEs": "Alcaldía de Preston y su entrada", "file": "Preston Town Hall, Preston CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "salem": [
+  {"title": "Garage bays at Gardner Lake Volunteer Fire Company", "titleEs": "Cocheras del cuartel de bomberos voluntarios de Gardner Lake", "file": "Gardner Lake Volunteer Fire Company, Salem CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "sprague": [
+  {"title": "Pasture seen through a gate at Mukluk Preserve", "titleEs": "Pastizal visto desde una cerca de la reserva Mukluk", "file": "A view of pastures from Mukluk Preserve in Sprague.jpg", "credit": "Colleen Caulfield", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "waterford": [
+  {"title": "Entrance drive at Waterford Public Library", "titleEs": "Vía de acceso a la biblioteca pública de Waterford", "file": "Waterford Public Library, Waterford, Connecticut, December 2023.jpg", "credit": "Pi.1415926535", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "andover": [
+  {"title": "Brick facade of Burnap Skinner Memorial Library", "titleEs": "Fachada de ladrillo de la biblioteca Burnap Skinner Memorial", "file": "Burnap Skinner Memorial Library, Andover CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "bolton": [
+  {"title": "Bentley Memorial Library with trees in autumn", "titleEs": "Biblioteca Bentley Memorial con árboles en otoño", "file": "Bentley Memorial Library, Bolton CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "columbia": [
+  {"title": "Air Line State Park Trail beside a small wooden building", "titleEs": "Sendero del parque estatal Air Line junto a una pequeña construcción de madera", "file": "Air Line State Park Trail, Columbia CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "coventry": [
+  {"title": "Bridge on the Hop River State Park Trail", "titleEs": "Puente en el sendero del parque estatal Hop River", "file": "Hop River State Park Trail bridge, Coventry CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "ellington": [
+  {"title": "Pavilion at Robert Tedford Memorial Park", "titleEs": "Pabellón del parque Robert Tedford Memorial", "file": "Robert Tedford Memorial Park pavilion, Ellington CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "hebron": [
+  {"title": "Wooded stretch of the Air Line State Park Trail", "titleEs": "Tramo arbolado del sendero del parque estatal Air Line", "file": "Air Line State Park Trail 7, Hebron CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "mansfield": [
+  {"title": "Front entrance of Mansfield Public Library", "titleEs": "Entrada principal de la biblioteca pública de Mansfield", "file": "Mansfield Public Library, Mansfield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "somers": [
+  {"title": "Hurds Lake Dam and the adjoining shore", "titleEs": "Presa del lago Hurds y su orilla", "file": "Hurds Lake Dam, Somers CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "tolland": [
+  {"title": "Pediment above the entrance to Tolland Public Library", "titleEs": "Frontón sobre la entrada a la biblioteca pública de Tolland", "file": "Tolland Public Library Connecticut.jpg", "credit": "Topshelver", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "union": [
+  {"title": "Columns at the entrance to Union Free Public Library", "titleEs": "Columnas de la entrada de la biblioteca pública de Union", "file": "Union Free Public Library, Union CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "vernon": [
+  {"title": "Hop River State Park Trail through the woods", "titleEs": "Sendero del parque estatal Hop River entre árboles", "file": "Hop River State Park Trail 3 MI, Vernon CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "willington": [
+  {"title": "Windows and brickwork of Willington Public Library", "titleEs": "Ventanas y fachada de ladrillo de la biblioteca pública de Willington", "file": "Willington Public Library, Willington CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "ashford": [
+  {"title": "Lake Chaffee Hall beside a wooded road", "titleEs": "Lake Chaffee Hall junto a un camino arbolado", "file": "Lake Chaffee Hall, Ashford CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "brooklyn": [
+  {"title": "Brooklyn Historical Society Museum in winter", "titleEs": "Museo de la sociedad histórica de Brooklyn en invierno", "file": "Brooklyn Historical Society Museum, Brooklyn CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "canterbury": [
+  {"title": "Butts Bridge Road crossing the Quinebaug River in autumn", "titleEs": "Puente de Butts Bridge Road sobre el río Quinebaug en otoño", "file": "Butts Bridge Over Quinebaug River, Canterbury, CT.JPG", "credit": "Cathy Cline", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "chaplin": [
+  {"title": "Autumn trees at Chaplin Public Library", "titleEs": "Árboles en otoño frente a la biblioteca pública de Chaplin", "file": "Chaplin Public Library, Chaplin CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "eastford": [
+  {"title": "White columns of Eastford Public Library", "titleEs": "Columnas blancas de la biblioteca pública de Eastford", "file": "Eastford Public Library, Eastford CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "hampton": [
+  {"title": "Fletcher Memorial Library and lawn", "titleEs": "Biblioteca Fletcher Memorial y su jardín", "file": "Fletcher Memorial Library, Hampton CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "hartford": [
+  {"title": "Winter skyline of downtown Hartford", "titleEs": "Vista del centro de Hartford en invierno", "file": "Hartford, Connecticut skyline winter.jpg", "credit": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "windsor": [
+  {"title": "Tree-lined banks of Great Pond", "titleEs": "Orillas arboladas de Great Pond", "file": "Great Pond, Windsor CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "barkhamsted": [
+  {"title": "Lake McDonough from the Tunxis Trail overlook", "titleEs": "Lago McDonough desde el mirador del sendero Tunxis", "file": "LakeMcdonoughFromTunxisTrail.jpg", "credit": "Morrowlong", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "cornwall": [
+  {"title": "Tree-lined approach to House VI in Cornwall", "titleEs": "Acceso arbolado a la Casa VI en Cornwall", "file": "House VI 023.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "sharon": [
+  {"title": "Brick facade of the Ebenezer Gay House", "titleEs": "Fachada de ladrillo de la casa de Ebenezer Gay", "file": "SharonCT EbenezerGayHouse.jpg", "credit": "Doug Kerr", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "checkedOn": "2026-12-17"},
+ ],
+ "winchester": [
+  {"title": "Gazebo on a lawn in Winchester", "titleEs": "Glorieta en un jardín de Winchester", "file": "Gazebo, Winchester CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "clinton": [
+  {"title": "Round window and gable at the Church of the Holy Advent", "titleEs": "Ventana circular y frontón de la iglesia del Santo Adviento", "file": "Clinton, Connecticut.jpg", "credit": "Doug Kerr", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "checkedOn": "2026-12-17"},
+ ],
+ "middlefield": [
+  {"title": "Autumn shoreline of Black Pond", "titleEs": "Orilla de Black Pond en otoño", "file": "Black Pond, Middlefield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "ledyard": [
+  {"title": "Geer Hill School beside a wooded slope", "titleEs": "Escuela Geer Hill junto a una ladera boscosa", "file": "Geer Hill School, Ledyard CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "norwich": [
+  {"title": "Night lights reflected in Norwich Harbor", "titleEs": "Luces nocturnas reflejadas en el puerto de Norwich", "file": "Norwich CT harbor at night.jpg", "credit": "Bobphoenix", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "killingly": [
+  {"title": "Entrance to Killingly High School", "titleEs": "Entrada de Killingly High School", "file": "Killingly High School, Killingly CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "plainfield": [
+  {"title": "White siding and cupola of Plainfield Town Hall", "titleEs": "Revestimiento blanco y cúpula de la alcaldía de Plainfield", "file": "Town Hall, Plainfield CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "pomfret": [
+  {"title": "Front garden at Pomfret Public Library", "titleEs": "Jardín de la entrada de la biblioteca pública de Pomfret", "file": "Pomfret Public Library, Pomfret CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "putnam": [
+  {"title": "Air Line State Park Trail beside a rock cut", "titleEs": "Sendero del parque estatal Air Line junto a un corte en la roca", "file": "Air Line State Park Trail cut, Putnam CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "scotland": [
+  {"title": "Scotland Town Hall in the snow", "titleEs": "Alcaldía de Scotland bajo la nieve", "file": "ScotlandCT Town Hall.jpg", "credit": "JJBers", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "sterling": [
+  {"title": "Small book exchange box beside picnic tables", "titleEs": "Caja de intercambio de libros junto a unas mesas de pícnic", "file": "Little Free Library, Sterling CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "thompson": [
+  {"title": "White facade of East Thompson Baptist Church", "titleEs": "Fachada blanca de la iglesia bautista de East Thompson", "file": "East Thompson Baptist Church, Thompson CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "windham": [
+  {"title": "Mile marker along the wooded Air Line State Park Trail", "titleEs": "Poste de millaje en el sendero arbolado del parque estatal Air Line", "file": "Air Line State Park Trail milepost, Windham CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "woodstock": [
+  {"title": "Footbridge over the Lake Bungee Dam spillway", "titleEs": "Pasarela sobre el aliviadero de la presa del lago Bungee", "file": "Footbridge over Lake Bungee Dam spillway, Woodstock CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "canaan": [
+  {"title": "Aerial view of Falls Village in the town of Canaan", "titleEs": "Vista aérea de Falls Village en el municipio de Canaan", "file": "Falls Village, Connecticut.jpg", "credit": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "litchfield": [
+  {"title": "Museum exhibits at the White Memorial Conservation Center", "titleEs": "Exhibiciones del museo del centro de conservación White Memorial", "file": "WMCC2.JPG", "credit": "Jared Franklin", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "new-london": [
+  {"title": "Aerial view of New London and the waterfront in 2025", "titleEs": "Vista aérea de New London y su ribera en 2025", "file": "Aerial view of New London, Connecticut.jpg", "credit": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "montville": [
+  {"title": "Steeple and columns of Apostolic Lighthouse Church in Uncasville", "titleEs": "Campanario y columnas de la iglesia Apostolic Lighthouse en Uncasville", "file": "Apostolic Lighthouse UPC of Montville.jpg", "credit": "Farragutful", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "east-windsor": [
+  {"title": "Red facade of the Broad Brook Opera House", "titleEs": "Fachada roja del teatro de la ópera de Broad Brook", "file": "Broad Brook Opera House, Broad Brook CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+  {"title": "Autumn lawn at East Windsor Town Park in Broad Brook", "titleEs": "Césped en otoño en el parque municipal de East Windsor en Broad Brook", "file": "East Windsor Town Park, Broad Brook CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "new-britain": [
+  {"title": "Stanley Black & Decker headquarters in New Britain", "titleEs": "Sede de Stanley Black & Decker en New Britain", "file": "Stanley Black & Decker HQ.jpg", "credit": "Leefisher91", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "voluntown": [
+  {"title": "Steeple of Voluntown Baptist Church", "titleEs": "Campanario de la iglesia bautista de Voluntown", "file": "Voluntown Baptist Church, Voluntown CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "stafford": [
+  {"title": "Autumn foliage along Riverside Pond", "titleEs": "Follaje otoñal junto a Riverside Pond", "file": "Riverside Pond, Stafford CT.jpg", "credit": "John Phelan", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+ ],
+
  "brookfield": [
   {"title": "Bandstand beside the lawn", "titleEs": "Quiosco de música junto al césped", "file": "Brookfield Bandstand.jpg", "credit": "AirportExpert", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
   {"title": "Stone wall and gardens at the Brookfield Nature Center", "titleEs": "Muro de piedra y jardines del centro de naturaleza de Brookfield", "file": "Brookfield Nature Center Stone Wall & Garden.jpg", "credit": "AirportExpert", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
@@ -373,16 +711,16 @@ export const townPhotography:Record<string,TownPhoto[]>={
   }
 ],
  // Wethersfield photos, location, creators and CC licenses verified on Wikimedia Commons file pages 2026-10-23.
- 'wethersfield':[{"title":"Main Street in historic Wethersfield","file":"Main Street, Wethersfield, Connecticut (54572267045).jpg","credit":"Ethan Long","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"Historic Wethersfield Cove Warehouse","file":"Wethersfield Cove Warehouse (54571935481).jpg","credit":"Ethan Long","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}],
+ 'wethersfield':[{"title":"Main Street in historic Wethersfield","titleEs":"Main Street en el centro histórico de Wethersfield","file":"Main Street, Wethersfield, Connecticut (54572267045).jpg","credit":"Ethan Long","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},{"title":"Historic Wethersfield Cove Warehouse","titleEs":"Antiguo almacén de Wethersfield Cove","file":"Wethersfield Cove Warehouse (54571935481).jpg","credit":"Ethan Long","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}],
  // Middletown photo locations, creators and CC BY-SA 3.0 licenses verified 2026-10-23 on Wikimedia Commons file pages.
  'middletown':[
-  {"title":"Main Street Historic District in downtown Middletown","file":"Downtown Middletown, CT.jpg","credit":"Daniel Case","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
-  {"title":"Patricelli '92 Theater on the Wesleyan University campus","file":"Wesleyan University Middletown CT.jpg","credit":"Steadyjohn","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  {"title":"Main Street Historic District in downtown Middletown","titleEs":"Distrito histórico de Main Street en el centro de Middletown","file":"Downtown Middletown, CT.jpg","credit":"Daniel Case","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  {"title":"Patricelli '92 Theater on the Wesleyan University campus","titleEs":"Teatro Patricelli ’92 en el campus de la Universidad Wesleyan","file":"Wesleyan University Middletown CT.jpg","credit":"Steadyjohn","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
  // Canton locations, creators and CC BY-SA 4.0 licenses verified 2026-10-23 on Wikimedia Commons file description pages.
  'canton':[
-  {"title":"Farmington River Trail bridge in Collinsville","file":"Farmington River Trail bridge over the Farmington River, Collinsville CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  {"title":"Canton Historical Museum in Collinsville","file":"Canton Historical Museum, Canton CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"title":"Farmington River Trail bridge in Collinsville","titleEs":"Puente del sendero del río Farmington en Collinsville","file":"Farmington River Trail bridge over the Farmington River, Collinsville CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"title":"Canton Historical Museum in Collinsville","titleEs":"Museo histórico de Canton en Collinsville","file":"Canton Historical Museum, Canton CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
  // Cheshire Commons file identities, photographer, location and licenses rechecked 2026-10-24: https://commons.wikimedia.org/wiki/File:Farmington_Canal_Heritage_Trail,_West_Cheshire_CT.jpg ; https://commons.wikimedia.org/wiki/File:Farmington_canal_lock_12.jpg. Verify live delivery and displayed attribution before launch.
  'cheshire': [
@@ -411,8 +749,8 @@ export const townPhotography:Record<string,TownPhoto[]>={
   {"title":"Beach at Silver Sands State Park in Milford (photographed April 2017)","titleEs":"Playa del parque estatal Silver Sands en Milford (fotografía de abril de 2017)","file":"Silver Sands State Park (21029).jpg","credit":"Rhododendrites","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
  'stonington':[
-  {title:'Stonington Harbor Lighthouse',file:'Stonington Harbor Lighthouse 2007.jpg',credit:'Kenneth C. Zirkel',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
-  {title:'Stonington Harbor Lighthouse, side view',file:'Stonington Harbor Lighthouse 2007 side view.jpg',credit:'Kenneth C. Zirkel',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}
+  {title:'Stonington Harbor Lighthouse',"titleEs":"Faro del puerto de Stonington",file:'Stonington Harbor Lighthouse 2007.jpg',credit:'Kenneth C. Zirkel',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+  {title:'Stonington Harbor Lighthouse, side view',"titleEs":"Vista lateral del faro del puerto de Stonington",file:'Stonington Harbor Lighthouse 2007 side view.jpg',credit:'Kenneth C. Zirkel',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}
  ],
  'new-haven':[
   {title:'Five Mile Point Light at Lighthouse Point Park',titleEs:'Faro Five Mile Point en Lighthouse Point Park',file:'Five Mile Point Light, New Haven, Connecticut.jpg',credit:'Christian David',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
