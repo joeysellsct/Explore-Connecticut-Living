@@ -29,7 +29,9 @@ function validAnswers(answers:unknown) {
 export async function POST(req:NextRequest){
  try {
  const origin=req.headers.get('origin');
- if(origin && origin!==req.nextUrl.origin)return NextResponse.json({error:'Forbidden'},{status:403});
+ // NextURL normalizes 127.0.0.1 to localhost. Keep the actual HTTP host and port.
+ const sameOrigin=req.nextUrl.protocol+'//'+(req.headers.get('host')||req.nextUrl.host);
+ if(origin && origin!==sameOrigin)return NextResponse.json({error:'Forbidden'},{status:403});
  if(req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json'){
    return NextResponse.json({error:'Expected JSON'},{status:415});
  }
