@@ -33,13 +33,43 @@ jobs:
         with:
           node-version: '24'
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - name: Validate TypeScript and dependency advisories
+        run: |
+          npm run lint
+          npm audit --audit-level=high
       - name: Build Next.js for Cloudflare Workers
         run: npm run build:worker
         env:
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_SUPABASE_URL: https://rhjihnpplgeccowimqxj.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Check Worker packaging without deploying
+        run: npx --no-install wrangler deploy --dry-run --outdir artifacts/worker-dry
+      - name: Exercise the current build separately from deployed staging
+        shell: bash
+        env:
+          TEST_ORIGIN: http://127.0.0.1:3100
+        run: |
+          set -euo pipefail
+          npx --no-install playwright install --with-deps chromium
+          node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3100 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --silent --show-error --fail --retry 12 --retry-connrefused --retry-delay 1 "$TEST_ORIGIN/api/health"
+          node scripts/local-boundaries.mjs
+          node scripts/audit-routes.mjs
+          node scripts/browser-qa.mjs
+      - name: Preserve local route and accessibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site-qa
+          path: |
+            artifacts/routes-local.json
+            artifacts/browser-qa.json
+          if-no-files-found: warn
 
   staging-smoke:
     # Formal town certification requires staging checks to pass, not merely run.
@@ -130,6 +160,7 @@ jobs:
               report.workerVersionId = payload.workerVersionId;
               report.workerVersionTag = payload.workerVersionTag ?? null;
               report.workerVersionCreatedAt = payload.workerVersionCreatedAt ?? null;
+              report.reportedBuildCommit = /^[a-f0-9]{40}$/.test(payload.buildCommit) ? payload.buildCommit : null;
             } else {
               report.reason = String(payload.reason || 'Version metadata absent or unexpected response').slice(0, 200);
             }
@@ -167,7 +198,7 @@ jobs:
           node-version: '22'
       - name: Install browser audit tools
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright @axe-core/playwright
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Audit live Milford and West Haven EN/ES desktop and mobile rendering
         shell: bash
