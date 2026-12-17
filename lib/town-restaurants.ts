@@ -3,6 +3,7 @@
 // Review scores are optional snapshots: always include source and checkedOn if used.
 export type TownRestaurant = {
  name:string;
+ address?:string;
  cuisine?:string;
  cuisineEs?:string;
  website?:string;
@@ -12,6 +13,273 @@ export type TownRestaurant = {
  checkedOn:string;
 };
 export const townRestaurants:Record<string,TownRestaurant[]> = {
+ // December 2026. CTvisit restaurant records paired with business pages.
+ // Address is shown only for street matches. Sherman uses its own operator page.
+ 'sherman': [
+  {"name": "American Pie Company", "cuisine": "Bakery and restaurant at the junction of Routes 37 and 39", "cuisineEs": "Panadería y restaurante en el cruce de las rutas 37 y 39", "sourceUrl": "https://www.americanpiecompany.com/home.html", "checkedOn": "2026-12-17"},
+ ],
+ 'berlin': [
+  {"name": "Sliders Grill & Bar (Berlin)", "sourceUrl": "https://ctvisit.com/listings/sliders-grill-bar-berlin", "website": "https://www.sliderssportsbar.com", "checkedOn": "2026-12-17"},
+  {"name": "Blue Lobster Seafood", "address": "376 Berlin Turnpike", "sourceUrl": "https://ctvisit.com/listings/blue-lobster-seafood", "website": "https://bluelobsterseafood.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'bloomfield': [
+  {"name": "Naatiya", "address": "8 Mountain Ave.", "sourceUrl": "https://ctvisit.com/listings/naatiya", "website": "https://www.naatiyarestaurant.com", "checkedOn": "2026-12-17"},
+  {"name": "Republic Gastropub", "address": "39 Jerome Ave.", "sourceUrl": "https://ctvisit.com/listings/republic", "website": "https://republicct.com/republic-in-bloomfield/", "checkedOn": "2026-12-17"},
+  {"name": "Ginza Japanese Cuisine (Bloomfield)", "sourceUrl": "https://ctvisit.com/listings/ginza-japanese-cuisine", "website": "https://www.ginzabf.com/", "checkedOn": "2026-12-17"},
+  {"name": "Carbone's Kitchen", "address": "6 Wintonbury Mall", "sourceUrl": "https://ctvisit.com/listings/carbones-kitchen", "website": "https://carboneskitchen.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'bristol': [
+  {"name": "Pure Foods", "sourceUrl": "https://ctvisit.com/listings/pure-foods-0", "website": "https://www.purefoodsbristol.com", "checkedOn": "2026-12-17"},
+  {"name": "Latin Cravings", "address": "375 N Main Street", "sourceUrl": "https://ctvisit.com/listings/latin-cravings", "website": "https://latincravings.restaurants-us.com", "checkedOn": "2026-12-17"},
+ ],
+ 'east-granby': [
+  {"name": "J & G Restaurant", "sourceUrl": "https://ctvisit.com/listings/j-g-restaurant", "website": "https://jgrestaurant.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'east-hartford': [
+  {"name": "Mickey's Oceanic Grill", "address": "119 Pitkin St.", "sourceUrl": "https://ctvisit.com/listings/mickeys-oceanic-grill", "website": "https://www.mickeysoceanicgrill.com/", "checkedOn": "2026-12-17"},
+  {"name": "Triple A Diner", "address": "1209 Main St.", "sourceUrl": "https://ctvisit.com/listings/triple-diner-restaurant", "website": "https://www.tripleadiner.com/", "checkedOn": "2026-12-17"},
+  {"name": "Al Fresco's", "address": "1111 Burnside Ave.", "sourceUrl": "https://ctvisit.com/listings/al-frescos", "website": "https://www.alfrescosrestaurant.com", "checkedOn": "2026-12-17"},
+  {"name": "Margarita's Mexican", "sourceUrl": "https://ctvisit.com/listings/margaritas-mexican", "website": "https://www.margs.com", "checkedOn": "2026-12-17"},
+ ],
+ 'east-windsor': [
+  {"name": "Maine Fish Market", "address": "60 Bridge St.", "sourceUrl": "https://ctvisit.com/listings/maine-fish-market", "website": "https://www.mainefishmarket.com", "checkedOn": "2026-12-17"},
+  {"name": "Sofia's Restaurant", "address": "136 Prospect Hill Rd.", "sourceUrl": "https://ctvisit.com/listings/sofias-restaurant", "website": "https://www.sofiasrestaurantct.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'enfield': [
+  {"name": "Red Robin Gourmet Burgers (Enfield)", "sourceUrl": "https://ctvisit.com/listings/red-robin-gourmet-burgers", "website": "https://locations.redrobin.com/ct/enfield/173/", "checkedOn": "2026-12-17"},
+  {"name": "Acapulcos", "address": "61 Palomba Dr.", "sourceUrl": "https://ctvisit.com/listings/acapulcos", "website": "https://acapulcos.net/mexican-restaurant-locations/enfield-ct/", "checkedOn": "2026-12-17"},
+  {"name": "Country Diner", "address": "111 Hazard Ave.", "sourceUrl": "https://ctvisit.com/listings/country-diner", "website": "https://www.thecountrydiner.com", "checkedOn": "2026-12-17"},
+ ],
+ 'granby': [
+  {"name": "Cambridge House Brew Pub", "address": "357 Salmon Brook St.", "sourceUrl": "https://ctvisit.com/listings/cambridge-house-brew-pub", "website": "https://cambridge-house-brew-pub.goto-restaurants.com/", "checkedOn": "2026-12-17"},
+  {"name": "At The Barn", "sourceUrl": "https://ctvisit.com/listings/barn", "website": "https://www.atthebarngranby.com/", "checkedOn": "2026-12-17"},
+  {"name": "La Figata", "address": "9 Bank St.", "sourceUrl": "https://ctvisit.com/listings/la-figata", "website": "https://www.lafigata.com/", "checkedOn": "2026-12-17"},
+  {"name": "New England Pizza & Restaurant", "address": "518 Salmon Brook St.", "sourceUrl": "https://ctvisit.com/listings/new-england-pizza-restaurant", "website": "https://www.nepizzagranby.com", "checkedOn": "2026-12-17"},
+ ],
+ 'hartford': [
+  {"name": "Herb N' Kitchen Hartford", "address": "DoubleTree by Hilton Hartford Downtown, 315 Trumbull Street", "sourceUrl": "https://ctvisit.com/listings/herb-n-kitchen-hartford", "website": "https://www.hilton.com/en/hotels/hfdctdt-doubletree-hartford-downtown/dining/", "checkedOn": "2026-12-17"},
+ ],
+ 'marlborough': [
+  {"name": "Zina's Cucina", "address": "17 North Main St.", "sourceUrl": "https://ctvisit.com/listings/zinas-cucina", "website": "https://www.zinascucina.com/", "checkedOn": "2026-12-17"},
+  {"name": "Sadler's Ordinary", "address": "61 North Main St.", "sourceUrl": "https://ctvisit.com/listings/sadlers-ordinary", "website": "https://www.eatatsadlers.com", "checkedOn": "2026-12-17"},
+  {"name": "Marlborough Bakery and Cafe", "sourceUrl": "https://ctvisit.com/listings/marlborough-bakery-and-cafe", "website": "https://marlboroughbakeryandcafe.com/", "checkedOn": "2026-12-17"},
+  {"name": "Three Fellas Pizza", "sourceUrl": "https://ctvisit.com/listings/three-fellas-pizza", "website": "https://threefellaspizza.com/", "checkedOn": "2026-12-17"},
+  {"name": "The Marlborough Tavern", "sourceUrl": "https://ctvisit.com/listings/marlborough-tavern", "website": "https://marlboroughtavernct.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'new-britain': [
+  {"name": "Riley's Hot Dog & Burger Gourmet", "sourceUrl": "https://ctvisit.com/listings/rileys-hot-dog-burger-gourmet", "website": "https://www.rileysgourmet.com/", "checkedOn": "2026-12-17"},
+  {"name": "Roma Sports Bar & Grill", "address": "382 Allen St.", "sourceUrl": "https://ctvisit.com/listings/roma-restaurant-0", "website": "https://www.romanewbritain.com", "checkedOn": "2026-12-17"},
+  {"name": "East Side Restaurant", "address": "131 Dwight St.", "sourceUrl": "https://ctvisit.com/listings/east-side-restaurant", "website": "https://www.eastsiderestaurant.com", "checkedOn": "2026-12-17"},
+ ],
+ 'newington': [
+  {"name": "Ming Palace", "address": "3083 Berlin Tpke.", "sourceUrl": "https://ctvisit.com/listings/ming-palace", "website": "https://www.mingpalace.net/", "checkedOn": "2026-12-17"},
+  {"name": "Haven Hot Chicken - Newington", "address": "12 Fenn Road", "sourceUrl": "https://ctvisit.com/listings/haven-hot-chicken-newington", "website": "https://www.havenhotchicken.com/newington-ct", "checkedOn": "2026-12-17"},
+ ],
+ 'plainville': [
+  {"name": "Pagliacci's Restaurant", "sourceUrl": "https://ctvisit.com/listings/pagliaccis-restaurant", "website": "https://www.pagliaccisrestaurant.net/", "checkedOn": "2026-12-17"},
+  {"name": "Sliders Grill & Bar (Plainville)", "sourceUrl": "https://ctvisit.com/listings/sliders-grill-bar-1", "website": "https://www.sliderssportsbar.com", "checkedOn": "2026-12-17"},
+  {"name": "First and Last Tavern (Plainville)", "address": "32 Cooke St.", "sourceUrl": "https://ctvisit.com/listings/first-and-last-tavern-1", "website": "https://www.plainville.firstandlasttavern.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'south-windsor': [
+  {"name": "Mill on the River", "address": "989 Ellington Rd., Rt. 30", "sourceUrl": "https://ctvisit.com/listings/mill-river", "website": "https://www.themillontheriver.com", "checkedOn": "2026-12-17"},
+  {"name": "Hong Kong House", "address": "869 Sullivan Ave.", "sourceUrl": "https://ctvisit.com/listings/hong-kong-house", "website": "https://hongkonghousetogo.com/", "checkedOn": "2026-12-17"},
+  {"name": "Sakura Garden", "sourceUrl": "https://ctvisit.com/listings/sakura-garden", "website": "https://www.sakuragardenct.com", "checkedOn": "2026-12-17"},
+  {"name": "Red Cabin", "address": "976 Sullivan Ave.", "sourceUrl": "https://ctvisit.com/listings/red-cabin", "website": "https://www.theredcabin.com", "checkedOn": "2026-12-17"},
+ ],
+ 'southington': [
+  {"name": "3Cs Tavern", "address": "75 Center St.", "sourceUrl": "https://ctvisit.com/listings/3cs-tavern", "website": "https://www.elsombreroct.com/", "checkedOn": "2026-12-17"},
+  {"name": "110 Grill - Southington", "address": "99 Executive Blvd", "sourceUrl": "https://ctvisit.com/listings/110-grill-southington", "website": "https://www.110grill.com/southington-ct", "checkedOn": "2026-12-17"},
+  {"name": "Cava Restaurant", "address": "1615 West St.", "sourceUrl": "https://ctvisit.com/listings/cava-restaurant", "website": "https://www.cavact.com", "checkedOn": "2026-12-17"},
+ ],
+ 'suffield': [
+  {"name": "Tosca", "address": "68 Bridge St.", "sourceUrl": "https://ctvisit.com/listings/tosca", "website": "https://www.toscasuffield.com", "checkedOn": "2026-12-17"},
+  {"name": "Francesco's Restaurant", "address": "43 Mountain Rd.", "sourceUrl": "https://ctvisit.com/listings/francescos-restaurant", "website": "https://www.francescos-suffield.com/", "checkedOn": "2026-12-17"},
+  {"name": "Zantos of Suffield", "address": "140 Mountain Rd.", "sourceUrl": "https://ctvisit.com/listings/zantos-suffield", "website": "https://www.zantosuffield.com", "checkedOn": "2026-12-17"},
+ ],
+ 'west-hartford': [
+  {"name": "Restaurant Bricco", "address": "78 LaSalle Rd.", "sourceUrl": "https://ctvisit.com/listings/restaurant-bricco", "website": "https://billygrant.com/restaurant-bricco/", "checkedOn": "2026-12-17"},
+  {"name": "Taste of India", "sourceUrl": "https://ctvisit.com/listings/taste-india", "website": "https://www.tasteofindiawh.com", "checkedOn": "2026-12-17"},
+  {"name": "Bombay Olive", "address": "450 South Main St.", "sourceUrl": "https://ctvisit.com/listings/bombay-olive", "website": "https://www.bombayolive.com", "checkedOn": "2026-12-17"},
+ ],
+ 'windsor': [
+  {"name": "Yosi Kitchen", "sourceUrl": "https://ctvisit.com/listings/yosi-kitchen", "website": "https://www.yosikitchen.com", "checkedOn": "2026-12-17"},
+  {"name": "Tunxis Grill & Pizzeria", "address": "3 Tunxis St.", "sourceUrl": "https://ctvisit.com/listings/tunxis-grill-pizzeria", "website": "https://www.tunxisgrill.com", "checkedOn": "2026-12-17"},
+ ],
+ 'windsor-locks': [
+  {"name": "Izumi Japanese Steak House & Sushi Bar", "address": "25 Ella Grasso Tpke.", "sourceUrl": "https://ctvisit.com/listings/izumi-japanese-steak-house-sushi-bar", "website": "https://www.izumicuisine.com", "checkedOn": "2026-12-17"},
+  {"name": "Skyline Restaurant", "address": "106 Ella Grasso Tpke.", "sourceUrl": "https://ctvisit.com/listings/skyline-restaurant", "website": "https://www.skylinerestaurantct.com", "checkedOn": "2026-12-17"},
+  {"name": "Shade Bar & Grill", "address": "16 Ella Grasso Tpke.", "sourceUrl": "https://ctvisit.com/listings/shade-bar-grill", "website": "https://shadebarandgrillwindsor.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'kent': [
+  {"name": "The Bull's Bridge Inn", "address": "333 Kent Rd.", "sourceUrl": "https://ctvisit.com/listings/bulls-bridge-inn", "website": "https://www.bullsbridge.com/", "checkedOn": "2026-12-17"},
+  {"name": "Swyft", "sourceUrl": "https://ctvisit.com/listings/swyft", "website": "https://orehillandswyft.com/swyft/", "checkedOn": "2026-12-17"},
+ ],
+ 'new-hartford': [
+  {"name": "New Hartford Diner", "sourceUrl": "https://ctvisit.com/listings/new-hartford-diner", "website": "https://newhartforddiner.com/menu-item/408/", "checkedOn": "2026-12-17"},
+  {"name": "Bamboo Asian Cuisine", "address": "141 Main St.", "sourceUrl": "https://ctvisit.com/listings/bamboo-asian-restaurant", "website": "https://bambooasianct.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'warren': [
+  {"name": "Hopkins Inn Restaurant", "address": "22 Hopkins Rd.", "sourceUrl": "https://ctvisit.com/listings/hopkins-inn-restaurant", "website": "https://www.thehopkinsinn.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'washington': [
+  {"name": "Community Table", "address": "223 Litchfield Tpke., Route 202", "sourceUrl": "https://ctvisit.com/listings/community-table", "website": "https://www.communitytablect.com/", "checkedOn": "2026-12-17"},
+  {"name": "Marty's Cafe", "sourceUrl": "https://ctvisit.com/listings/martys-cafe", "website": "https://www.seeyouatmartys.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'woodbury': [
+  {"name": "John's Cafe", "address": "693 Main St. South", "sourceUrl": "https://ctvisit.com/listings/johns-cafe", "website": "https://johnscafe.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'cromwell': [
+  {"name": "Cromwell Diner", "address": "135 Berlin Rd.", "sourceUrl": "https://ctvisit.com/listings/cromwell-diner", "website": "https://www.cromwelldiner.com", "checkedOn": "2026-12-17"},
+  {"name": "Cafe Fiore Cromwell", "address": "134 Berlin Rd.", "sourceUrl": "https://ctvisit.com/listings/fiorecromwell", "website": "https://cafefiorecromwell.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'durham': [
+  {"name": "The Whole Enchilada - Durham", "address": "370 Main St", "sourceUrl": "https://ctvisit.com/listings/whole-enchilada-2", "website": "https://the-whole-enchilada.com/", "checkedOn": "2026-12-17"},
+  {"name": "Cozy Corner Restaurant and Pizza", "address": "5 New Haven Rd.", "sourceUrl": "https://ctvisit.com/listings/cozy-corner-restaurant-and-pizza", "website": "https://cozycornerdurham.com/", "checkedOn": "2026-12-17"},
+  {"name": "Carmine's Restaurant", "address": "16 Main St. #102", "sourceUrl": "https://ctvisit.com/listings/carmines-restaurant", "website": "https://carminespizzadurham.com", "checkedOn": "2026-12-17"},
+ ],
+ 'east-haddam': [
+  {"name": "Gelston House", "address": "8 Main St.", "sourceUrl": "https://ctvisit.com/listings/gelston-house", "website": "https://www.thegelstonhouse.com/", "checkedOn": "2026-12-17"},
+  {"name": "Two Wrasslin' Cats Coffee House", "address": "374 Town St.", "sourceUrl": "https://ctvisit.com/listings/two-wrasslin-cats-coffee-house", "website": "https://twowrasslincats.com/", "checkedOn": "2026-12-17"},
+  {"name": "On the Rocks Restaurant", "sourceUrl": "https://ctvisit.com/listings/rocks-restaurant", "website": "https://www.foxhopyard.com/dining/", "checkedOn": "2026-12-17"},
+ ],
+ 'east-hampton': [
+  {"name": "Loco Perro", "address": "191 E. High St.", "sourceUrl": "https://ctvisit.com/listings/loco-perro", "website": "https://www.locoperro.com", "checkedOn": "2026-12-17"},
+ ],
+ 'essex': [
+  {"name": "Privateers Pizza & Provisions", "address": "55 Main St.", "sourceUrl": "https://ctvisit.com/listings/privateers-pizza-provisions", "website": "https://privateerspizza.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'haddam': [
+  {"name": "Morina Italian Restaurant", "address": "1617 Saybrook Rd.", "sourceUrl": "https://ctvisit.com/listings/morinaitalianrestaurant", "website": "https://morinarestaurantct.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'killingworth': [
+  {"name": "New Great Wall Chinese Restaurant", "sourceUrl": "https://ctvisit.com/listings/great-wall-chinese-restaurant-0", "website": "https://newgreatwallkillingworth.com/", "checkedOn": "2026-12-17"},
+  {"name": "La Foresta Restaurant", "sourceUrl": "https://ctvisit.com/listings/la-foresta-restaurant", "website": "https://www.laforestarestaurant.com", "checkedOn": "2026-12-17"},
+ ],
+ 'middlefield': [
+  {"name": "1741 Pub & Grill", "address": "Lyman Orchards Golf Club, 72 Lyman Rd.", "sourceUrl": "https://ctvisit.com/listings/1741-pub-grill", "website": "https://1741pubandgrill.com/", "checkedOn": "2026-12-17"},
+  {"name": "Fire at the Ridge", "address": "99 Powder Hill Road", "sourceUrl": "https://ctvisit.com/listings/fire-ridge", "website": "https://fireattheridge.com/", "checkedOn": "2026-12-17"},
+  {"name": "Guida's Drive-in Restaurant", "address": "484 Meriden Rd.", "sourceUrl": "https://ctvisit.com/listings/guidas-drive-restaurant", "website": "https://www.newguidasrestaurant.com", "checkedOn": "2026-12-17"},
+ ],
+ 'portland': [
+  {"name": "The Pub at PGC", "address": "Portland Golf Course, 169 Bartlett St.", "sourceUrl": "https://ctvisit.com/listings/green-restaurant", "website": "https://www.pubatpgc.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'westbrook': [
+  {"name": "Seaview Bistro", "address": "Water's Edge Resort & Spa, 1525 Boston Post Rd.", "sourceUrl": "https://ctvisit.com/listings/seaview-bistro", "website": "https://watersedgeresortandspa.com/dining/seaview-bistro/", "checkedOn": "2026-12-17"},
+  {"name": "Sunset Bar & Grill", "address": "Water's Edge Resort & Spa, 1525 Boston Post Rd", "sourceUrl": "https://ctvisit.com/listings/sunset-bar-grill", "website": "https://watersedgeresortandspa.com/dining/sunset-bar-grill/", "checkedOn": "2026-12-17"},
+  {"name": "Dattilo Italian Steakhouse", "address": "1525 Boston Post Rd.", "sourceUrl": "https://ctvisit.com/listings/dattilo-italian-steakhouse", "website": "https://watersedgeresortandspa.com/dining/dattilo-fine-italian/", "checkedOn": "2026-12-17"},
+ ],
+ 'colchester': [
+  {"name": "The InishShor", "address": "16 Main St.", "sourceUrl": "https://ctvisit.com/listings/inishshor", "website": "https://theinishshor.com/", "checkedOn": "2026-12-17"},
+  {"name": "Harry's Place", "address": "104 Broadway, (Rte. 85)", "sourceUrl": "https://ctvisit.com/listings/harrys-place", "website": "https://www.harrysplaceburgers.com", "checkedOn": "2026-12-17"},
+ ],
+ 'east-lyme': [
+  {"name": "Flanders Fish Market & Restaurant", "address": "22 Chesterfield Road", "sourceUrl": "https://ctvisit.com/listings/flanders-fish-market-restaurant", "website": "https://flandersfish.com", "checkedOn": "2026-12-17"},
+  {"name": "The Shack - East Lyme", "sourceUrl": "https://ctvisit.com/listings/shack-east-lyme", "website": "https://shackrestaurants.com", "checkedOn": "2026-12-17"},
+  {"name": "Plum Tomato", "sourceUrl": "https://ctvisit.com/listings/plum-tomato", "website": "https://theplumtomato.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'griswold': [
+  {"name": "Tulli's Tap House", "address": "259 Preston Rd.", "sourceUrl": "https://ctvisit.com/listings/restaurant-river-ridge", "website": "https://www.riverridgegolf.com/dining/", "checkedOn": "2026-12-17"},
+ ],
+ 'groton': [
+  {"name": "Philly's - A Taste of Philadelphia", "address": "944 CT-12", "sourceUrl": "https://ctvisit.com/listings/phillys-taste-philadelphia", "website": "https://locations.therealphillys.com/groton/", "checkedOn": "2026-12-17"},
+  {"name": "The Rolling Tomato", "address": "505 Long Hill Rd.", "sourceUrl": "https://ctvisit.com/listings/rolling-tomato", "website": "https://therollingtomato.com", "checkedOn": "2026-12-17"},
+  {"name": "The Shack - Groton", "sourceUrl": "https://ctvisit.com/listings/shack-groton", "website": "https://shackrestaurants.com", "checkedOn": "2026-12-17"},
+ ],
+ 'lebanon': [
+  {"name": "Roberto's Log Cabin Restaurant", "sourceUrl": "https://ctvisit.com/listings/robertos-log-cabin-restaurant", "website": "https://logcabinct.com", "checkedOn": "2026-12-17"},
+ ],
+ 'new-london': [
+  {"name": "Captain Scott's Lobster Dock", "address": "80 Hamilton St.", "sourceUrl": "https://ctvisit.com/listings/captain-scotts-lobster-dock", "website": "https://captscotts.com/", "checkedOn": "2026-12-17"},
+  {"name": "Neon Chicken", "sourceUrl": "https://ctvisit.com/listings/neon-chicken", "website": "https://neonchicken.eatzy.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'north-stonington': [
+  {"name": "Buon Appetito Ristorante & Pizzeria", "sourceUrl": "https://ctvisit.com/listings/buon-appetito-ristorante-pizzeria", "website": "https://buonappetitoristorante.com", "checkedOn": "2026-12-17"},
+ ],
+ 'norwich': [
+  {"name": "Philly's - A Taste of Philadelphia", "address": "33 Sherman St", "sourceUrl": "https://ctvisit.com/listings/phillys-taste-philadelphia-0", "website": "https://locations.therealphillys.com/norwich/", "checkedOn": "2026-12-17"},
+  {"name": "Kensington's at The Spa at Norwich Inn", "address": "607 West Thames St.", "sourceUrl": "https://ctvisit.com/listings/kensingtons-spa-norwich-inn", "website": "https://www.thespaatnorwichinn.com/", "checkedOn": "2026-12-17"},
+  {"name": "These Guys Brewing Company", "sourceUrl": "https://ctvisit.com/listings/these-guys-brewing-company", "website": "https://theseguysbrewing.com", "checkedOn": "2026-12-17"},
+ ],
+ 'old-lyme': [
+  {"name": "Kokomo's Restaurant & Beach Club", "sourceUrl": "https://ctvisit.com/listings/kokomos-restaurant-beach-club", "website": "https://kokomosrestaurant.com/", "checkedOn": "2026-12-17"},
+  {"name": "Hallmark Drive-In", "address": "113 Shore Rd.", "sourceUrl": "https://ctvisit.com/listings/hallmark-drivein", "website": "https://www.hallmarkdrivein.com", "checkedOn": "2026-12-17"},
+  {"name": "Hangry Goose", "address": "11 Halls Rd.", "sourceUrl": "https://ctvisit.com/listings/morning-glory-cafe", "website": "https://www.hangrygoose.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'stonington': [
+  {"name": "Go Fish", "sourceUrl": "https://ctvisit.com/listings/go-fish", "website": "https://gofishct.com/", "checkedOn": "2026-12-17"},
+  {"name": "Breakwater", "address": "66 Water St.", "sourceUrl": "https://ctvisit.com/listings/breakwater", "website": "https://breakwaterstonington.com", "checkedOn": "2026-12-17"},
+  {"name": "Water Street Cafe", "address": "143 Water St.", "sourceUrl": "https://ctvisit.com/listings/water-street-cafe", "website": "https://www.waterstcafe.com", "checkedOn": "2026-12-17"},
+  {"name": "Noah's Restaurant", "address": "113 Water Street", "sourceUrl": "https://ctvisit.com/listings/noahs-restaurant", "website": "https://noahsfinefood.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'voluntown': [
+  {"name": "Town Grill & Pizzeria", "address": "104 Beach Pond Rd.", "sourceUrl": "https://ctvisit.com/listings/town-grill-pizzeria", "website": "https://towngrillpizza.com/", "checkedOn": "2026-12-17"},
+  {"name": "Tamarack Lodge - Restaurant & Indie Glamping Resort", "address": "21 Ten Rod Rd.", "sourceUrl": "https://ctvisit.com/listings/tamarack-lodge-restaurant-indie-glamping-resort", "website": "https://tamaracklodgect.com/restaurant", "checkedOn": "2026-12-17"},
+ ],
+ 'waterford': [
+  {"name": "The Shack - Waterford", "sourceUrl": "https://ctvisit.com/listings/shack-waterford", "website": "https://shackrestaurants.com", "checkedOn": "2026-12-17"},
+  {"name": "When Pigs Fly Cafe", "address": "97 Rope Ferry Road", "sourceUrl": "https://ctvisit.com/listings/when-pigs-fly-cafe", "website": "https://whenpigsflycafe.com", "checkedOn": "2026-12-17"},
+ ],
+ 'andover': [
+  {"name": "Andover Pizza & Pasta", "sourceUrl": "https://ctvisit.com/listings/andover-pizza-pasta", "website": "https://www.andoverpizzact.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'bolton': [
+  {"name": "Georgina's Pizza Restaurant", "address": "275 Boston Tpke.", "sourceUrl": "https://ctvisit.com/listings/georginas-pizza-restaurant", "website": "https://georginasrestaurant.com", "checkedOn": "2026-12-17"},
+ ],
+ 'columbia': [
+  {"name": "Lee's Stir Fry", "address": "187 Route 66", "sourceUrl": "https://ctvisit.com/listings/lees-stir-fry", "website": "https://leesstirfry.restaurants-us.com/", "checkedOn": "2026-12-17"},
+  {"name": "Faith Café", "sourceUrl": "https://ctvisit.com/listings/faith-cafe", "website": "https://www.crossroadsfitnesscenter.com/faithcafe", "checkedOn": "2026-12-17"},
+ ],
+ 'coventry': [
+  {"name": "Lakeview Restaurant", "address": "50 Lake Street", "sourceUrl": "https://ctvisit.com/listings/lakeview-restaurant", "website": "https://lakeviewct.com/", "checkedOn": "2026-12-17"},
+  {"name": "Bidwell Tavern", "sourceUrl": "https://ctvisit.com/listings/bidwell-tavern", "website": "https://www.thebidwelltavern.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'hebron': [
+  {"name": "The Flour Girl Bakery & Cafe", "sourceUrl": "https://ctvisit.com/listings/flour-girl-bakery-cafe", "website": "https://www.theflourgirlct.com/the-flour-girl-cafe", "checkedOn": "2026-12-17"},
+ ],
+ 'mansfield': [
+  {"name": "Coyote Flaco", "sourceUrl": "https://ctvisit.com/listings/coyote-blue-tex-mex-cafe-0", "website": "https://coyoteflacoct.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'tolland': [
+  {"name": "Tolland Family Restaurant & Pizza", "address": "225 Merrow Rd.", "sourceUrl": "https://ctvisit.com/listings/tolland-family-restaurnt-pizza", "website": "https://www.tollandfamilyrestaurantpizza.com/", "checkedOn": "2026-12-17"},
+  {"name": "Between Rounds Bakery Sandwich Cafe (Tolland)", "address": "206 Merrow Rd", "sourceUrl": "https://ctvisit.com/listings/between-rounds-bakery-sandwich-cafe-0", "website": "https://betweenroundsbagels.com/locations/between-rounds-bagels-tolland/", "checkedOn": "2026-12-17"},
+  {"name": "Monet's Table Restaurant", "address": "167 Tolland Stage Rd.", "sourceUrl": "https://ctvisit.com/listings/monets-table-restaurant", "website": "https://monetscatering.com/", "checkedOn": "2026-12-17"},
+  {"name": "The Spot Bar and Grill", "address": "200 Merrow Rd.", "sourceUrl": "https://ctvisit.com/listings/spot-bar-and-grill", "website": "https://www.thespotintolland.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'vernon': [
+  {"name": "Beni's Restaurant", "sourceUrl": "https://ctvisit.com/listings/benis-restaurant", "website": "https://www.benisct.com", "checkedOn": "2026-12-17"},
+  {"name": "Panda Palace", "address": "519 Talcottville Rd.", "sourceUrl": "https://ctvisit.com/listings/panda-palace", "website": "https://www.vernonpandapalace.com/", "checkedOn": "2026-12-17"},
+  {"name": "Between Rounds Bakery Sandwich Cafe (Vernon)", "sourceUrl": "https://ctvisit.com/listings/between-rounds-bakery-sandwich-cafe-vernon", "website": "https://betweenroundsbagels.com/locations/between-rounds-bagels-vernon/", "checkedOn": "2026-12-17"},
+  {"name": "City Sports Grill at Spare Time", "address": "350 Talcottville Rd.", "sourceUrl": "https://ctvisit.com/listings/city-sports-grill-spare-time", "website": "https://www.sparetimevernon.com", "checkedOn": "2026-12-17"},
+  {"name": "Elmo's Dockside Restaurant", "address": "48 Hartford Tpke.", "sourceUrl": "https://ctvisit.com/listings/elmos-dockside-restaurant", "website": "https://www.elmosdockside.com", "checkedOn": "2026-12-17"},
+ ],
+ 'willington': [
+  {"name": "Willington Pizza", "address": "25 River Road", "sourceUrl": "https://ctvisit.com/listings/willington-pizza", "website": "https://willingtonpizza.com", "checkedOn": "2026-12-17"},
+ ],
+ 'ashford': [
+  {"name": "Midway Restaurant", "address": "174 Ashford Center Rd.", "sourceUrl": "https://ctvisit.com/listings/midway-restaurant", "website": "https://www.eatatmidway.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'brooklyn': [
+  {"name": "Hank's Restaurant", "address": "416 Providence Road", "sourceUrl": "https://ctvisit.com/listings/hanks-restaurant", "website": "https://www.hanksrestaurant.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'canterbury': [
+  {"name": "D&G Pizza & Pub", "address": "200 Westminster Rd.", "sourceUrl": "https://ctvisit.com/listings/dg-pizza-pub", "website": "https://www.dgpizzapub.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'plainfield': [
+  {"name": "Hank's Dairy Bar", "address": "1006 Norwich Road", "sourceUrl": "https://ctvisit.com/listings/hanks-dairy-bar", "website": "https://www.hanksdairybar.com/", "checkedOn": "2026-12-17"},
+ ],
+ 'pomfret': [
+  {"name": "The Vanilla Bean Café", "address": "450 Deerfield Road", "sourceUrl": "https://ctvisit.com/listings/vanilla-bean-cafe", "website": "https://www.thevanillabeancafe.com", "checkedOn": "2026-12-17"},
+ ],
+ 'putnam': [
+  {"name": "The Courthouse Bar & Grille", "address": "121 Main Street", "sourceUrl": "https://ctvisit.com/listings/courthouse-bar-grille", "website": "https://courthousebarandgrille.com", "checkedOn": "2026-12-17"},
+ ],
+ 'thompson': [
+  {"name": "Bogey's at Raceway Golf Course", "sourceUrl": "https://ctvisit.com/listings/bogeys-raceway-golf-course", "website": "https://racewaygolf.com", "checkedOn": "2026-12-17"},
+ ],
+ 'woodstock': [
+  {"name": "Restaurant at Mansion at Bald Hill", "sourceUrl": "https://ctvisit.com/listings/restaurant-masion-bald-hill", "website": "https://www.mansionatbaldhill.com/restaurant/", "checkedOn": "2026-12-17"},
+ ],
+
  // Thomaston: five operator-verified locations and food categories checked 2026-10-30; no ratings, prices or hours asserted.
  'thomaston': [
   {"name":"Rozzi's Restaurant","cuisine":"All-day breakfast, sandwiches and American fare at 265 Watertown Road","cuisineEs":"Desayunos todo el día, sándwiches y comida estadounidense en 265 Watertown Road","website":"https://www.rozzisrestaurant.com/","sourceUrl":"https://www.rozzisrestaurant.com/","checkedOn":"2026-10-30"},
