@@ -1,3 +1,4 @@
+import {isProductionOrigin} from './lib/indexing';
 import {NextRequest,NextResponse} from 'next/server';
 
 // Apply an HTTP-level noindex safeguard using the actual request hostname.
@@ -11,17 +12,13 @@ function approvedForIndexing(request:NextRequest){
  try{production=new URL(configuredUrl);}catch{return false;}
  const preview=host==='localhost'||host==='127.0.0.1'||host.endsWith('.workers.dev')||
   host.endsWith('.pages.dev')||host.startsWith('staging.')||host.startsWith('preview.');
- return !preview&&request.nextUrl.protocol==='https:'&&production.protocol==='https:'&&
+ return isProductionOrigin(production.origin)&&!preview&&request.nextUrl.protocol==='https:'&&production.protocol==='https:'&&
   host===production.hostname.toLowerCase();
 }
 
-// Keep the document's language in sync with the URL for assistive technology.
 export function proxy(request:NextRequest){
- const requestHeaders=new Headers(request.headers);
- const locale=request.nextUrl.pathname==='/es'||request.nextUrl.pathname.startsWith('/es/')?'es':'en';
- requestHeaders.set('x-site-locale',locale);
- const response=NextResponse.next({request:{headers:requestHeaders}});
- if(!approvedForIndexing(request))response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
+ const response=NextResponse.next();
+ if(!approvedForIndexing(request)||/^\/(admin|auth)(\/|$)/.test(request.nextUrl.pathname))response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
  return response;
 }
 

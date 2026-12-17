@@ -1,0 +1,54 @@
+name: Statewide public source checks
+on:
+  schedule:
+    - cron: '19 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: statewide-sources
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ensure the PDF table extractor is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - uses: actions/cache/restore@v4
+        with:
+          path: artifacts/source-watch/observations.json
+          key: public-observations-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-observations-v1-
+      - name: Observe one daily group of public pages
+        run: python scripts/watch-sources.py
+      - uses: actions/cache/save@v4
+        with:
+          path: artifacts/source-watch/observations.json
+          key: public-observations-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check five government sources against the reviewed records
+        if: always()
+        run: python scripts/statewide-data.py
+      - name: Reconcile the Census planning-region reference files
+        if: always()
+        run: python scripts/town-reference.py --check
+      - name: Preserve evidence for human review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: statewide-source-evidence
+          path: |
+            artifacts/statewide/
+            artifacts/town-reference/
+            artifacts/source-watch/report.json
+          retention-days: 45
+          if-no-files-found: error

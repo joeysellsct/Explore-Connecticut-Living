@@ -1,40 +1,49 @@
-# Explore Connecticut Living — Phase 1 starter
+# Explore Connecticut Living
 
-A Next.js + Supabase foundation for a Connecticut relocation research platform. **This is not a production-ready deployment.**
+Joey McVety’s Connecticut real estate and relocation guides cover all 169 municipalities in English and Spanish. The project uses Next.js 16, React, OpenNext on Cloudflare Workers and a Supabase admin integration. Public guides are built from reviewed files in this repository.
 
-## Local development
-1. Install Node.js 22 and Python 3.11+.
-2. Run `npm install` and commit the generated package-lock.json.
-3. Copy `.env.example` to `.env.local` and add Supabase project URL and public anon/publishable key. Never commit secrets.
-4. Apply `supabase/migrations/0001_foundation.sql` in Supabase.
-5. Run `npm run import:towns` to produce a REVIEW CSV. Verify all 169 municipalities before importing.
-6. Run `npm run dev` and visit `http://localhost:3000`.
-7. Configure Google OAuth in Supabase and Google Cloud; whitelist appropriate callback URLs.
-8. Bootstrap the first owner securely through SQL, not public signup.
+Start with the [current work and blockers](docs/PROJECT-PROGRESS.md), [per-town inventory](docs/statewide-coverage.json) and [deployment checklist](docs/CLOUDFLARE-STAGING.md). The inventory distinguishes published records, missing categories and required human review. Statewide certification remains open.
 
-## Scope
-Basic bilingual homepage and town directory, Google OAuth foundation, database migration, source review importer and basic tests. Lead capture, full town data, analytics, backup guarantees and production deployment are not yet implemented.
+## Development
 
-## Safety
-Do not submit real buyer data until consent, validation, rate limiting, retention and deletion are implemented. Google login does not automatically grant admin access. Free Supabase does not guarantee managed backups. Use a Next.js-compatible Cloudflare Workers adapter for eventual staging deployment.
+Use Node 24, npm 11, Python 3.12 and Poppler’s `pdftotext` for the state report extractor. Public development works without credentials.
 
-## Town-data coverage ledger (updated 2026-11-28)
+```sh
+npm ci
+npm test
+npm run lint
+npm audit
+node scripts/town-coverage.mjs --check
+npm run dev
+```
 
-The target is all **169 Connecticut municipalities**. A directory entry or a link to a data portal does **not** establish that town-specific data is complete. No town is certified by this ledger.
+For a production-equivalent build, use a clean checkout of the intended revision.
 
-| Dataset | Source-code coverage currently evidenced | Outstanding work |
-| --- | --- | --- |
-| Official research-resource town keys | 169 of 169 municipality keys in `lib/town-official-links.ts` as independently read after commit [`0abb742`](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/0abb74227b2d7f0b1907dbb982b851badb413033) on 2026-11-22. These are bilingual links/guidance, **not** 169 fully populated town profiles. | Verify each resource renders, check links for freshness, and fill actual town-specific datasets rather than treating research portals as populated statistics. |
-| FY2027 municipal base mill rates | 50 entries: all 27 New Haven County and 23 Fairfield County towns in `lib/fy2027-mill-rates.ts`, attributed to [CT OPM](https://data.ct.gov/Local-Government/Mill-Rates-for-FY-2014-2027/emyx-j53e) | 119 towns; verify against OPM; distinguish district taxes and actual parcel assessments |
-| Demographics | Census research links exist for many New Haven County towns; links are not demographic figures | Dated town-specific figures, geographic definitions and ACS margins of error |
-| Schools and crime | Research guidance does not establish numerical coverage | Dated, sourced local facts and reporting caveats |
-| Restaurants | `lib/verified-town-restaurants.ts` currently contains **83 source-linked bilingual restaurant records across 15 explicit town keys** (source-code inventory checked 2026-11-22; counts are not an operating-status or source-link audit). Some other restaurant directories may contain additional entries. | Expand coverage across all towns; independently reconfirm operation, address and source links; target roughly five per town where available | 
-| Photos | Existing image assets have not been comprehensively audited for town identity or reuse rights | Town-specific images with documented license, creator, source and attribution; do not publish unverified images |
-| Spanish and SEO | Existing bilingual content and metadata need per-town checks | Original localized content, canonical/hreflang, internal links, schema and sitemap |
-| Bilingual attraction/moving guides | `lib/shoreline-guides.ts` contains 99 distinct source-code keys with English and Spanish text (inventory checked 2026-11-28), including Mansfield, Hebron, Marlborough and Colchester. Normalizing hyphens and underscores yields 91 distinct identifiers; this is not a verified municipality or rendered-page count. Some keys are aliases (for example `northbranford` and `north-branford`). | Normalize aliases, audit official-source freshness and check that each guide renders on the intended town page; expand missing towns without duplicate keys |
+```sh
+npm run build:worker
+npx --no-install wrangler deploy --dry-run --outdir artifacts/worker-dry
+npx --no-install wrangler dev --local --ip 127.0.0.1 --port 8787
+```
 
-**Priority:** Milford, West Haven, other New Haven County towns; Fairfield County; remaining counties. Advance multiple towns rather than repeatedly polishing one. Preserve only the three approved personal Top Picks, referral and storefront tracking links and disclosures, Equal Housing Opportunity materials, and staging noindex/robots rules. For each new factual claim record the official source and verification date. Essential automated checks continue during development; final human visual, screen-reader and launch certification remain deferred. This is a source-code inventory, not evidence of a passing build or live deployment.
+Run these in another shell with that local Worker running. Set `CHROMIUM_PATH` to an existing Chromium executable or install the pinned browser with `npx --no-install playwright install chromium`.
 
-## Latest automated verification (2026-11-19)
+```sh
+export TEST_ORIGIN=http://127.0.0.1:8787
+REQUIRE_WORKER=1 EXPECTED_BUILD_COMMIT=$(git rev-parse HEAD) node scripts/audit-routes.mjs
+node scripts/local-boundaries.mjs
+node scripts/browser-qa.mjs
+```
 
-[GitHub Actions run 44550037554](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/44550037554) for commit `4f78d94` finished **failure**. Its `production-build` and `new-haven-browser-audit` jobs succeeded. `content-tests` failed at **Run content regression tests** and `staging-smoke` failed at **Audit rendered Milford bilingual metadata, disclosures and deployment freshness**. These job results do not identify the individual assertions or establish the root cause. Investigate logs and update implementation or tests only after identifying which expectations are wrong. Do not treat successful build as launch readiness. A Cloudflare deployment or live staging `robots.txt` response was not independently verified by this audit.
+Next.js alone can be checked with `npm run start -- -H 127.0.0.1 -p 3100` and the default test origin. The deployment endpoint requires Worker bindings. Local browser checks block external connections. Inspect images, affiliate destinations, live forms, keyboard behavior and screen readers separately.
+
+## Updating town information
+
+Run `python scripts/statewide-data.py` and review the reports in `artifacts/statewide`. Use `python scripts/watch-sources.py --limit 8` for a short sample of the rotating public URL watch. Follow the [source review process](docs/PROJECT-PROGRESS.md#source-review-process) before changing published data. Regenerate the inventory with `node scripts/town-coverage.mjs --write`.
+
+Keep credentials out of Git, reports, logs and screenshots. Configure provider secrets in the appropriate environment. Review the existing Supabase migration and use `supabase/verification/verify_phase1.sql` for read-only checks on an authorized project. Have an approved owner review role grants and retention settings before using live lead or account data.
+
+The [town reference CSV](supabase/review/towns.csv) is a review candidate. Verify its Census source hashes and geography matches with `python scripts/town-reference.py --check`. This command does not connect to a database.
+
+## Release safeguards
+
+Keep production indexing disabled until domain routing, compliance and visual approval are confirmed. Protect Equal Housing branding, licensing language, legal pages, sponsored links and compensation disclosures. The three personal selections are Zuppardi’s Apizza in West Haven, Rosso Vino in Branford and Fuoco Pizza in Cheshire. Other restaurant listings are research resources. Do not use demographics or crime counts to rank towns or steer buyers.

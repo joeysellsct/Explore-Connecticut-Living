@@ -1,0 +1,32 @@
+{
+  "tax": {
+    "url": "https://data.ct.gov/resource/emyx-j53e.json?fiscal_year=2027&$limit=2000",
+    "checkedAt": "2026-12-17T03:37:48+00:00",
+    "lastModified": "Thu, 05 Nov 2026 13:46:23 GMT",
+    "sha256": "9543008b685e814495bd4147be826080de2b735989177cd188e694a276ef43d1"
+  },
+  "school": {
+    "url": "https://data.ct.gov/resource/9k2y-kqxn.json?$limit=5000",
+    "checkedAt": "2026-12-17T03:37:49+00:00",
+    "lastModified": "Thu, 01 Oct 2026 12:51:13 GMT",
+    "sha256": "a503bf43b8b5ae5accbfd75f28f24dac1c62a2d88b06e282aed49194e6894895"
+  },
+  "census": {
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Connecticut/ct2020.pl.zip",
+    "checkedAt": "2026-12-17T03:37:50+00:00",
+    "lastModified": "Thu, 12 Aug 2021 17:18:12 GMT",
+    "sha256": "0fdcb5761eaeb7751cf404c5527cf2d07d28087579cea24e2e29ac62377661d1"
+  },
+  "crime": {
+    "url": "https://portal.ct.gov/despp/-/media/despp-beta/pdf/data/cic-annual-report-2025.pdf?rev=0b73fb2ae32e4b29b573afcd10292f3d&hash=8EFEDC5B315C6FB55B9954C1AA961026",
+    "checkedAt": "2026-12-17T03:37:50+00:00",
+    "lastModified": "Thu, 18 Jun 2026 15:11:35 GMT",
+    "sha256": "094c059e97a866c1d39b0cda5487983e4442d2bcb4856f7f73b8d0e086a9c247"
+  },
+  "municipality": {
+    "url": "https://portal.ct.gov/en/Government/Cities-and-Towns",
+    "checkedAt": "2026-12-17T03:37:54+00:00",
+    "lastModified": null,
+    "sha256": "b7f629f7a30f9c205efa5bb09485206063349d228ea6fe964454cd865f0628bc"
+  }
+}

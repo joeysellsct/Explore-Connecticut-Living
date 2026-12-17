@@ -279,3 +279,52 @@ body{background:var(--coastal-cream);color:var(--coastal-ink)}
 /* Live Milford axe audit: contrast for small labels on white and pale-green town panels. */
 .town-profile .towns-kicker{color:#176538}
 .town-profile-details small{color:#526856}
+
+.community-fact-card {overflow-wrap:anywhere; min-width:0}
+.community-fact-card ul {margin:.35rem 0;padding-inline-start:1.25rem;line-height:1.6}
+.community-fact-card li + li {margin-top:.75rem}
+.community-fact-card > a + a {margin-top:.55rem}
+.community-fact-card small {color:#465f50}
+
+/* Keep long citations readable even at narrow widths and high zoom. */
+.town-profile .eh-intro, .town-profile .eh-resource, .town-profile .eh-highlights span,
+.town-profile .community-fact-card, .eh-gallery-grid figcaption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.compare-page .towns-kicker, .match-page .towns-kicker { color: #176538; }
+.eyebrow.dark { color: #795834; }
+.feature-card p, .guide-copy > p { color: #455e69; }
+.coming-soon { color: #465f61 !important; }
+.eh-sale-copy .eh-sale-note { color: #4a6150; }
+:where(a, input, select, button, textarea):focus-visible {
+  outline: 3px solid #155638;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+/* Do not reserve empty cells when only one or two photos have cleared review. */
+.eh-gallery-grid:has(>figure:only-child) {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: clamp(260px, 38vw, 460px);
+}
+.eh-gallery-grid:has(>figure:nth-child(2):last-child) {
+  grid-template-rows: 300px;
+}
+@media (max-width:700px) {
+  .eh-gallery-grid:has(>figure:nth-child(2):last-child) { grid-template-rows: repeat(2,250px); }
+}
+.municipal-filter {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .55rem 1rem;
+  align-items: center; margin-block: 1.4rem; max-width: 46rem; color: #163f29;
+}
+.municipal-filter label { font-weight: 750; grid-column: 1 / -1; }
+.municipal-filter input {
+  font: inherit; min-width: 0; width: 100%; padding: .85rem; border: 1px solid #637569;
+  border-radius: .65rem; color: #12251a; background: white; grid-column: 1 / -1;
+}
+.municipal-filter input::placeholder { color: #53675c; }
+.municipal-filter button {
+  color: #145734; border: 1px solid #637569; border-radius: .65rem;
+  padding: .7rem; font: inherit; cursor: pointer; background: white;
+}
+.municipal-filter button:disabled { color: #53675c; cursor: default; }

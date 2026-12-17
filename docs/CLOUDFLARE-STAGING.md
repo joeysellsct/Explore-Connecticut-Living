@@ -1,23 +1,21 @@
-# Cloudflare staging checklist
+# Cloudflare deployment and provenance
 
-The repository is a Next.js 15 scaffold. It has NOT been deployed, compiled in Cloudflare, or verified against Workers.
+The checked-in Wrangler target is `explore-connecticut-living-staging`. Its [public hostname](https://explore-connecticut-living-staging.joeysellsct.workers.dev) must keep robots disallow, page metadata and HTTP noindex protections. Public visibility still permits access. Use appropriate access controls before any private test.
 
-## Before connecting a build
-1. Decide whether to migrate to Cloudflare's current recommended vinext runtime or retain Next.js with OpenNext. Do not select a plain static-site or Cloudflare Pages preset for server-side authentication.
-2. Ensure dependencies install and the production build passes. Add a lockfile.
-3. Confirm RLS and OAuth settings in Supabase.
-4. Use a separate staging Worker named `explore-connecticut-living-staging`. Do not attach the production domain.
-5. Configure public Supabase environment variables for both build and runtime:
-   - `NEXT_PUBLIC_SUPABASE_URL=https://rhjihnpplgeccowimqxj.supabase.co`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from Supabase Project Settings → API Keys
-   The publishable key is designed for browser use; never use the secret/service-role key.
-6. Configure Supabase Authentication → URL Configuration with the final staging origin and an exact callback URL:
-   `https://YOUR-STAGING-SUBDOMAIN.workers.dev/auth/callback`
-   Configure the same origin in the Google OAuth consent and Supabase provider flow as required.
-7. Keep the staging URL unadvertised. A hidden URL is NOT an access control. Implement a staging gate before entering real lead information.
-8. Run `supabase/verification/verify_phase1.sql` and confirm all expected tables have RLS enabled.
+## Build and verify
 
-## Important
-The Google OAuth provider callback at Google Cloud is `https://rhjihnpplgeccowimqxj.supabase.co/auth/v1/callback`. The app callback above is a separate URL.
+1. Start with a clean, reviewed Git checkout. Record the full SHA and verify the deployment branch in Cloudflare. Use `npm ci`, `npm test`, `npm run lint`, `npm audit` and `npm run build:worker`. The postbuild command packages prerendered pages in the static asset cache. Deploying an incomplete build directory can leave those pages unavailable.
+2. Run the dry run and local Worker checks in the [README](../README.md). Confirm the `ASSETS`, `CF_VERSION_METADATA` and `TOWN_MATCH_RATE_LIMITER` bindings. Wrangler warns that the existing rate-limit binding is experimental. OpenNext also warns about Node middleware. Exercise both redirects and protections in the target runtime.
+3. Leave `ENABLE_PRODUCTION_INDEXING` unset or false on staging. The build-time site URL should be the staging origin. The current configuration has no approved production Worker target. Confirm domain ownership, DNS, TLS, routing, indexing approval and rollback before changing a live domain.
+4. Use the authorized Cloudflare deployment path for the intended revision. Record deployment ID, time, Worker version, traffic split, build source and previous known-good version. The GitHub verification workflow runs a dry run only. A successful job alone provides no evidence that the Worker changed.
+5. Compare [runtime metadata](https://explore-connecticut-living-staging.joeysellsct.workers.dev/api/deployment) to the Cloudflare deployment record and the GitHub commit. A build-reported SHA is additional evidence. An absent SHA, version tag, timestamp or matching page content cannot establish provenance alone. A dirty or mismatched Git checkout reports no build SHA.
+6. Check the two environments independently with `node scripts/audit-routes.mjs --staging` and `node scripts/audit-routes.mjs --production`. Set `EXPECTED_BUILD_COMMIT` to the approved SHA for a release check. Also run `node scripts/staging-town-audit.mjs`, repeat with `AUDIT_TOWN=west-haven`, and review `node scripts/staging-milford-browser-audit.mjs` output. Protect the Worker from repeated full sweeps if resource errors recur. Inspect Cloudflare CPU, memory, errors and cache hits before retrying.
+7. Check both language paths, canonicity, structured data, affiliate disclosures, housing and license text, real photo loads, screen readers and mobile layouts on the deployed revision. Keep approvals separate from the automated results.
 
-The current app includes placeholders and must not be treated as production-ready. No live lead intake, analytics, automated town import, backup guarantee, or deployed admin dashboard has been verified.
+## Environment and authorization
+
+- Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for build and runtime. Confirm the intended project before applying any migration. Use a publishable key for the client. Service-role material must stay off the client.
+- Configure the Google provider in Supabase. Register the provider callback `https://rhjihnpplgeccowimqxj.supabase.co/auth/v1/callback` in Google Cloud for the project referenced by CI. Allow the exact [staging application callback](https://explore-connecticut-living-staging.joeysellsct.workers.dev/auth/callback) in Supabase. Add the chosen production origin’s exact callback at launch. Test sign-in, sign-out, unauthorized users, revoked profiles and RLS with approved accounts.
+- Confirm an active `admin_profiles` row with an allowed role. Use [the read-only verification query](../supabase/verification/verify_phase1.sql) to inspect schema and policies. A login alone does not grant dashboard access.
+- Pair `NEXT_PUBLIC_TURNSTILE_SITE_KEY` with runtime `TURNSTILE_SECRET_KEY`. Confirm the Worker rate limiter, trusted client IP and Turnstile hostnames. Follow Up Boss uses runtime `FOLLOW_UP_BOSS_API_KEY` and `FOLLOW_UP_BOSS_SYSTEM_KEY`. Validate consent, retention, deletion and the test destination before any end-to-end sample.
+- No credentials, sign-in tokens, customer submissions or third-party data exports belong in artifacts.
