@@ -285,3 +285,20 @@ body{background:var(--coastal-cream);color:var(--coastal-ink)}
 .community-fact-card li + li {margin-top:.75rem}
 .community-fact-card > a + a {margin-top:.55rem}
 .community-fact-card small {color:#465f50}
+
+/* Keep long citations readable even at narrow widths and high zoom. */
+.town-profile .eh-intro, .town-profile .eh-resource, .town-profile .eh-highlights span,
+.town-profile .community-fact-card, .eh-gallery-grid figcaption {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.compare-page .towns-kicker, .match-page .towns-kicker { color: #176538; }
+.eyebrow.dark { color: #795834; }
+.feature-card p, .guide-copy > p { color: #455e69; }
+.coming-soon { color: #465f61 !important; }
+.eh-sale-copy .eh-sale-note { color: #4a6150; }
+:where(a, input, select, button, textarea):focus-visible {
+  outline: 3px solid #155638;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
