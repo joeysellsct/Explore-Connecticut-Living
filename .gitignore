@@ -5,3 +5,9 @@ node_modules/
 *.log
 .DS_Store
 *.tsbuildinfo
+
+.open-next/
+.wrangler/
+artifacts/
+.dev.vars*
+__pycache__/

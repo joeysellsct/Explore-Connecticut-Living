@@ -2,6 +2,9 @@ import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 export const dynamic='force-dynamic';
 export default async function AdminDashboard(){
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    redirect('/admin/login?error=configuration');
+  }
   const client=await createSupabaseServerClient();
   const {data:{user},error}=await client.auth.getUser();
   if(error||!user)redirect('/admin/login');

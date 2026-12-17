@@ -21,9 +21,10 @@ export async function GET() {
     return Response.json({
       status: 'available',
       workerVersionId: version.id,
+      buildCommit: process.env.ECL_BUILD_COMMIT || null,
       workerVersionTag: version.tag ?? null,
       workerVersionCreatedAt: version.timestamp ?? null,
-      provenance: 'Cloudflare runtime version metadata; match version ID to Cloudflare deployment records and Git commit separately',
+      provenance: 'Build-reported revision only. Confirm the Worker version and source in Cloudflare deployment records.',
     }, {headers});
   } catch {
     return Response.json({status: 'unavailable', reason: 'Cloudflare runtime context not available'},

@@ -1,3 +1,4 @@
+import {isProductionOrigin} from '../../lib/indexing';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -13,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  // make Cloudflare preview or staging domains indexable.
  const host=new URL(siteUrl).hostname.toLowerCase();
  const preview=host==='localhost'||host.endsWith('.workers.dev')||host.endsWith('.pages.dev')||host.startsWith('staging.')||host.startsWith('preview.');
- const allowIndexing=process.env.ENABLE_PRODUCTION_INDEXING==='true'&&!preview&&siteUrl.startsWith('https://');
+ const allowIndexing=process.env.ENABLE_PRODUCTION_INDEXING==='true'&&!preview&&siteUrl.startsWith('https://')&&isProductionOrigin(siteUrl);
  return {...localizedSeo(locale,'',title,description),metadataBase:new URL(siteUrl),robots:{index:allowIndexing,follow:allowIndexing}};
 }
 export default async function LocaleLayout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}) {
