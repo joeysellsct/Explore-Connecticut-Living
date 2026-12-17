@@ -1,5 +1,329 @@
-// Official municipal visitor information reviewed 2026-11-06. These are not property-level claims.
-export const shorelineGuides: Record<string,{en:string;es:string;source:string;places:string[]}>={
+// Local visitor guides. Additional CTvisit sources are dated in each record. These are not property-level claims.
+export const shorelineGuides: Record<string,{en:string;es:string;source:string;places:string[];checkedOn?:string}>={
+  "bridgewater":{
+    "en": "For a first visit to Bridgewater, start with the Burnham Library calendar. Pair a library program with a walk through one of the town’s small parks or gardens. Ask the town office which paths and public spaces are open on your visit.",
+    "es": "Para conocer Bridgewater, consulta la agenda de la biblioteca Burnham y combina una actividad con un paseo por alguno de los pequeños parques o jardines del municipio. La alcaldía puede orientarte sobre los espacios públicos abiertos ese día.",
+    "source": "https://ctvisit.com/listings/town-bridgewater",
+    "places": [
+      "Burnham Library",
+      "Bridgewater town offices"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "canaan":{
+    "en": "Falls Village is the name to look for when planning a visit to the Town of Canaan. Its waterfalls are part of the village’s industrial history. Use the town’s Falls Village address when looking up recreation programs, since North Canaan has a separate municipal government.",
+    "es": "Para planear una visita al municipio de Canaan, busca Falls Village. Sus cascadas forman parte de la historia industrial de la localidad. Consulta los programas recreativos con la alcaldía de Falls Village, ya que North Canaan tiene su propio gobierno municipal.",
+    "source": "https://ctvisit.com/listings/town-canaan",
+    "places": [
+      "Falls Village"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "canterbury":{
+    "en": "In Canterbury, the Prudence Crandall Museum offers a starting point for exploring the history of education in Connecticut. Add Robert Manship Park or Kinne Preserve to the itinerary for time outdoors. Check the museum calendar before choosing a date.",
+    "es": "En Canterbury, el Museo Prudence Crandall permite explorar la historia de la educación en Connecticut. Para pasar parte del día al aire libre, incluye el parque Robert Manship o la reserva Kinne. Consulta el calendario del museo antes de elegir la fecha.",
+    "source": "https://ctvisit.com/listings/town-canterbury",
+    "places": [
+      "Prudence Crandall Museum",
+      "Robert Manship Park",
+      "Kinne Preserve"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "deep-river":{
+    "en": "Deep River has two useful destinations for a first walk. Main Street is lined with shops and places to eat, while Deep River Landing gives a view of the Connecticut River. The local historical society is a starting point for researching the buildings you pass.",
+    "es": "En Deep River puedes combinar dos paradas en un primer paseo. Main Street reúne tiendas y restaurantes, y desde Deep River Landing se ve el río Connecticut. La sociedad histórica local puede ayudarte a investigar los edificios que encuentres por el camino.",
+    "source": "https://ctvisit.com/listings/town-deep-river",
+    "places": [
+      "Deep River Landing",
+      "Deep River Historical Society"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "essex":{
+    "en": "Essex includes three villages along the Connecticut River corridor. Start at the Connecticut River Museum to explore the waterway, or look up visiting times at the Pratt House Museum for a closer look at domestic life in earlier centuries. Use the village name when checking directions.",
+    "es": "Essex reúne tres pueblos en la zona del río Connecticut. El Connecticut River Museum explica la historia del río y el museo Pratt House permite conocer la vida doméstica de otros siglos. Comprueba los horarios y usa el nombre de la localidad al buscar indicaciones.",
+    "source": "https://ctvisit.com/listings/town-essex",
+    "places": [
+      "Connecticut River Museum",
+      "Pratt House Museum"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "franklin":{
+    "en": "Franklin’s agricultural history and the industrial area in the south offer two ways to understand its landscape. Check the Woodward Museum for local history and the Calvert Library calendar for programs during the week you plan to visit.",
+    "es": "En Franklin, la tradición agrícola y la zona industrial del sur ayudan a explicar el paisaje del municipio. Consulta el Museo Woodward para conocer la historia local y la agenda de la biblioteca Calvert para encontrar actividades durante la semana de tu visita.",
+    "source": "https://ctvisit.com/listings/town-franklin",
+    "places": [
+      "Calvert Library",
+      "Woodward Museum"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "lebanon":{
+    "en": "Part of the mile-long Lebanon Green is still used for agriculture. The library and town hall share this center with historic sites. Check opening days for the War Office and the Lebanon Historical Society Museum before planning a walk around the green.",
+    "es": "Parte de la explanada de Lebanon Green, de una milla de largo, sigue dedicada a la agricultura. La biblioteca y la alcaldía comparten el centro con edificios históricos. Antes de recorrer la zona, consulta los días de apertura de la War Office y del museo de la sociedad histórica.",
+    "source": "https://ctvisit.com/listings/town-lebanon",
+    "places": [
+      "Lebanon Green",
+      "War Office",
+      "Lebanon Historical Society Museum"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "ledyard":{
+    "en": "A visit to Ledyard can follow the history of local work from farm tools at the Nathan Lester House to the town’s water-powered sawmill. Check demonstration dates before heading out. Colonel Ledyard Park offers a separate stop for outdoor recreation.",
+    "es": "En Ledyard puedes explorar antiguos oficios a través de las herramientas agrícolas de la casa Nathan Lester y del aserradero hidráulico. Comprueba las fechas de las demostraciones antes de salir. El parque Colonel Ledyard es otra opción para pasar tiempo al aire libre.",
+    "source": "https://ctvisit.com/listings/town-ledyard",
+    "places": [
+      "Nathan Lester House",
+      "Colonel Ledyard Park"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "lisbon":{
+    "en": "Rail history runs through Lisbon, where a railroad tunnel dates to the 1830s. To explore the town’s past, check the visiting schedule at the John Bishop House and Museum. The Anshei Israel Synagogue is another local landmark listed on the National Register of Historic Places.",
+    "es": "La historia ferroviaria de Lisbon incluye un túnel de la década de 1830. Para conocer el pasado del municipio, consulta el horario de la casa museo John Bishop. La sinagoga Anshei Israel también forma parte del Registro Nacional de Lugares Históricos.",
+    "source": "https://ctvisit.com/listings/town-lisbon",
+    "places": [
+      "John Bishop House and Museum",
+      "Anshei Israel Synagogue"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "montville":{
+    "en": "Montville’s Nature’s Art Village combines outdoor exhibits at The Dinosaur Place with other activities on the same grounds. Check the schedule for each attraction separately. For an evening event, look at the Mohegan Sun calendar and plan the route to the specific venue.",
+    "es": "En Montville, Nature’s Art Village reúne las exhibiciones al aire libre de The Dinosaur Place y otras actividades en el mismo recinto. Consulta el horario de cada atracción. Para una salida nocturna, revisa la agenda de Mohegan Sun y la ruta hasta la sala del evento.",
+    "source": "https://ctvisit.com/listings/town-montville",
+    "places": [
+      "Nature’s Art Village",
+      "The Dinosaur Place"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "new-hartford":{
+    "en": "The Farmington River flows through downtown New Hartford. For a day on the water, check conditions and access at Satan’s Kingdom State Recreation Area before leaving. In winter, Ski Sundown publishes a separate schedule for the slopes.",
+    "es": "El río Farmington atraviesa el centro de New Hartford. Si planeas pasar el día en el agua, comprueba las condiciones y el acceso a la zona recreativa estatal Satan’s Kingdom. En invierno, consulta el calendario de pistas de Ski Sundown.",
+    "source": "https://ctvisit.com/listings/town-new-hartford",
+    "places": [
+      "Farmington River",
+      "Ski Sundown"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "new-london":{
+    "en": "New London’s waterfront history is on display at the Custom House Maritime Museum. Check the Thames River Heritage Park water taxi schedule for a view from the river. On shore, the Garde Arts Center calendar lists performances to plan around.",
+    "es": "El Custom House Maritime Museum presenta la historia portuaria de New London. Para ver la ciudad desde el río, consulta el horario del taxi acuático de Thames River Heritage Park. En tierra, la programación del Garde Arts Center te permite planear una salida al teatro.",
+    "source": "https://ctvisit.com/listings/city-new-london",
+    "places": [
+      "Custom House Maritime Museum",
+      "Garde Arts Center"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "newington":{
+    "en": "Between Hartford and New Britain, Newington has walking trails and two historic houses to explore. Compare visiting days at the Enoch Kelsey and Kellogg-Eddy houses before planning a trip. For indoor recreation, check the ice schedule at Newington Arena.",
+    "es": "Entre Hartford y New Britain, Newington ofrece senderos y dos casas históricas. Compara los días de visita de las casas Enoch Kelsey y Kellogg-Eddy antes de salir. Para una actividad bajo techo, consulta los horarios de la pista de hielo de Newington Arena.",
+    "source": "https://ctvisit.com/listings/town-newington",
+    "places": [
+      "Enoch Kelsey House",
+      "Kellogg-Eddy House",
+      "Newington Arena"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "north-stonington":{
+    "en": "Stone walls are part of the landscape in North Stonington. The local historical society is a place to start researching how the land was used. Check visiting hours at Jonathan Edwards Winery or look up conservation land open to walkers before making the drive.",
+    "es": "Los muros de piedra forman parte del paisaje de North Stonington. La sociedad histórica local es un punto de partida para investigar el uso de la tierra. Antes del viaje, consulta los horarios de la bodega Jonathan Edwards o las reservas abiertas al público.",
+    "source": "https://ctvisit.com/listings/town-north-stonington",
+    "places": [
+      "North Stonington Historical Society",
+      "Jonathan Edwards Winery"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "norwich":{
+    "en": "In Norwich, compare the exhibition calendar at Slater Memorial Museum with the performance schedule at Norwich Arts Center. For a different view of local history, look up tours of the Leffingwell House Museum and the Joseph Carpenter Silversmith Shop.",
+    "es": "En Norwich, compara las exposiciones del Slater Memorial Museum con la cartelera del Norwich Arts Center. Para conocer la historia local desde otra perspectiva, consulta las visitas a la casa museo Leffingwell y al taller de platería Joseph Carpenter.",
+    "source": "https://ctvisit.com/listings/city-norwich",
+    "places": [
+      "Slater Memorial Museum",
+      "Norwich Arts Center",
+      "Leffingwell House Museum"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "old-lyme":{
+    "en": "Lyme Street is a starting point for exploring Old Lyme’s role in American Impressionism. Check current exhibitions at the Florence Griswold Museum and Lyme Art Association, then look up programs at the Roger Tory Peterson Estuary Center for a closer look at the landscape.",
+    "es": "Lyme Street es un punto de partida para explorar el papel de Old Lyme en el impresionismo estadounidense. Consulta las exposiciones del Museo Florence Griswold y de la Lyme Art Association. Los programas del Roger Tory Peterson Estuary Center permiten conocer de cerca el paisaje.",
+    "source": "https://ctvisit.com/listings/town-old-lyme",
+    "places": [
+      "Florence Griswold Museum",
+      "Lyme Art Association"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "old-saybrook":{
+    "en": "In Old Saybrook, the Connecticut River meets Long Island Sound. Before a visit to Harvey’s Beach, check the town’s seasonal access and parking rules. The Katharine Hepburn Cultural Arts Center and Museum offers a separate stop for exhibitions and performances.",
+    "es": "En Old Saybrook, el río Connecticut desemboca en el estrecho de Long Island. Antes de ir a Harvey’s Beach, consulta las reglas municipales de acceso y estacionamiento de temporada. El centro cultural y museo Katharine Hepburn ofrece exposiciones y espectáculos.",
+    "source": "https://ctvisit.com/listings/town-old-saybrook",
+    "places": [
+      "Harvey’s Beach",
+      "Katharine Hepburn Cultural Arts Center"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "pomfret":{
+    "en": "Pomfret’s stone walls and winding roads lead to several outdoor destinations. Check trail maps for Mashamoquet Brook State Park and Dennis Farm Preserve. The Brayton Grist Mill and Marcy Blacksmith Museum add a look at the trades once practiced here.",
+    "es": "Entre los muros de piedra y caminos sinuosos de Pomfret hay varias opciones para caminar. Consulta los mapas del parque estatal Mashamoquet Brook y la reserva Dennis Farm. El molino Brayton y el museo de herrería Marcy muestran antiguos oficios de la zona.",
+    "source": "https://ctvisit.com/listings/town-pomfret",
+    "places": [
+      "Mashamoquet Brook State Park",
+      "Dennis Farm Preserve"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "portland":{
+    "en": "In Portland, Brownstone Adventure Sports Park and Quarry Ridge Golf Course offer different ways to spend time outdoors. Check activity requirements and reservation windows directly with each site. Star Hill Family Farm is another stop to consider during the growing season.",
+    "es": "En Portland, Brownstone Adventure Sports Park y el campo de golf Quarry Ridge ofrecen distintas actividades al aire libre. Consulta los requisitos y los plazos de reserva de cada lugar. Durante la temporada de cultivo también puedes consultar las actividades de Star Hill Family Farm.",
+    "source": "https://ctvisit.com/listings/town-portland",
+    "places": [
+      "Brownstone Adventure Sports Park",
+      "Quarry Ridge Golf Course"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "preston":{
+    "en": "Preston Community Park is a starting point for exploring the town outdoors. For a farm visit, compare the seasonal calendars at Sweet Grass Creamery and Wicked Tulips Flower Farm. Check the farm’s opening date and ticket requirements before setting out.",
+    "es": "El parque comunitario de Preston es un punto de partida para recorrer el municipio al aire libre. Para visitar una granja, compara los calendarios de Sweet Grass Creamery y Wicked Tulips Flower Farm. Comprueba la fecha de apertura y los requisitos de entrada antes de salir.",
+    "source": "https://ctvisit.com/listings/town-preston",
+    "places": [
+      "Preston Community Park",
+      "Sweet Grass Creamery"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "putnam":{
+    "en": "The Quinebaug River shapes the center of Putnam. Start with a walk on the Putnam River Trail and leave time for the antiques shops. If you plan to stay for a show at the Bradley Playhouse, check the performance calendar and parking options in advance.",
+    "es": "El río Quinebaug marca el paisaje del centro de Putnam. Empieza con un paseo por Putnam River Trail y reserva tiempo para las tiendas de antigüedades. Para asistir a una función en el Bradley Playhouse, consulta antes la cartelera y las opciones de estacionamiento.",
+    "source": "https://ctvisit.com/listings/town-putnam",
+    "places": [
+      "Putnam River Trail",
+      "Bradley Playhouse"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "roxbury":{
+    "en": "In Roxbury, look up the Roxbury Land Trust trail map for Mine Hill Preserve. Nearby destinations with similar names can lead to different entrances, so use the preserve as your destination for a hike. Check Maple Bank Farm for seasonal produce on the way home.",
+    "es": "En Roxbury, busca el mapa de senderos de Mine Hill Preserve en la página del Roxbury Land Trust. Hay lugares de nombre similar con entradas distintas, así que usa el nombre de la reserva para llegar a la caminata. Consulta la oferta de temporada de Maple Bank Farm al regresar.",
+    "source": "https://ctvisit.com/listings/town-roxbury",
+    "places": [
+      "Mine Hill Preserve",
+      "Maple Bank Farm"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "salisbury":{
+    "en": "Lakeville, Taconic, Lime Rock and Amesville are all part of Salisbury. Use the village name as well as the town when checking directions. For an outdoor visit, compare access to the Appalachian Trail and Mount Riga State Park, or consult the event calendar at Lime Rock Park.",
+    "es": "Lakeville, Taconic, Lime Rock y Amesville forman parte de Salisbury. Usa tanto el nombre del pueblo como el del municipio al consultar la ruta. Para una salida al aire libre, compara los accesos al sendero de los Apalaches y al parque estatal Mount Riga o revisa la agenda de Lime Rock Park.",
+    "source": "https://ctvisit.com/listings/town-salisbury",
+    "places": [
+      "Lime Rock Park",
+      "Mount Riga State Park"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "scotland":{
+    "en": "Scotland’s Huntington and Waldo homesteads highlight the history of rural Connecticut. Compare their visitor schedules with the opening days of the D’Elia Antique Tool Museum. For time outdoors, check the trail information for Mohegan State Forest.",
+    "es": "Las casas históricas Huntington y Waldo de Scotland permiten conocer el pasado rural de Connecticut. Compara sus horarios con los del museo de herramientas antiguas D’Elia. Para caminar al aire libre, consulta los senderos del bosque estatal Mohegan.",
+    "source": "https://ctvisit.com/listings/town-scotland",
+    "places": [
+      "Huntington Homestead",
+      "Waldo Homestead",
+      "Mohegan State Forest"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "south-windsor":{
+    "en": "A visit to South Windsor can include an exhibit at Wood Memorial Library & Museum and a program at Nowashe Village. Check the event calendar before choosing a date. The Shops at Evergreen Walk offer a separate stop for shopping and dining.",
+    "es": "Una visita a South Windsor puede incluir una exposición en Wood Memorial Library & Museum y una actividad en Nowashe Village. Revisa el calendario antes de elegir la fecha. The Shops at Evergreen Walk es otra parada para hacer compras y comer.",
+    "source": "https://ctvisit.com/listings/town-south-windsor",
+    "places": [
+      "Wood Memorial Library & Museum",
+      "Nowashe Village"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "sterling":{
+    "en": "Ekonk Hill Turkey Farm in Sterling offers a way to explore local agriculture, with farm animals and ice cream among the activities listed by Connecticut’s tourism office. Ask which activities are available on the day of your visit, especially outside the summer season.",
+    "es": "En Sterling, Ekonk Hill Turkey Farm permite conocer la agricultura local. La oficina de turismo de Connecticut menciona los animales de la granja y los helados entre sus atractivos. Confirma qué actividades se ofrecen el día de tu visita, sobre todo fuera del verano.",
+    "source": "https://ctvisit.com/listings/town-sterling",
+    "places": [
+      "Ekonk Hill Turkey Farm"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "tolland":{
+    "en": "Tolland has two house museums to put on a local history itinerary, the Hicks-Stearns Family Museum and the Daniel Benton Homestead. Check tour dates separately. The Knofla South Conservation Area and Nye-Holman State Forest offer options for a walk outdoors.",
+    "es": "En Tolland, las casas museo Hicks-Stearns y Daniel Benton permiten organizar un recorrido histórico. Consulta las fechas de visita de cada una. Para caminar al aire libre, puedes explorar la zona de conservación Knofla South y el bosque estatal Nye-Holman.",
+    "source": "https://ctvisit.com/listings/town-tolland",
+    "places": [
+      "Hicks-Stearns Family Museum",
+      "Knofla South Conservation Area"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "warren":{
+    "en": "Warren’s farm calendar changes with the growing season. Check what is ready for picking at Angevine Farm before making the trip. For a walk, compare the access points and trail maps for Above All State Park and Wyantenock State Forest.",
+    "es": "El calendario agrícola de Warren cambia con la estación. Antes de ir a Angevine Farm, consulta qué productos se pueden cosechar. Para una caminata, compara los accesos y mapas del parque estatal Above All y del bosque estatal Wyantenock.",
+    "source": "https://ctvisit.com/listings/town-warren",
+    "places": [
+      "Angevine Farm",
+      "Above All State Park",
+      "Wyantenock State Forest"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "washington":{
+    "en": "In Washington, plan a garden visit around the opening days of Hollister House Garden and the programs at the Judy Black Memorial Park & Gardens. The Institute for American Indian Studies is another local destination with its own calendar of exhibits and events.",
+    "es": "En Washington, organiza una visita a los jardines según los días de apertura de Hollister House Garden y las actividades de Judy Black Memorial Park & Gardens. El Institute for American Indian Studies cuenta con su propia programación de exposiciones y eventos.",
+    "source": "https://ctvisit.com/listings/town-washington",
+    "places": [
+      "Judy Black Memorial Park & Gardens",
+      "Hollister House Garden"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "winchester":{
+    "en": "Winsted is a useful search term when looking for events in Winchester. Check Whiting Mills for studio events and the American Museum of Tort Law for exhibitions. The Winchester Historical Society can help place these stops in the town’s history.",
+    "es": "Al buscar eventos en Winchester, incluye también el nombre Winsted. Consulta las actividades de los talleres de Whiting Mills y las exposiciones del American Museum of Tort Law. La sociedad histórica de Winchester puede ayudarte a situar estos lugares en la historia local.",
+    "source": "https://ctvisit.com/listings/town-winchesterwinsted",
+    "places": [
+      "Whiting Mills",
+      "American Museum of Tort Law"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "windsor-locks":{
+    "en": "Windsor Locks has two distinct transportation landmarks, the historic canal and Bradley International Airport. Check the seasonal trail schedule at Windsor Locks Canal State Park. If you are planning a commute, time the drive to your destination separately from the airport route.",
+    "es": "El canal histórico y el Aeropuerto Internacional Bradley son dos puntos de referencia del transporte en Windsor Locks. Consulta el calendario de temporada del sendero del parque estatal Windsor Locks Canal. Para calcular tus traslados diarios, mide el tiempo hasta tu destino por separado de la ruta al aeropuerto.",
+    "source": "https://ctvisit.com/listings/town-windsor-locks",
+    "places": [
+      "Windsor Locks Canal State Park",
+      "Bradley International Airport"
+    ],
+    "checkedOn": "2026-12-17"
+  },
+  "woodbury":{
+    "en": "Woodbury’s antiques trail brings together several stops, so check each shop’s opening days when planning a route. For time outdoors, look up public trails at Flanders Nature Center & Land Trust. Hogpen Hill Farms has a separate visiting calendar.",
+    "es": "La ruta de antigüedades de Woodbury reúne varias paradas. Consulta los días de apertura de cada tienda al planear el recorrido. Para caminar al aire libre, busca los senderos públicos de Flanders Nature Center & Land Trust. Hogpen Hill Farms tiene su propio calendario de visitas.",
+    "source": "https://ctvisit.com/listings/town-woodbury",
+    "places": [
+      "Woodbury Antiques Trail",
+      "Flanders Nature Center & Land Trust"
+    ],
+    "checkedOn": "2026-12-17"
+  },
   southington:{
     en:"Southington and Plantsville offer town parks and recreation areas including Crescent Lake, Panthorn Park, Recreation Park, Veterans Memorial Park and the town's hiking and biking trail. The town's 2022 annual report identifies these among its municipal recreation facilities; current trail access, swimming rules, programs and maintenance closures should be checked with the Recreation Department before visiting. The same report identifies the Southington Public Library and Barnes Museum as community resources. When evaluating a move, confirm school enrollment with the district, obtain the current assessment and tax bill for the specific parcel, and check water, sewer, electricity and internet service at the address. The town's annual report describes separate water and sewer departments, but does not establish service availability for every property.",
     es:"Southington y Plantsville cuentan con parques y espacios recreativos municipales, entre ellos Crescent Lake, Panthorn Park, Recreation Park, Veterans Memorial Park y un sendero para caminar y andar en bicicleta. El informe anual municipal de 2022 los incluye entre sus instalaciones recreativas; antes de visitar, consulta con el Departamento de Recreación el acceso actual, las reglas para nadar, los programas y los posibles cierres por mantenimiento. El mismo informe identifica la Biblioteca Pública de Southington y el Museo Barnes como recursos comunitarios. Si piensas mudarte, confirma la inscripción escolar con el distrito, solicita la tasación y la factura de impuestos vigentes de la parcela y verifica el agua, alcantarillado, electricidad e internet en la dirección concreta. El informe municipal describe departamentos separados de agua y alcantarillado, pero no garantiza la disponibilidad en todas las propiedades.",

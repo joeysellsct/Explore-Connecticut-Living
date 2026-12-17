@@ -1,7 +1,56 @@
 // Only show town-specific photos after checking the image's location and reuse license.
 // Wikimedia Commons file descriptions supply attribution and license information.
-export type TownPhoto={title:string;titleEs?:string;file:string;credit:string;license:string;licenseUrl:string};
+export type TownPhoto={title:string;titleEs?:string;file:string;credit:string;license:string;licenseUrl:string;checkedOn?:string};
 export const townPhotography:Record<string,TownPhoto[]>={
+ "brookfield": [
+  {"title": "Bandstand beside the lawn", "titleEs": "Quiosco de música junto al césped", "file": "Brookfield Bandstand.jpg", "credit": "AirportExpert", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "Stone wall and gardens at the Brookfield Nature Center", "titleEs": "Muro de piedra y jardines del centro de naturaleza de Brookfield", "file": "Brookfield Nature Center Stone Wall & Garden.jpg", "credit": "AirportExpert", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "Town Hall and flagpole", "titleEs": "Alcaldía y mástil de la bandera", "file": "Brookfield, CT Town Hall with Garden.jpg", "credit": "AirportExpert", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "easton": [
+  {"title": "Yellow storefront and outdoor displays in Easton", "titleEs": "Fachada amarilla de una tienda con productos al aire libre en Easton", "file": "Easton, Connecticut.jpg", "credit": "Doug Kerr", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "checkedOn": "2026-12-17"},
+  {"title": "Historic grist mill along a snowy stream", "titleEs": "Antiguo molino de grano junto a un arroyo nevado", "file": "Grist Mill II.JPG", "credit": "Karl Thomas Moore", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+  {"title": "Brick facade and cupola of Easton Town Hall", "titleEs": "Fachada de ladrillo y cúpula de la alcaldía de Easton", "file": "Town Hall, Easton, Connecticut.jpg", "credit": "Doug Kerr", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "checkedOn": "2026-12-17"},
+ ],
+ "monroe": [
+  {"title": "Reflections on Great Hollow Lake at Wolfe Park", "titleEs": "Reflejos en el lago Great Hollow del parque Wolfe", "file": "Great Hollow Lake at William E. Wolfe Park in Monroe, Connecticut, viewed from east side.jpg", "credit": "RabinoWIN", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "East Village–Barn Hill one-room schoolhouse", "titleEs": "Antigua escuela de una sola aula de East Village–Barn Hill", "file": "Monroe Connecticut one-room schoolhouse.JPG", "credit": "Michaelphayes", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "newtown": [
+  {"title": "Wooded shoreline of Lake Zoar near Sandy Hook", "titleEs": "Orilla arbolada del lago Zoar cerca de Sandy Hook", "file": "Lake Zoar 106.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "Fall foliage along Main Street", "titleEs": "Árboles en otoño en Main Street", "file": "Main Street, Newtown CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Front entrance to the Matthew Curtiss Jr. House", "titleEs": "Entrada principal de la casa de Matthew Curtiss Jr.", "file": "Matthew Curtiss Jr House, Newtown CT.jpg", "credit": "John Phelan", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "redding": [
+  {"title": "Horses beside a barn at New Pond Farm", "titleEs": "Caballos junto a un granero de New Pond Farm", "file": "Dairy farm in Redding, Connecticut.JPG", "credit": "Casoulman", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Path to the pond at Huntington State Park", "titleEs": "Sendero hacia el estanque del parque estatal Huntington", "file": "Huntington-Park.jpg", "credit": "AskJoanne", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Lawn and church at Redding Center", "titleEs": "Césped e iglesia en Redding Center", "file": "Redding Center.JPG", "credit": "Casoulman", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "shelton": [
+  {"title": "Snow-covered trees in Shelton", "titleEs": "Árboles cubiertos de nieve en Shelton", "file": "Shelton, Connecticut winter - panoramio.jpg", "credit": "Делян Ковачев", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Front steps and flag on a summer day in Shelton", "titleEs": "Escalinata y bandera en un día de verano en Shelton", "file": "Shelton, CT summer - panoramio.jpg", "credit": "Делян Ковачев", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "sherman": [
+  {"title": "Former 1886 town hall in the Sherman Historic District", "titleEs": "Antigua alcaldía de 1886 en el distrito histórico de Sherman", "file": "OldTownHallShermanCT.jpg", "credit": "Doug Kerr", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "checkedOn": "2026-12-17"},
+ ],
+ "stratford": [
+  {"title": "Amtrak train above Main Street", "titleEs": "Tren de Amtrak sobre Main Street", "file": "P1010047 Stratford.jpg", "credit": "Lexcie", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Metro-North train crossing the Main Street bridge", "titleEs": "Tren de Metro-North en el puente de Main Street", "file": "P1010062 Stratford.jpg", "credit": "Lexcie", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+ ],
+ "trumbull": [
+  {"title": "Red exterior of the Burroughs Cider Mill", "titleEs": "Fachada roja del molino de sidra Burroughs", "file": "Burroughs Cider Mill 1884.jpg", "credit": "Tomticker5", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "checkedOn": "2026-12-17"},
+  {"title": "Trail information board at the Pequonnock Valley Greenway", "titleEs": "Panel informativo del sendero del valle de Pequonnock", "file": "Housatonic rail trail head 072.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "Wooded rail trail south of Whitney Avenue", "titleEs": "Sendero arbolado sobre la antigua vía al sur de Whitney Avenue", "file": "Trumbull south of Whitney Avenue 161.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+ "westport": [
+  {"title": "Aerial view of the waterfront and bridge in Westport", "titleEs": "Vista aérea de la ribera y el puente de Westport", "file": "Westport, Connecticut downtown.jpg", "credit": "Quintin Soloviev", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "checkedOn": "2026-12-17"},
+  {"title": "Sand fence at Sherwood Island State Park", "titleEs": "Cerca en la arena del parque estatal Sherwood Island", "file": "Sherwood Island State Park II.jpg", "credit": "Karl Thomas Moore", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "checkedOn": "2026-12-17"},
+ ],
+ "wilton": [
+  {"title": "Red facade of the historic Betts-Sturgis-Blackmar House", "titleEs": "Fachada roja de la casa histórica Betts-Sturgis-Blackmar", "file": "Betts-Sturgis-Blackmar house 079.JPG", "credit": "Pedro Xing", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+  {"title": "Tree-lined entrance to Wilton High School in 2024", "titleEs": "Entrada arbolada de Wilton High School en 2024", "file": "Wilton High School, 2024 (2).jpg", "credit": "Packer1028", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "checkedOn": "2026-12-17"},
+ ],
+
  // Greenwich: Commons image identity, location, creator and license checked 2026-10-30.
  // https://commons.wikimedia.org/wiki/File:Greenwich_Ave.jpg
  // https://commons.wikimedia.org/wiki/File:Greenwich_Point_Park_4-_beach.jpg
