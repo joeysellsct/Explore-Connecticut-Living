@@ -313,3 +313,18 @@ body{background:var(--coastal-cream);color:var(--coastal-ink)}
 @media (max-width:700px) {
   .eh-gallery-grid:has(>figure:nth-child(2):last-child) { grid-template-rows: repeat(2,250px); }
 }
+.municipal-filter {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .55rem 1rem;
+  align-items: center; margin-block: 1.4rem; max-width: 46rem; color: #163f29;
+}
+.municipal-filter label { font-weight: 750; grid-column: 1 / -1; }
+.municipal-filter input {
+  font: inherit; min-width: 0; width: 100%; padding: .85rem; border: 1px solid #637569;
+  border-radius: .65rem; color: #12251a; background: white; grid-column: 1 / -1;
+}
+.municipal-filter input::placeholder { color: #53675c; }
+.municipal-filter button {
+  color: #145734; border: 1px solid #637569; border-radius: .65rem;
+  padding: .7rem; font: inherit; cursor: pointer; background: white;
+}
+.municipal-filter button:disabled { color: #53675c; cursor: default; }

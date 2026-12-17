@@ -88,6 +88,25 @@ async function interactions(locale){
     await page.waitForURL((locale==='en'?'/es':'/en')+'/towns/milford');
     assert.equal(await page.locator('html').getAttribute('lang'),locale==='en'?'es':'en');
   });
+  await test('municipal-filter',async()=>{
+    await load(page,root+'/towns/milford');
+    const input=page.locator('.municipal-filter input');
+    const cards=page.locator('.municipal-filter + .eh-resource-grid a');
+    const full=await cards.count();
+    assert.ok(full>100);
+    await input.fill('GIS');
+    await page.waitForFunction(n=>{
+      const count=document.querySelectorAll('.municipal-filter + .eh-resource-grid a').length;
+      return count>0&&count<n;
+    },full);
+    assert.ok((await cards.allTextContents()).every(s=>/gis/i.test(s)));
+    await input.fill('no-such-resource-000');
+    await cards.first().waitFor({state:'detached'});
+    await page.locator('.municipal-filter button').press('Enter');
+    await cards.first().waitFor();
+    assert.equal(await cards.count(),full);
+    assert.ok(await input.evaluate(el=>document.activeElement===el));
+  });
   await test('tax',async()=>{
     await load(page,root+'/towns/west-haven');
     assert.equal(await page.locator('.tax-estimate strong').count(),0);
