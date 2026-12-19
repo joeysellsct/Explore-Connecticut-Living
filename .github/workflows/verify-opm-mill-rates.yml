@@ -1,0 +1,18 @@
+name: Verify statewide OPM mill rates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 12 * * 1'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/opm-mill-rates.test.mjs
+      - run: node scripts/check-opm-mill-rates.mjs
