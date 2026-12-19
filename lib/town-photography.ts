@@ -459,4 +459,59 @@ export const townPhotography:Record<string,TownPhoto[]>={
   {"title":"Wall Street Historic District in Norwalk (photographed 2016)","titleEs":"Distrito histórico de Wall Street en Norwalk (fotografía de 2016)","file":"NorwalkCT WallStreetHD2.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
 
+ // brookfield: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Brookfield%2C_Connecticut_Town_Hall.jpg
+ 'brookfield': [
+  {"title":"Brookfield Town Hall (2025)","titleEs":"Ayuntamiento de Brookfield (2025)","file":"Brookfield, Connecticut Town Hall.jpg","credit":"AirportExpert","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+ ],
+ // easton: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Easton%2C_Connecticut.jpg
+ 'easton': [
+  {"title":"Easton Town Hall (2010)","titleEs":"Ayuntamiento de Easton (2010)","file":"Town Hall, Easton, Connecticut.jpg","credit":"Doug Kerr","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
+ ],
+ // monroe: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall_Monroe_Connecticut.jpg
+ 'monroe': [
+  {"title":"Monroe Town Hall (2017)","titleEs":"Ayuntamiento de Monroe (2017)","file":"Town Hall Monroe Connecticut.jpg","credit":"Michaelphayes","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // newtown: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:NewtownCT_BoroughHD_2.jpg
+ 'newtown': [
+  {"title":"Newtown Borough Historic District (2016)","titleEs":"Distrito histórico de Newtown Borough (2016)","file":"NewtownCT BoroughHD 2.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // redding: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Redding_CT_Historical_Plaque.jpg
+ 'redding': [
+  {"title":"Historical plaque in Redding Center (2018)","titleEs":"Placa histórica de Redding Center (2018)","file":"Redding CT Historical Plaque.jpg","credit":"Aab254","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // shelton: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:SheltonCT_HuntingtonCenterHD1.jpg
+ 'shelton': [
+  {"title":"Huntington Center Historic District, Shelton (2016)","titleEs":"Distrito histórico de Huntington Center, Shelton (2016)","file":"SheltonCT HuntingtonCenterHD1.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // sherman: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:OldTownHallShermanCT.jpg
+ 'sherman': [
+  {"title":"Historic 1886 Sherman Town Hall (photographed 2011)","titleEs":"Ayuntamiento histórico de Sherman de 1886 (fotografía de 2011)","file":"OldTownHallShermanCT.jpg","credit":"Doug Kerr","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
+ ],
+ // stratford: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:StratfordCT_NathanielBBoothHouse.jpg
+ 'stratford': [
+  {"title":"Historic Nathan B. Booth House, Stratford (2016)","titleEs":"Casa histórica Nathan B. Booth, Stratford (2016)","file":"StratfordCT NathanielBBoothHouse.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // trumbull: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Beardsley_Morrissey_House_1800.jpg
+ 'trumbull': [
+  {"title":"Historic Beardsley-Morrissey House on Main Street (2011)","titleEs":"Casa histórica Beardsley-Morrissey en Main Street (2011)","file":"Beardsley Morrissey House 1800.jpg","credit":"Tomticker5","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
+ // westport: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:Wesport_Town_Hall%2C_Westport_CT.jpg
+ 'westport': [
+  {"title":"Westport Town Hall on Myrtle Avenue (2016)","titleEs":"Ayuntamiento de Westport en Myrtle Avenue (2016)","file":"Wesport Town Hall, Westport CT.jpg","credit":"Jllm06","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // wilton: location, date, creator and reuse rights checked on Commons 2026-12-18.
+ // https://commons.wikimedia.org/wiki/File:WiltonCTTownHallFront11112007.JPG
+ 'wilton': [
+  {"title":"Wilton Town Hall (2007)","titleEs":"Ayuntamiento de Wilton (2007)","file":"WiltonCTTownHallFront11112007.JPG","credit":"Noroton","license":"Public domain (author release)","licenseUrl":"https://commons.wikimedia.org/wiki/File:WiltonCTTownHallFront11112007.JPG"},
+ ],
 };
