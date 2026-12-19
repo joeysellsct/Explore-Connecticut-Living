@@ -3,6 +3,7 @@
 import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
 import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
 import { townHighlights } from '../lib/town-highlights.ts';
+import { shorelineGuides } from '../lib/shoreline-guides.ts';
 import { townOfficialLinks } from '../lib/town-official-links.ts';
 import { townPhotography } from '../lib/town-photography.ts';
 import { townRestaurants } from '../lib/town-restaurants.ts';
@@ -27,9 +28,14 @@ const restaurantCount = slug => {
   return new Set(listings.map(({name}) => name.toLocaleLowerCase('en-US').replace(/[’']/g, '').trim())).size;
 };
 
+// Match the town page's actual guide lookup, including its compact-key fallback.
+const hasBilingualText = guide => Boolean(guide?.en?.trim() && guide?.es?.trim());
+const shorelineBySlug = slug => shorelineGuides[slug] ?? shorelineGuides[slug.replace(/-/g, '')];
 const rows = towns.map(town => ({
   ...town,
-  bilingualGuide: Boolean(townHighlights[town.slug]?.en?.trim() && townHighlights[town.slug]?.es?.trim()),
+  bilingualGuide: hasBilingualText(townHighlights[town.slug]) || hasBilingualText(shorelineBySlug(town.slug)),
+  bilingualHighlight: hasBilingualText(townHighlights[town.slug]),
+  bilingualShorelineGuide: hasBilingualText(shorelineBySlug(town.slug)),
   municipalLinks: townOfficialLinks[town.slug]?.length ?? 0,
   restaurants: restaurantCount(town.slug),
   photos: townPhotography[town.slug]?.length ?? 0,
