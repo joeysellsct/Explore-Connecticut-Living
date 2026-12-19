@@ -1,0 +1,69 @@
+// Statewide FY2027 tax source monitor. Read-only: a mismatch needs review, never silent publication.
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
+import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
+
+export const sourceUrl = 'https://data.ct.gov/resource/emyx-j53e.json';
+export const fiscalYear = 2027;
+const expected = new Map(towns.map(t => [t.name.toLowerCase(), t.slug]));
+const limit = 1000;
+
+export function collectBaseRates(rows) {
+  if (!Array.isArray(rows) || rows.length >= limit) throw new Error('Invalid or potentially truncated OPM response');
+  if (expected.size !== 169) throw new Error('Town catalog must contain 169 unique names');
+  const codes = new Set();
+  const rates = {};
+  for (const row of rows) {
+    if (!row || Number(row.fiscal_year) !== fiscalYear) throw new Error('Unexpected fiscal year in OPM response');
+    if (row.service_district_code == null || String(row.town_code) !== String(row.service_district_code)) continue;
+    const code = Number(row.town_code);
+    if (!Number.isInteger(code) || code < 1 || code > 169) continue; // other municipal/district entities
+    const slug = expected.get(String(row.municipality).trim().toLowerCase());
+    if (!slug || codes.has(code) || Object.hasOwn(rates, slug)) throw new Error('Unknown or duplicate municipal base row: ' + row.municipality);
+    const raw = row.mill_rate_real_personal;
+    const rate = Number(raw);
+    if (raw == null || String(raw).trim() === '' || !Number.isFinite(rate) || rate <= 0) {
+      throw new Error('Missing or invalid municipal real/personal property rate for ' + slug);
+    }
+    codes.add(code);
+    rates[slug] = rate;
+  }
+  const missing = towns.map(t => t.slug).filter(slug => !Object.hasOwn(rates, slug));
+  if (missing.length || codes.size !== 169) throw new Error('Incomplete base-rate data: ' + missing.join(', '));
+  return rates;
+}
+
+export function compareRates(observed, existing = fy2027MillRates) {
+  return [...new Set([...Object.keys(existing), ...Object.keys(observed)])].sort()
+    .filter(slug => existing[slug] !== observed[slug])
+    .map(slug => ({slug, previous: existing[slug] ?? null, observed: observed[slug] ?? null}));
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  if (argv.length && (argv.length !== 2 || argv[0] !== '--input')) throw new Error('Usage: node scripts/check-opm-mill-rates.mjs [--input response.json]');
+  let rows;
+  if (argv.length) {
+    rows = JSON.parse(await readFile(argv[1], 'utf8'));
+  } else {
+    const u = new URL(sourceUrl);
+    u.searchParams.set('$select', 'fiscal_year,town_code,service_district_code,municipality,mill_rate_real_personal');
+    u.searchParams.set('$where', 'fiscal_year=' + fiscalYear);
+    u.searchParams.set('$limit', String(limit));
+    u.searchParams.set('$order', 'town_code,municipality');
+    const response = await fetch(u, {signal: AbortSignal.timeout(30000), redirect: 'error', headers: {accept:'application/json'}});
+    if (!response.ok) throw new Error('OPM API HTTP ' + response.status);
+    rows = await response.json();
+  }
+  const observed = collectBaseRates(rows);
+  const changes = compareRates(observed);
+  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes}, null, 2));
+  if (changes.length) {
+    console.error('OPM revisions need review; published rates were not changed. Reconcile against the official source before committing.');
+    process.exitCode = 2;
+  }
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}
