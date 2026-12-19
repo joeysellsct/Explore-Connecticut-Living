@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
+import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
+import { collectBaseRates, compareRates } from '../scripts/check-opm-mill-rates.mjs';
+
+const fixture = () => towns.map((town, i) => ({
+  fiscal_year:'2027', town_code:String(i+1), service_district_code:String(i+1),
+  municipality:town.name, mill_rate_real_personal:String(fy2027MillRates[town.slug])
+}));
+test('all 169 canonical town slugs have finite positive FY2027 base rates', () => {
+  assert.equal(towns.length, 169);
+  assert.deepEqual(Object.keys(fy2027MillRates).sort(), towns.map(t=>t.slug).sort());
+  assert.ok(Object.values(fy2027MillRates).every(rate=>Number.isFinite(rate)&&rate>0));
+  assert.equal(fy2027MillRates.milford, 28.67);
+  assert.equal(fy2027MillRates['west-haven'], 25.58);
+});
+test('base row selection ignores special districts and motor vehicle rates', () => {
+  const rows = fixture();
+  rows[0].mill_rate_motor_vehicle = '1';
+  rows.push({fiscal_year:'2027',town_code:'1',service_district_code:'301',municipality:'Special district',mill_rate_real_personal:'1'});
+  assert.deepEqual(collectBaseRates(rows), fy2027MillRates);
+});
+test('missing, blank, duplicate and wrong-year data fail closed', () => {
+  assert.throws(()=>collectBaseRates(fixture().slice(1)), /Incomplete/);
+  for (const invalid of ['', null, 'abc', '0', '-2']) {
+    const rows=fixture(); rows[0].mill_rate_real_personal=invalid;
+    assert.throws(()=>collectBaseRates(rows), /invalid/);
+  }
+  const duplicate=fixture(); duplicate.push({...duplicate[0]});
+  assert.throws(()=>collectBaseRates(duplicate), /duplicate/);
+  const wrongYear=fixture(); wrongYear[0].fiscal_year='2026';
+  assert.throws(()=>collectBaseRates(wrongYear), /fiscal year/);
+  const wrongName=fixture(); wrongName[0].municipality='Not a municipality';
+  assert.throws(()=>collectBaseRates(wrongName), /Unknown/);
+});
+test('monitor reports modifications rather than replacing existing data', () => {
+  assert.deepEqual(compareRates(collectBaseRates(fixture())), []);
+  const edited={...fy2027MillRates,milford:29};
+  assert.deepEqual(compareRates(edited), [{slug:'milford',previous:28.67,observed:29}]);
+});
