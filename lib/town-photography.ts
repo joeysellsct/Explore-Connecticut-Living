@@ -539,4 +539,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'bristol': [
   {"title":"American Clock and Watch Museum in Bristol (2008)","titleEs":"Museo Americano del Reloj en Bristol (2008)","file":"AmericanClockAndWatchMuseumBristolCT.jpg","credit":"Jerry Dougherty","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
  ],
+ // Burlington: Commons location, author and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Elton_Tavern,_Burlington_CT.jpg
+ 'burlington': [
+  {"title":"Elton Tavern in Burlington (2018)","titleEs":"Taberna Elton en Burlington (2018)","file":"Elton Tavern, Burlington CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
