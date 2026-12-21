@@ -514,4 +514,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'wilton': [
   {"title":"Wilton Town Hall (2007)","titleEs":"Ayuntamiento de Wilton (2007)","file":"WiltonCTTownHallFront11112007.JPG","credit":"Noroton","license":"Public domain (author release)","licenseUrl":"https://commons.wikimedia.org/wiki/File:WiltonCTTownHallFront11112007.JPG"},
  ],
+ // berlin: Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:KelseyHouse_BerlinCT.jpg
+ 'berlin': [
+  {"title":"Ezekiel Kelsey House in Berlin (2006)","titleEs":"Casa Ezekiel Kelsey en Berlin (2006)","file":"KelseyHouse BerlinCT.jpg","credit":"Jerry Dougherty","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
+ ],
+ // lebanon: Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:LebanonCT_TownHall.jpg
+ 'lebanon': [
+  {"title":"Lebanon Town Hall (2016)","titleEs":"Ayuntamiento de Lebanon (2016)","file":"LebanonCT TownHall.jpg","credit":"Magicpiano","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
 };
