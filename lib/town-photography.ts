@@ -524,4 +524,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'lebanon': [
   {"title":"Lebanon Town Hall (2016)","titleEs":"Ayuntamiento de Lebanon (2016)","file":"LebanonCT TownHall.jpg","credit":"Magicpiano","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
+ // Bloomfield: Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Oliver_Filley_House,_Bloomfield,_CT.jpg
+ 'bloomfield': [
+  {"title":"Historic Oliver Filley House in Bloomfield (2020)","titleEs":"Casa histórica Oliver Filley en Bloomfield (2020)","file":"Oliver Filley House, Bloomfield, CT.jpg","credit":"Jessicalarkin","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
