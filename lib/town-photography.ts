@@ -544,4 +544,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'burlington': [
   {"title":"Elton Tavern in Burlington (2018)","titleEs":"Taberna Elton en Burlington (2018)","file":"Elton Tavern, Burlington CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // East Granby: Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:EastGranbyCT_Library.jpg
+ 'east-granby': [
+  {"title":"East Granby Public Library (2016)","titleEs":"Biblioteca pública de East Granby (2016)","file":"EastGranbyCT Library.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
