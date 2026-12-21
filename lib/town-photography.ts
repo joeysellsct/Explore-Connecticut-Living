@@ -559,4 +559,19 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'east-windsor': [
   {"title":"Scantic River at the Melrose Road park access in East Windsor (2016)","titleEs":"Río Scantic junto al acceso al parque por Melrose Road en East Windsor (2016)","file":"EastWindsorCT ScanticRiver.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Enfield_High_School_Atrium.jpg
+ 'enfield': [
+  {"title":"Enfield High School entrance and atrium (2016)","titleEs":"Entrada y atrio de Enfield High School (2016)","file":"Enfield High School Atrium.jpg","credit":"DOTArchive","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Farmington%2C_Connecticut.png
+ 'farmington': [
+  {"title":"Aerial view of downtown Farmington (2020)","titleEs":"Vista aérea del centro de Farmington (2020)","file":"Farmington, Connecticut.png","credit":"Spongetastic69","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // Commons location, creator, date and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:WindsorLocksCT_EnfieldCanalAtElmStreet.jpg
+ 'windsor-locks': [
+  {"title":"Enfield Canal at Elm Street in Windsor Locks (2016)","titleEs":"Canal de Enfield junto a Elm Street en Windsor Locks (2016)","file":"WindsorLocksCT EnfieldCanalAtElmStreet.jpg","credit":"Magicpiano","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
 };
