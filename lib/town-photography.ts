@@ -549,4 +549,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'east-granby': [
   {"title":"East Granby Public Library (2016)","titleEs":"Biblioteca pública de East Granby (2016)","file":"EastGranbyCT Library.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:EastHartfordCT_MakensBemontHouse.jpg
+ 'east-hartford': [
+  {"title":"Makens Bemont House in East Hartford (2011)","titleEs":"Casa Makens Bemont en East Hartford (2011)","file":"EastHartfordCT MakensBemontHouse.jpg","credit":"Jerry Dougherty","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:EastWindsorCT_ScanticRiver.jpg
+ 'east-windsor': [
+  {"title":"Scantic River at the Melrose Road park access in East Windsor (2016)","titleEs":"Río Scantic junto al acceso al parque por Melrose Road en East Windsor (2016)","file":"EastWindsorCT ScanticRiver.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
