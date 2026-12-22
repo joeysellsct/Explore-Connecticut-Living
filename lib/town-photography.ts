@@ -629,4 +629,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'southington': [
   {"title":"Farmington Canal Heritage Trail sign in Southington (2024)","titleEs":"Letrero del sendero Farmington Canal Heritage Trail en Southington (2024)","file":"Farmington Canal Heritage Trail sign, Southington CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Simsbury_Public_Library%2C_Simsbury_CT.jpg
+ 'simsbury': [
+  {"title":"Simsbury Public Library (2024)","titleEs":"Biblioteca pública de Simsbury (2024)","file":"Simsbury Public Library, Simsbury CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
