@@ -684,4 +684,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'thomaston': [
   {"title":"Main Street in Thomaston (2024)","titleEs":"Main Street en Thomaston (2024)","file":"Main Street, Thomaston CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Kent%2C_CT_-_Kent_Community_House_01.jpg
+ 'kent': [
+  {"title":"Kent Community House (March 2012)","titleEs":"Centro comunitario de Kent (marzo de 2012)","file":"Kent, CT - Kent Community House 01.jpg","credit":"Joe Mabel","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
 };
