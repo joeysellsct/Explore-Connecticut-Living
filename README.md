@@ -10,13 +10,13 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 |---|---:|---:|---:|---:|---:|---:|
 | New Haven | 27 | 27 | 27 | 27 | 27 | 27 |
 | Fairfield | 23 | 23 | 23 | 21 | 23 | 23 |
-| Hartford | 29 | 29 | 29 | 8 | 24 | 29 |
+| Hartford | 29 | 29 | 29 | 8 | 26 | 29 |
 | Litchfield | 26 | 26 | 26 | 3 | 1 | 26 |
 | Middlesex | 15 | 15 | 15 | 4 | 1 | 15 |
 | New London | 21 | 21 | 21 | 0 | 3 | 21 |
 | Tolland | 13 | 13 | 13 | 0 | 1 | 13 |
 | Windham | 15 | 15 | 15 | 0 | 1 | 15 |
-| **Statewide** | **169** | **169** | **169** | **63** | **81** | **169** |
+| **Statewide** | **169** | **169** | **169** | **63** | **83** | **169** |
 
 - **Tax:** all 169 FY2027 municipal real/personal base rates independently retrieved from CT OPM; 119 additions, 50 existing unchanged; excludes district and borough rates and motor vehicles. [Tax commit](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/13f5c9d1a2780f14819b92ec71c80c2a139ba834). `scripts/check-opm-mill-rates.mjs` validates complete official API data and reports changes without overwriting published data; weekly workflow added. Four local tests passed; real network scheduled-run verification still needed.
 - **Fairfield:** 11 new Commons photographs checked for town identity, creator and reuse license (one per previously missing town); 6 new source-linked bilingual food options in Sherman and Easton, including accurately labeled seasonal market, deli, winery picnic food and coffee retail options. Easton (4 entries) and Weston (2 entries) require further research; do not pad the count with out-of-town, closed or non-dining businesses. Five dining records is not five full-service restaurants. One photo is not a completed gallery. Actual photo loading still needs QA.
@@ -32,7 +32,8 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 - **Photography follow-up (December 21):** registry now contains 71 unique town keys (18 Hartford), including Granby and Hartland added in [commit 1278900](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/1278900a91a54e767ccea11a0605531eb425fc91). Commons location, date, creator and licenses checked; duplicate and existing-key preservation checks passed. Previous [CI run 50930442372](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/50930442372) succeeded; new full CI and live rendering pending. Counts are registry presence only.
 - **Photography follow-up (December 21):** Hartford, New Britain, Newington and New Hartford bring the registry to 75 unique town keys (21 Hartford, 1 Litchfield). Newington Main Street and New Hartford Town Hall source and licenses verified on Commons; [commit 629c704](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/629c70497e7b83878e8f23e4057da5a1adda2af7). Duplicate and preservation checks passed; [previous CI run 50949854524](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/50949854524) succeeded. New CI and live rendering pending.
 - **Photography follow-up (December 22):** registry readback confirms 81 unique town keys, including 24 Hartford. Simsbury Public Library (John Phelan, 2024, CC BY 4.0) added in [9850aeb](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/9850aeb1c7d5e4444f31919b28e5e9cb851f9e48). Existing-key preservation and duplicate checks passed. [Prior CI run 50977625163](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/50977625163) succeeded; new CI and live rendering not yet verified.
-- **Next:** finish statewide coverage by research batches (88 missing photo collections, 106 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
+- **Photography follow-up (December 22):** Suffield and South Windsor added in [0b3b87c](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/0b3b87cb04cf288eb41a2551c572e8b9c6bb579d); both John Phelan, 2024, CC BY 4.0. Readback confirms 83 unique town keys; existing keys preserved. [Previous checkpoint CI](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/50986464224) passed. New full CI and live rendering pending.
+- **Next:** finish statewide coverage by research batches (86 missing photo collections, 106 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
 
 ## Local development
 1. Install Node.js 22 and Python 3.11+.
