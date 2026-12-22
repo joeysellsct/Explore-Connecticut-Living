@@ -664,4 +664,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'woodbury': [
   {"title":"Woodbury Town Hall (2024)","titleEs":"Ayuntamiento de Woodbury (2024)","file":"Town Hall, Woodbury CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_Torrington_CT.jpg
+ 'torrington': [
+  {"title":"Main Street in Torrington (2024)","titleEs":"Main Street en Torrington (2024)","file":"Main Street, Torrington CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:LitchfieldCT_DavidWelchHouse.jpg
+ 'litchfield': [
+  {"title":"David Welch House in Milton, Litchfield (2019)","titleEs":"Casa David Welch en Milton, Litchfield (2019)","file":"LitchfieldCT DavidWelchHouse.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
