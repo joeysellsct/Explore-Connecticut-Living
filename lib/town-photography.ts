@@ -654,4 +654,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'west-hartford': [
   {"title":"Little Free Library on South Highland Street (2024)","titleEs":"Pequeña biblioteca comunitaria en South Highland Street (2024)","file":"Little Free Library on South Highland Street, West Hartford CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Marlborough_CT.jpg
+ 'marlborough': [
+  {"title":"Marlborough Town Hall (2017)","titleEs":"Ayuntamiento de Marlborough (2017)","file":"Town Hall, Marlborough CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Woodbury_CT.jpg
+ 'woodbury': [
+  {"title":"Woodbury Town Hall (2024)","titleEs":"Ayuntamiento de Woodbury (2024)","file":"Town Hall, Woodbury CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
