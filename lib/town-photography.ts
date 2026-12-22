@@ -604,4 +604,19 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'new-hartford': [
   {"title":"New Hartford Town Hall (2023)","titleEs":"Ayuntamiento de New Hartford (2023)","file":"Town Hall, New Hartford CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Plainfield_CT.jpg
+ 'plainfield': [
+  {"title":"Plainfield Town Hall (2023)","titleEs":"Ayuntamiento de Plainfield (2023)","file":"Town Hall, Plainfield CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Bolton_CT.jpg
+ 'bolton': [
+  {"title":"Bolton Town Hall (2024)","titleEs":"Ayuntamiento de Bolton (2024)","file":"Town Hall, Bolton CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_Franklin_CT.JPG
+ 'franklin': [
+  {"title":"Franklin Town Hall (2013)","titleEs":"Ayuntamiento de Franklin (2013)","file":"Town Hall, Franklin CT.JPG","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
 };
