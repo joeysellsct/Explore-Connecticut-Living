@@ -574,4 +574,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'windsor-locks': [
   {"title":"Enfield Canal at Elm Street in Windsor Locks (2016)","titleEs":"Canal de Enfield junto a Elm Street en Windsor Locks (2016)","file":"WindsorLocksCT EnfieldCanalAtElmStreet.jpg","credit":"Magicpiano","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:JudahHolcombHouseGranbyCT.jpg
+ 'granby': [
+  {"title":"Judah Holcomb House in Granby (2005)","titleEs":"Casa Judah Holcomb en Granby (2005)","file":"JudahHolcombHouseGranbyCT.jpg","credit":"Jerry Dougherty","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:First_Church_of_Hartland,_East_Hartland_CT.jpg
+ 'hartland': [
+  {"title":"First Church of Hartland in East Hartland (2023)","titleEs":"Primera iglesia de Hartland en East Hartland (2023)","file":"First Church of Hartland, East Hartland CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
