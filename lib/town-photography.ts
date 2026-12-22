@@ -584,4 +584,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'hartland': [
   {"title":"First Church of Hartland in East Hartland (2023)","titleEs":"Primera iglesia de Hartland en East Hartland (2023)","file":"First Church of Hartland, East Hartland CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Connecticut_State_Capitol_north_side.jpg
+ 'hartford': [
+  {"title":"Connecticut State Capitol facing Bushnell Park (2004)","titleEs":"Capitolio de Connecticut frente al parque Bushnell (2004)","file":"Connecticut State Capitol north side.jpg","credit":"T.S. Custadio (ToddC4176)","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:City_Hall%2C_New_Britain_CT.jpg
+ 'new-britain': [
+  {"title":"New Britain City Hall in the historic City Hall-Monument District (2013)","titleEs":"Ayuntamiento de New Britain en el distrito histórico City Hall-Monument (2013)","file":"City Hall, New Britain CT.jpg","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
 };
