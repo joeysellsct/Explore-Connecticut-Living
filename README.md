@@ -11,13 +11,14 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 | New Haven | 27 | 27 | 27 | 27 | 27 | 27 |
 | Fairfield | 23 | 23 | 23 | 21 | 23 | 23 |
 | Hartford | 29 | 29 | 29 | 8 | 29 | 29 |
-| Litchfield | 26 | 26 | 26 | 3 | 7 | 26 |
+| Litchfield | 26 | 26 | 26 | 3 | 8 | 26 |
 | Middlesex | 15 | 15 | 15 | 4 | 2 | 15 |
 | New London | 21 | 21 | 21 | 0 | 5 | 21 |
-| Tolland | 13 | 13 | 13 | 0 | 1 | 13 |
+| Tolland | 13 | 13 | 13 | 0 | 2 | 13 |
 | Windham | 15 | 15 | 15 | 0 | 2 | 15 |
-| **Statewide** | **169** | **169** | **169** | **63** | **96** | **169** |
+| **Statewide** | **169** | **169** | **169** | **63** | **98** | **169** |
 
+- **Photography (December 22):** Cornwall and Hebron added in [49d7293](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/49d729361e4466a2d2cb79a3e6240a7c40c4e4b0); 98 unique keys verified by readback, existing keys preserved. Previous checkpoint CI run 51104011884 succeeded; new CI and live rendering pending.
 - **Tax:** all 169 FY2027 municipal real/personal base rates independently retrieved from CT OPM; 119 additions, 50 existing unchanged; excludes district and borough rates and motor vehicles. [Tax commit](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/13f5c9d1a2780f14819b92ec71c80c2a139ba834). `scripts/check-opm-mill-rates.mjs` validates complete official API data and reports changes without overwriting published data; weekly workflow added. Four local tests passed; real network scheduled-run verification still needed.
 - **Fairfield:** 11 new Commons photographs checked for town identity, creator and reuse license (one per previously missing town); 6 new source-linked bilingual food options in Sherman and Easton, including accurately labeled seasonal market, deli, winery picnic food and coffee retail options. Easton (4 entries) and Weston (2 entries) require further research; do not pad the count with out-of-town, closed or non-dining businesses. Five dining records is not five full-service restaurants. One photo is not a completed gallery. Actual photo loading still needs QA.
 - **Supabase:** active project; seeded 8 historic counties, 169 municipality rows and 169 FY2027 pending source records using `supabase/seeds/statewide-reference-data.sql`. Separately populated 338 localized draft/review records using `scripts/generate-town-translation-seed.mjs`. On December 20, six previously title-only drafts were filled for Newington, South Windsor and Windsor Locks using the new source-linked guides and promoted to `review` only when the existing description was null and the status was `draft`. A read-only verification returned 280 review descriptions (140 towns × two locales) and 58 title-only drafts (29 towns × two locales). Subsequently, eighteen eligible Litchfield County title-only draft rows were populated from the nine new bilingual guides with the same guard. A subsequent Middlesex batch filled eight eligible draft rows. On December 21, the final sixteen towns' thirty-two title-only drafts were filled from the latest committed guides with the same guard. A fresh read-only query verified 338 review descriptions across 169 towns, with no remaining title-only drafts; no published rows changed. Verified database counts with read-only SQL. No admin roles, permissions, private lead data, published status, or credentials changed. Current Census geography/planning region and authentication integration remain open.
