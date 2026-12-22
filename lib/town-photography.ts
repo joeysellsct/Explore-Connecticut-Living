@@ -634,4 +634,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'simsbury': [
   {"title":"Simsbury Public Library (2024)","titleEs":"Biblioteca pública de Simsbury (2024)","file":"Simsbury Public Library, Simsbury CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Kent_Memorial_Library%2C_Suffield_CT.jpg
+ 'suffield': [
+  {"title":"Kent Memorial Library in Suffield (2024)","titleEs":"Biblioteca Kent Memorial en Suffield (2024)","file":"Kent Memorial Library, Suffield CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Wood_Memorial_Library_And_Museum%2C_South_Windsor_CT.jpg
+ 'south-windsor': [
+  {"title":"Wood Memorial Library and Museum (2024)","titleEs":"Biblioteca y museo Wood Memorial (2024)","file":"Wood Memorial Library And Museum, South Windsor CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
