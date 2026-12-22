@@ -709,4 +709,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'groton': [
   {"title":"Groton Town Hall in Poquonock Bridge (2017)","titleEs":"Ayuntamiento de Groton en Poquonock Bridge (2017)","file":"Groton Town Hall, Poquonock Bridge CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:CornwallCT_CreamHillAgriculturalSchool1.jpg
+ 'cornwall': [
+  {"title":"Historic Cream Hill Agricultural School in Cornwall (2016)","titleEs":"Escuela agrícola histórica Cream Hill en Cornwall (2016)","file":"CornwallCT CreamHillAgriculturalSchool1.jpg","credit":"Magicpiano","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_Hebron_CT.jpg
+ 'hebron': [
+  {"title":"Main Street in Hebron (2024)","titleEs":"Main Street en Hebron (2024)","file":"Main Street, Hebron CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
