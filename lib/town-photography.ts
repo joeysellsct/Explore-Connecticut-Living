@@ -704,4 +704,9 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'norwich': [
   {"title":"Norwich City Hall (2014)","titleEs":"Ayuntamiento de Norwich (2014)","file":"City Hall, Norwich CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Groton_Town_Hall%2C_Poquonock_Bridge_CT.jpg
+ 'groton': [
+  {"title":"Groton Town Hall in Poquonock Bridge (2017)","titleEs":"Ayuntamiento de Groton en Poquonock Bridge (2017)","file":"Groton Town Hall, Poquonock Bridge CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
