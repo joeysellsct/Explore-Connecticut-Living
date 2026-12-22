@@ -674,4 +674,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'litchfield': [
   {"title":"David Welch House in Milton, Litchfield (2019)","titleEs":"Casa David Welch en Milton, Litchfield (2019)","file":"LitchfieldCT DavidWelchHouse.jpg","credit":"Magicpiano","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:CT_Route_222%2C_Harwinton_CT.jpg
+ 'harwinton': [
+  {"title":"Connecticut Route 222 in Harwinton (2024)","titleEs":"Ruta 222 de Connecticut en Harwinton (2024)","file":"CT Route 222, Harwinton CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_Thomaston_CT.jpg
+ 'thomaston': [
+  {"title":"Main Street in Thomaston (2024)","titleEs":"Main Street en Thomaston (2024)","file":"Main Street, Thomaston CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
