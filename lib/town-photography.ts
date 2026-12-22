@@ -619,4 +619,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'franklin': [
   {"title":"Franklin Town Hall (2013)","titleEs":"Ayuntamiento de Franklin (2013)","file":"Town Hall, Franklin CT.JPG","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Downtown_Plainville%2C_Connecticut.jpg
+ 'plainville': [
+  {"title":"Downtown Plainville (2020)","titleEs":"Centro de Plainville (2020)","file":"Downtown Plainville, Connecticut.jpg","credit":"Kenneth C. Zirkel","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Farmington_Canal_Heritage_Trail_sign%2C_Southington_CT.jpg
+ 'southington': [
+  {"title":"Farmington Canal Heritage Trail sign in Southington (2024)","titleEs":"Letrero del sendero Farmington Canal Heritage Trail en Southington (2024)","file":"Farmington Canal Heritage Trail sign, Southington CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
