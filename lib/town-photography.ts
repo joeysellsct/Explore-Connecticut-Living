@@ -719,4 +719,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'hebron': [
   {"title":"Main Street in Hebron (2024)","titleEs":"Main Street en Hebron (2024)","file":"Main Street, Hebron CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Goshen%2C_CT.jpg
+ 'goshen': [
+  {"title":"Goshen village sign (June 2025)","titleEs":"Letrero de Goshen (junio de 2025)","file":"Goshen, CT.jpg","credit":"CTsignhunt","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_North_Canaan_CT.jpg
+ 'north-canaan': [
+  {"title":"Main Street in North Canaan (September 2023)","titleEs":"Main Street en North Canaan (septiembre de 2023)","file":"Main Street, North Canaan CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
