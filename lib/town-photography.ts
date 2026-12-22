@@ -689,4 +689,19 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'kent': [
   {"title":"Kent Community House (March 2012)","titleEs":"Centro comunitario de Kent (marzo de 2012)","file":"Kent, CT - Kent Community House 01.jpg","credit":"Joe Mabel","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_Cromwell_CT.jpg
+ 'cromwell': [
+  {"title":"Main Street in Cromwell (2023)","titleEs":"Main Street en Cromwell (2023)","file":"Main Street, Cromwell CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Former_Sterling_Town_Hall%2C_Oneco_CT.jpg
+ 'sterling': [
+  {"title":"Former Sterling Town Hall in Oneco (2024)","titleEs":"Antiguo ayuntamiento de Sterling en Oneco (2024)","file":"Former Sterling Town Hall, Oneco CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:City_Hall%2C_Norwich_CT.jpg
+ 'norwich': [
+  {"title":"Norwich City Hall (2014)","titleEs":"Ayuntamiento de Norwich (2014)","file":"City Hall, Norwich CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
