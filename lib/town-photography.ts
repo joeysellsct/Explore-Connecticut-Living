@@ -644,4 +644,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'south-windsor': [
   {"title":"Wood Memorial Library and Museum (2024)","titleEs":"Biblioteca y museo Wood Memorial (2024)","file":"Wood Memorial Library And Museum, South Windsor CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Windsor_Town_Hall%2C_Windsor_CT.jpg
+ 'windsor': [
+  {"title":"Windsor Town Hall (2013)","titleEs":"Ayuntamiento de Windsor (2013)","file":"Windsor Town Hall, Windsor CT.jpg","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-22.
+ // https://commons.wikimedia.org/wiki/File:Little_Free_Library_on_South_Highland_Street%2C_West_Hartford_CT.jpg
+ 'west-hartford': [
+  {"title":"Little Free Library on South Highland Street (2024)","titleEs":"Pequeña biblioteca comunitaria en South Highland Street (2024)","file":"Little Free Library on South Highland Street, West Hartford CT.jpg","credit":"John Phelan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+ ],
 };
