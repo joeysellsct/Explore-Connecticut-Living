@@ -594,4 +594,14 @@ export const townPhotography:Record<string,TownPhoto[]>={
  'new-britain': [
   {"title":"New Britain City Hall in the historic City Hall-Monument District (2013)","titleEs":"Ayuntamiento de New Britain en el distrito histórico City Hall-Monument (2013)","file":"City Hall, New Britain CT.jpg","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
  ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Main_Street%2C_Newington_CT.jpg
+ 'newington': [
+  {"title":"Main Street in Newington (2014)","titleEs":"Calle Main Street en Newington (2014)","file":"Main Street, Newington CT.jpg","credit":"John Phelan","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+ ],
+ // Commons location, date, creator and license checked 2026-12-21.
+ // https://commons.wikimedia.org/wiki/File:Town_Hall%2C_New_Hartford_CT.jpg
+ 'new-hartford': [
+  {"title":"New Hartford Town Hall (2023)","titleEs":"Ayuntamiento de New Hartford (2023)","file":"Town Hall, New Hartford CT.jpg","credit":"John Phelan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+ ],
 };
