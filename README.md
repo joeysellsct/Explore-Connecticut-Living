@@ -11,12 +11,12 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 | New Haven | 27 | 27 | 27 | 27 | 27 | 27 |
 | Fairfield | 23 | 23 | 23 | 21 | 23 | 23 |
 | Hartford | 29 | 29 | 29 | 8 | 29 | 29 |
-| Litchfield | 26 | 26 | 26 | 3 | 8 | 26 |
+| Litchfield | 26 | 26 | 26 | 3 | 10 | 26 |
 | Middlesex | 15 | 15 | 15 | 4 | 2 | 15 |
 | New London | 21 | 21 | 21 | 0 | 5 | 21 |
 | Tolland | 13 | 13 | 13 | 0 | 2 | 13 |
 | Windham | 15 | 15 | 15 | 0 | 2 | 15 |
-| **Statewide** | **169** | **169** | **169** | **63** | **98** | **169** |
+| **Statewide** | **169** | **169** | **169** | **63** | **100** | **169** |
 
 - **Photography (December 22):** Cornwall and Hebron added in [49d7293](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/49d729361e4466a2d2cb79a3e6240a7c40c4e4b0); 98 unique keys verified by readback, existing keys preserved. Previous checkpoint CI run 51104011884 succeeded; new CI and live rendering pending.
 - **Tax:** all 169 FY2027 municipal real/personal base rates independently retrieved from CT OPM; 119 additions, 50 existing unchanged; excludes district and borough rates and motor vehicles. [Tax commit](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/13f5c9d1a2780f14819b92ec71c80c2a139ba834). `scripts/check-opm-mill-rates.mjs` validates complete official API data and reports changes without overwriting published data; weekly workflow added. Four local tests passed; real network scheduled-run verification still needed.
@@ -39,7 +39,8 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 - **Photography follow-up (December 22):** Harwinton Route 222 and Thomaston Main Street (John Phelan, 2024, CC BY 4.0) verified on Commons and added in [3374f1b](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/3374f1b16ee7756ee4ef22efe462325a38f6087f). Registry readback confirms 91 unique towns, six Litchfield. Duplicate and preservation checks passed. [Previous checkpoint CI](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/51029264853) succeeded. New CI and live rendering pending.
 - **Photography follow-up (December 22):** Kent plus Cromwell, Sterling and Norwich bring the registry to 95 unique town keys (74 remaining). Commons creator, location, date and license checked; three new records in [27f0a96](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/27f0a9650dd86ad7f5bece0e8a52963263a8564b). Duplicate-key and existing-key preservation checks passed; registry readback confirmed 95. Full new CI and live rendering not certified.
 - **Photography follow-up (December 22):** Groton Town Hall in Poquonock Bridge (John Phelan, April 9, 2017, CC BY-SA 4.0) added in [26ffbb1](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/26ffbb135ade7421d5ff7659b85f2a27f46b34bf). Registry readback matched intended content; 96 unique keys, existing keys preserved. Bolton already covered. Prior checkpoint CI [51088273193](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/51088273193) succeeded; new CI and live rendering pending. County table reconciled with prior additions and Groton.
-- **Next:** finish statewide coverage by research batches (73 missing photo collections, 106 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
+- **Photography (December 22):** Goshen village sign (CTsignhunt, June 2025, CC0 1.0) and North Canaan Main Street (John Phelan, September 2023, CC BY-SA 4.0) added in [9763ad5](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/9763ad53ed2b267d0607e591df402e42a9200789). Registry readback matches intended content: 100 unique keys, 10 Litchfield; duplicate and preservation checks passed. Previous checkpoint [CI 51117519364](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/51117519364) succeeded; new full CI and live rendering pending.
+- **Next:** finish statewide coverage by research batches (69 missing photo collections, 106 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
 
 ## Local development
 1. Install Node.js 22 and Python 3.11+.
