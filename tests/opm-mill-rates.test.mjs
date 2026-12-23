@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
 import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
-import { collectBaseRates, compareRates, collectMunicipalVehicleRates } from '../scripts/check-opm-mill-rates.mjs';
+import { collectBaseRates, compareRates, collectMunicipalVehicleRates, reviewVehicleCaps } from '../scripts/check-opm-mill-rates.mjs';
 
 const fixture = () => towns.map((town, i) => ({
   fiscal_year:'2027', town_code:String(i+1), service_district_code:String(i+1),
@@ -59,4 +59,26 @@ test('municipal vehicle collector rejects malformed rates and incomplete coverag
     assert.throws(()=>collectMunicipalVehicleRates(rows), /Invalid municipal vehicle rate/);
   }
   assert.throws(()=>collectMunicipalVehicleRates(fixture().slice(1)), /Incomplete/);
+});
+
+test('vehicle cap review accepts exact cap and zero, flags excess and missing independently', () => {
+  const rows = fixture().map(row => ({...row, mill_rate_motor_vehicle:'20'}));
+  rows[0].mill_rate_motor_vehicle='32.46';
+  rows[1].mill_rate_motor_vehicle='32.461';
+  rows[2].mill_rate_motor_vehicle='0';
+  rows[3].mill_rate_motor_vehicle=null;
+  const district = (town, code, rate) => ({fiscal_year:'2027',grand_list_year:'2025',town_code:String(town),service_district_code:String(code),municipality:'Test district '+code,mill_rate_motor_vehicle:rate});
+  rows.push(district(5,301,'12.46'),district(5,302,'12.47'),district(5,303,'0'),district(5,304,null),district(4,305,'1'),district(1,306,'0'));
+  assert.deepEqual(reviewVehicleCaps(rows), [
+    {slug:towns[1].slug,rate:32.461,reason:'municipal-cap-exceeded'},
+    {slug:towns[3].slug,rate:null,reason:'missing-municipal-rate'},
+    {slug:towns[3].slug,districtCode:'305',combined:null,reason:'missing-combined-rate'},
+    {slug:towns[4].slug,districtCode:'302',combined:32.47,reason:'combined-cap-exceeded'},
+    {slug:towns[4].slug,districtCode:'304',combined:null,reason:'missing-combined-rate'}
+  ]);
+});
+test('vehicle cap review does not sum unrelated districts', () => {
+  const rows=fixture().map(row=>({...row,mill_rate_motor_vehicle:'20'}));
+  for (const code of ['301','302']) rows.push({fiscal_year:'2027',grand_list_year:'2025',town_code:'1',service_district_code:code,municipality:'District '+code,mill_rate_motor_vehicle:'10'});
+  assert.deepEqual(reviewVehicleCaps(rows),[]);
 });
