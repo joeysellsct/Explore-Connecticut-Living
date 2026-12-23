@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connecticutTowns as towns } from '../lib/connecticut-towns.ts';
 import { fy2027MillRates } from '../lib/fy2027-mill-rates.ts';
-import { collectBaseRates, compareRates } from '../scripts/check-opm-mill-rates.mjs';
+import { collectBaseRates, compareRates, collectMunicipalVehicleRates } from '../scripts/check-opm-mill-rates.mjs';
 
 const fixture = () => towns.map((town, i) => ({
   fiscal_year:'2027', town_code:String(i+1), service_district_code:String(i+1),
@@ -38,4 +38,25 @@ test('monitor reports modifications rather than replacing existing data', () => 
   assert.deepEqual(compareRates(collectBaseRates(fixture())), []);
   const edited={...fy2027MillRates,milford:29};
   assert.deepEqual(compareRates(edited), [{slug:'milford',previous:28.67,observed:29}]);
+});
+
+test('municipal vehicle rates preserve zero, missing and independent rates', () => {
+  const rows = fixture();
+  rows[0].mill_rate_motor_vehicle = '0';
+  rows[1].mill_rate_motor_vehicle = '12.5';
+  rows[2].mill_rate_motor_vehicle = ' ';
+  rows.push({fiscal_year:'2027',town_code:'1',service_district_code:'301',municipality:'District',mill_rate_motor_vehicle:'99'});
+  const rates = collectMunicipalVehicleRates(rows);
+  assert.equal(Object.keys(rates).length,169);
+  assert.equal(rates[towns[0].slug],0);
+  assert.equal(rates[towns[1].slug],12.5);
+  assert.equal(rates[towns[2].slug],null);
+  assert.equal(rates[towns[3].slug],null);
+});
+test('municipal vehicle collector rejects malformed rates and incomplete coverage', () => {
+  for (const invalid of ['abc','-1',Infinity,true,[]]) {
+    const rows=fixture(); rows[0].mill_rate_motor_vehicle=invalid;
+    assert.throws(()=>collectMunicipalVehicleRates(rows), /Invalid municipal vehicle rate/);
+  }
+  assert.throws(()=>collectMunicipalVehicleRates(fixture().slice(1)), /Incomplete/);
 });
