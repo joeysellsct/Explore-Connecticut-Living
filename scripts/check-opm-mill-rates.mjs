@@ -34,6 +34,33 @@ export function collectBaseRates(rows) {
   return rates;
 }
 
+
+// District records are review-only and must never be added automatically to a parcel's bill.
+export function collectDistrictRates(rows) {
+  if (!Array.isArray(rows) || rows.length >= limit) throw new Error('Invalid or potentially truncated OPM response');
+  const seen = new Set();
+  const districts = [];
+  const optionalRate = raw => {
+    if (raw == null || String(raw).trim() === '') return null;
+    if (!['string','number'].includes(typeof raw) || !Number.isFinite(Number(raw)) || Number(raw) < 0) throw new Error('Invalid district mill rate');
+    return Number(raw);
+  };
+  for (const row of rows) {
+    if (!row || Number(row.fiscal_year) !== fiscalYear) throw new Error('Unexpected fiscal year in OPM response');
+    const townCode = Number(row.town_code);
+    const districtCode = String(row.service_district_code ?? '').trim();
+    if (!districtCode || districtCode === String(row.town_code)) continue;
+    if (!Number.isInteger(townCode) || townCode < 1 || townCode > 169) continue;
+    const name = String(row.municipality ?? '').trim();
+    const key = townCode + ':' + districtCode;
+    if (!name || seen.has(key)) throw new Error('Missing name or duplicate district: ' + key);
+    if (Number(row.grand_list_year) !== fiscalYear - 2) throw new Error('Unexpected district grand list year: ' + key);
+    seen.add(key);
+    districts.push({townCode,districtCode,name,grandListYear:fiscalYear-2,realPersonalRate:optionalRate(row.mill_rate_real_personal),motorVehicleRate:optionalRate(row.mill_rate_motor_vehicle),otherFee: String(row.flat_rate_fee_other_rate ?? '').trim() || null});
+  }
+  return districts.sort((a,b) => a.townCode-b.townCode || a.districtCode.localeCompare(b.districtCode));
+}
+
 export function compareRates(observed, existing = fy2027MillRates) {
   return [...new Set([...Object.keys(existing), ...Object.keys(observed)])].sort()
     .filter(slug => existing[slug] !== observed[slug])
@@ -48,7 +75,7 @@ async function main() {
     rows = JSON.parse(await readFile(argv[1], 'utf8'));
   } else {
     const u = new URL(sourceUrl);
-    u.searchParams.set('$select', 'fiscal_year,town_code,service_district_code,municipality,mill_rate_real_personal');
+    u.searchParams.set('$select', 'fiscal_year,grand_list_year,town_code,service_district_code,municipality,mill_rate_real_personal,mill_rate_motor_vehicle,flat_rate_fee_other_rate');
     u.searchParams.set('$where', 'fiscal_year=' + fiscalYear);
     u.searchParams.set('$limit', String(limit));
     u.searchParams.set('$order', 'town_code,municipality');
@@ -58,7 +85,7 @@ async function main() {
   }
   const observed = collectBaseRates(rows);
   const changes = compareRates(observed);
-  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes}, null, 2));
+  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes,districts:collectDistrictRates(rows)}, null, 2));
   if (changes.length) {
     console.error('OPM revisions need review; published rates were not changed. Reconcile against the official source before committing.');
     process.exitCode = 2;
