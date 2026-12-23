@@ -79,6 +79,28 @@ export function collectMunicipalVehicleRates(rows) {
   return rates;
 }
 
+// CGS 12-71e: FY2027 (2025 grand list) cap is 32.46 mills.
+ // Compare each district independently; overlapping applicability is not inferred.
+export function reviewVehicleCaps(rows) {
+  const municipal = collectMunicipalVehicleRates(rows);
+  const districts = collectDistrictRates(rows);
+  const byCode = new Map(rows.filter(row => String(row.town_code) === String(row.service_district_code)).map(row => [Number(row.town_code), expected.get(String(row.municipality).trim().toLowerCase())]));
+  const cap = 32.46;
+  const exceeds = rate => rate - cap > 1e-9;
+  const findings = [];
+  for (const [slug, rate] of Object.entries(municipal)) {
+    if (rate === null || exceeds(rate)) findings.push({slug, rate, reason:rate === null ? 'missing-municipal-rate' : 'municipal-cap-exceeded'});
+  }
+  for (const district of districts) {
+    const slug = byCode.get(district.townCode);
+    const base = municipal[slug];
+    const rate = district.motorVehicleRate;
+    const combined = base == null || rate == null ? null : base + rate;
+    if (combined === null || exceeds(combined)) findings.push({slug,districtCode:district.districtCode,combined,reason:combined === null ? 'missing-combined-rate' : 'combined-cap-exceeded'});
+  }
+  return findings;
+}
+
 export function compareRates(observed, existing = fy2027MillRates) {
   return [...new Set([...Object.keys(existing), ...Object.keys(observed)])].sort()
     .filter(slug => existing[slug] !== observed[slug])
@@ -103,7 +125,7 @@ async function main() {
   }
   const observed = collectBaseRates(rows);
   const changes = compareRates(observed);
-  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes,municipalVehicleRates:collectMunicipalVehicleRates(rows),districts:collectDistrictRates(rows)}, null, 2));
+  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes,municipalVehicleRates:collectMunicipalVehicleRates(rows),districts:collectDistrictRates(rows),vehicleCapFindings:reviewVehicleCaps(rows)}, null, 2));
   if (changes.length) {
     console.error('OPM revisions need review; published rates were not changed. Reconcile against the official source before committing.');
     process.exitCode = 2;
