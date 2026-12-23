@@ -61,6 +61,24 @@ export function collectDistrictRates(rows) {
   return districts.sort((a,b) => a.townCode-b.townCode || a.districtCode.localeCompare(b.districtCode));
 }
 
+// Keep vehicle rates separate; null means the source did not report a rate.
+export function collectMunicipalVehicleRates(rows) {
+  const base = collectBaseRates(rows);
+  const rates = {};
+  for (const row of rows) {
+    if (row.service_district_code == null || String(row.town_code) !== String(row.service_district_code)) continue;
+    const code = Number(row.town_code);
+    if (!Number.isInteger(code) || code < 1 || code > 169) continue;
+    const slug = expected.get(String(row.municipality).trim().toLowerCase());
+    if (!Object.hasOwn(base, slug)) throw new Error('Unknown vehicle municipality');
+    const raw = row.mill_rate_motor_vehicle;
+    const missing = raw == null || (typeof raw === 'string' && raw.trim() === '');
+    if (!missing && (!['string','number'].includes(typeof raw) || !Number.isFinite(Number(raw)) || Number(raw) < 0)) throw new Error('Invalid municipal vehicle rate: ' + slug);
+    rates[slug] = missing ? null : Number(raw);
+  }
+  return rates;
+}
+
 export function compareRates(observed, existing = fy2027MillRates) {
   return [...new Set([...Object.keys(existing), ...Object.keys(observed)])].sort()
     .filter(slug => existing[slug] !== observed[slug])
@@ -85,7 +103,7 @@ async function main() {
   }
   const observed = collectBaseRates(rows);
   const changes = compareRates(observed);
-  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes,districts:collectDistrictRates(rows)}, null, 2));
+  console.log(JSON.stringify({source:sourceUrl,fiscalYear,checkedAt:new Date().toISOString(),input:argv.length?'local fixture':'live official API',municipalities:Object.keys(observed).length,changes,municipalVehicleRates:collectMunicipalVehicleRates(rows),districts:collectDistrictRates(rows)}, null, 2));
   if (changes.length) {
     console.error('OPM revisions need review; published rates were not changed. Reconcile against the official source before committing.');
     process.exitCode = 2;
