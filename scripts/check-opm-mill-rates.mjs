@@ -23,7 +23,7 @@ export function collectBaseRates(rows) {
     if (!slug || codes.has(code) || Object.hasOwn(rates, slug)) throw new Error('Unknown or duplicate municipal base row: ' + row.municipality);
     const raw = row.mill_rate_real_personal;
     const rate = Number(raw);
-    if (raw == null || String(raw).trim() === '' || !Number.isFinite(rate) || rate <= 0) {
+    if (raw == null || !['string','number'].includes(typeof raw) || String(raw).trim() === '' || !Number.isFinite(rate) || rate <= 0) {
       throw new Error('Missing or invalid municipal real/personal property rate for ' + slug);
     }
     codes.add(code);
