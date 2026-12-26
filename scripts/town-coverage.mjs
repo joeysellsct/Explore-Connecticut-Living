@@ -23,6 +23,11 @@ const duplicateMunicipalUrls = slug => {
 const incompleteMunicipalTranslations = slug =>
   (townOfficialLinks[slug] ?? []).filter(link => !link.en?.trim() || !link.es?.trim()).length;
 
+// Source-reviewed limited-supply candidates; never count these as five restaurants.
+const diningReview = {
+  easton: { reviewedOn: '2026-12-25', sourceUrls: ['https://www.eastonct.gov/m/newsflash/Home/Detail/1148','https://www.eastongardenclubofct.org/easton-farm-map-holiday-edition'], en: 'The 2025 local directory identifies three eateries separately from farm markets; current completeness remains subject to review.', es: 'El directorio local de 2025 identifica tres establecimientos gastronómicos por separado de los mercados agrícolas; la cobertura actual sigue sujeta a revisión.' },
+  weston: { reviewedOn: '2026-12-25', sourceUrls: ['https://06880danwoog.com/2026/07/14/the-chase-weston-welcomes-its-own-dive-bar/','https://lilyswestonmarket.com/'], en: 'The Chase replaced the Lunch Box; Lily’s offers prepared foods. Do not count former occupants as additional options.', es: 'The Chase sustituyó a Lunch Box; Lily’s ofrece comidas preparadas. No se deben contar los negocios anteriores como opciones adicionales.' }
+};
 const restaurantCount = slug => {
   const listings = [...(townRestaurants[slug] ?? []), ...getVerifiedTownRestaurants(slug)];
   return new Set(listings.map(({name}) => name.toLocaleLowerCase('en-US').replace(/[’']/g, '').trim())).size;
@@ -98,7 +103,7 @@ if (process.argv.includes('--json')) {
       ...(r.photos===0?['licensed-photography']:[]),
       ...(!r.fy2027BaseRate?['verified-fy2027-base-rate']:[])
     ],
-    restaurants:r.restaurants, municipalLinks:r.municipalLinks, photos:r.photos, duplicateMunicipalUrls:duplicateMunicipalUrls(r.slug), incompleteMunicipalTranslations:incompleteMunicipalTranslations(r.slug)
+    diningReview: diningReview[r.slug] ?? null, restaurants:r.restaurants, municipalLinks:r.municipalLinks, photos:r.photos, duplicateMunicipalUrls:duplicateMunicipalUrls(r.slug), incompleteMunicipalTranslations:incompleteMunicipalTranslations(r.slug)
   }));
   // Prioritize incomplete towns in the existing county and Milford/West Haven order.
   // This is a record-presence inventory, not evidence of source verification.
@@ -109,7 +114,7 @@ if (process.argv.includes('--json')) {
   );
   const townsWithDuplicateMunicipalUrls = gaps.filter(r => r.duplicateMunicipalUrls.length > 0).length;
   const townsWithIncompleteMunicipalTranslations = gaps.filter(r => r.incompleteMunicipalTranslations > 0).length;
-  process.stdout.write(JSON.stringify({notice:'Inventory only. Missing means no counted record, not proof the source does not exist. Tax-rate gaps must not be filled by estimates.',summary,categoryCoveragePercent,fullyPopulatedInTrackedCategories,byCounty,missingByType,townsWithDuplicateMunicipalUrls,townsWithIncompleteMunicipalTranslations,priorityGaps,gaps},null,2)+'\n');
+  process.stdout.write(JSON.stringify({notice:'Inventory only. Missing means no counted record, not proof the source does not exist. Tax-rate gaps must not be filled by estimates.',summary,categoryCoveragePercent,fullyPopulatedInTrackedCategories,byCounty,missingByType,diningReviewCandidates:gaps.filter(r => r.restaurants < 5 && r.diningReview).map(r => ({slug:r.slug,restaurants:r.restaurants,...r.diningReview})),townsWithDuplicateMunicipalUrls,townsWithIncompleteMunicipalTranslations,priorityGaps,gaps},null,2)+'\n');
   process.exit(0);
 }
 console.log('county,town,guide,municipal_links,restaurants,photos,fy2027_base_rate');
