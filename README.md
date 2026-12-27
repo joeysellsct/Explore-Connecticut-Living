@@ -2,7 +2,7 @@
 
 A Next.js + Supabase foundation for a Connecticut relocation research platform. **This is not a production-ready deployment.**
 
-## Development checkpoint (December 23, 2026)
+## Development checkpoint (December 27, 2026)
 
 **Not launch-certified.** Continue implementation from these fresh counts rather than the historical November ledger below. Run `node scripts/town-coverage.mjs --json` on Node 24 for the machine-readable, per-town gap list. It now checks both bilingual guide registries used by the town page. Counts are record presence, not live, comprehensive, source-fresh or certified content.
 
@@ -10,13 +10,13 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 |---|---:|---:|---:|---:|---:|---:|
 | New Haven | 27 | 27 | 27 | 27 | 27 | 27 |
 | Fairfield | 23 | 23 | 23 | 21 | 23 | 23 |
-| Hartford | 29 | 29 | 29 | 8 | 29 | 29 |
+| Hartford | 29 | 29 | 29 | 9 | 29 | 29 |
 | Litchfield | 26 | 26 | 26 | 3 | 10 | 26 |
 | Middlesex | 15 | 15 | 15 | 4 | 2 | 15 |
 | New London | 21 | 21 | 21 | 0 | 5 | 21 |
 | Tolland | 13 | 13 | 13 | 0 | 2 | 13 |
 | Windham | 15 | 15 | 15 | 0 | 2 | 15 |
-| **Statewide** | **169** | **169** | **169** | **63** | **100** | **169** |
+| **Statewide** | **169** | **169** | **169** | **64** | **100** | **169** |
 
 - **Photography (December 22):** Cornwall and Hebron added in [49d7293](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/49d729361e4466a2d2cb79a3e6240a7c40c4e4b0); 98 unique keys verified by readback, existing keys preserved. Previous checkpoint CI run 51104011884 succeeded; new CI and live rendering pending.
 - **Tax:** all 169 FY2027 municipal real/personal base rates independently retrieved from CT OPM; 119 additions, 50 existing unchanged; excludes district and borough rates and motor vehicles. [Tax commit](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/13f5c9d1a2780f14819b92ec71c80c2a139ba834). `scripts/check-opm-mill-rates.mjs` validates complete official API data and reports changes without overwriting published data; weekly workflow added. Four local tests passed; real network scheduled-run verification still needed.
@@ -44,7 +44,8 @@ A Next.js + Supabase foundation for a Connecticut relocation research platform. 
 - **Municipal vehicle monitor (December 23):** separate review-only vehicle rates implemented in `092663a`; push CI 51349395944 passed. Two regression cases added in `338b161` for zero/null, independent rates, district exclusion, malformed inputs and incomplete coverage. New CI and live API reconciliation pending; no published tax values changed.
 - **Vehicle cap review (December 23):** `f5937e1` reports municipal and individual district cap findings; [push CI](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/51413448170) passed. `deefc43` adds two regression cases for exact cap, excess, missing, zero and independent district review; new CI pending. [CGS 12-71e](https://www.cga.ct.gov/current/pub/chap_203.htm) and [OPM dataset](https://data.ct.gov/Local-Government/Mill-Rates-for-FY-2014-2027/emyx-j53e/about_data) reviewed December 23. The Bridgeport exception effective October 1, 2026 concerns the relative vehicle/real property rate, not the cap; do not apply it retroactively to FY2027's 2025 grand list. Live API reconciliation and bilingual UI still pending. No published values changed.
 - **Fairfield dining review (December 25):** `501f7d7` adds bilingual, dated, source-linked Easton and Weston limited-supply review candidates to the JSON coverage audit. Raw counts and missing-to-five criteria are unchanged; Easton’s seasonal farm market remains in the existing directory, not evidence of a fourth restaurant. Candidates are not certified exceptions. Prior CI 51478049179 passed; new CI and full audit execution pending.
-- **Next:** finish statewide coverage by research batches (69 missing photo collections, 106 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
+- **Hartford dining (December 27):** East Hartford now has five distinct bilingual dining records (Pho 501, Square Peg, Mickey’s Oceanic Grill, Savvi’s and Margaritas), cross-checked against the [municipal restaurant guide](https://www.easthartfordct.gov/business-community-development/economic-development/pages/restaurant-guide) and first-party business sites. [Content commit](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/2b993b12cb179d7ef69c4e090bdf43972f224d69); [regression tests](https://github.com/joeysellsct/Explore-Connecticut-Living/commit/a1a05814908a9c3c82d89f5cab76a5f97c12b2db). Locally ran the complete town coverage audit from SHA-verified source files (Node 24) before and after: 63→64 towns with five dining entries, Hartford 8→9, East Hartford 0→5; all other town coverage unchanged. Both new tests passed; existing personal picks unchanged. Prior [CI](https://github.com/joeysellsct/Explore-Connecticut-Living/actions/runs/51893914298) passed. New full CI, live staging rendering and manual operating-status review remain pending; no launch approval.
+- **Next:** finish statewide coverage by research batches (69 missing photo collections, 105 towns below five dining records subject to availability); verify actual town-specific school, crime, demographics, tax district, utilities and municipal data. Then complete authorized MLS, OAuth, privacy-preserving forms, monitoring of remaining sources, statewide bilingual QA and human visual/accessibility sign-off. New Haven and Fairfield maintain priority. Preserve three approved personal picks, affiliate disclosures and legal/Equal Housing safeguards.
 
 ## Local development
 1. Install Node.js 22 and Python 3.11+.
