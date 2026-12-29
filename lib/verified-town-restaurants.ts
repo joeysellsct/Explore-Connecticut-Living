@@ -14,6 +14,13 @@ export type VerifiedRestaurant = {
   verifiedOn: string;
 };
 export const verifiedTownRestaurants: Record<string, VerifiedRestaurant[]> = {
+  enfield: [
+    {"name":"Buona Vita","address":"284 North Maple Street, Enfield, CT 06082","cuisineEn":"Italian","cuisineEs":"Cocina italiana","descriptionEn":"Family-run restaurant offering lunch and dinner.","descriptionEs":"Restaurante familiar que ofrece almuerzo y cena.","sourceUrl":"https://buonavitaenfield.com/","verifiedOn":"2026-12-29"},
+    {"name":"Keltic Table & Tap","address":"89 Enfield Street, Enfield, CT 06082","cuisineEn":"Pub","cuisineEs":"Pub","descriptionEn":"Pub serving sandwiches, appetizers and main dishes.","descriptionEs":"Pub con sándwiches, entrantes y platos principales.","sourceUrl":"https://www.keltictableandtap.com/","verifiedOn":"2026-12-29"},
+    {"name":"Sabores Mexicanos Taqueria Cantina","address":"112 Spring Street, Enfield, CT 06082","cuisineEn":"Mexican","cuisineEs":"Cocina mexicana","descriptionEn":"Mexican restaurant offering tacos and burritos.","descriptionEs":"Restaurante mexicano con tacos y burritos.","sourceUrl":"https://saboresmexicanosct.com/","verifiedOn":"2026-12-29"},
+    {"name":"Silvia's Thompsonville Cafe","address":"28 Pleasant Street, Enfield, CT 06082","cuisineEn":"Cafe and catering","cuisineEs":"Cafetería y catering","descriptionEn":"Cafe offering dining and private-event catering.","descriptionEs":"Cafetería con servicio de comidas y catering para eventos privados.","sourceUrl":"https://thompsonvillecafe.com/contact-us/","verifiedOn":"2026-12-29"},
+    {"name":"The Yarde Tavern","address":"1658 King Street, Enfield, CT 06082","cuisineEn":"Tavern","cuisineEs":"Taberna","descriptionEn":"Tavern serving home-style dishes and pub food.","descriptionEs":"Taberna con platos caseros y comida de pub.","sourceUrl":"https://yardetavern.com/about/","verifiedOn":"2026-12-29"}
+  ],
   bloomfield: [
     {"name":"Republic Gastropub","address":"39 Jerome Avenue, Bloomfield, CT 06002","cuisineEn":"Gastropub","cuisineEs":"Gastropub","descriptionEn":"Gastropub offering lunch, dinner and Sunday brunch.","descriptionEs":"Gastropub con almuerzo, cena y brunch dominical.","sourceUrl":"https://republicct.com/","verifiedOn":"2026-12-29"},
     {"name":"Carbone's Kitchen","address":"6 Wintonbury Mall, Bloomfield, CT 06002","cuisineEn":"Italian-American","cuisineEs":"Cocina italoestadounidense","descriptionEn":"Restaurant serving family-style Italian-American dishes.","descriptionEs":"Restaurante con platos italoestadounidenses de estilo familiar.","sourceUrl":"https://www.carboneskitchen.com/","verifiedOn":"2026-12-29"},
