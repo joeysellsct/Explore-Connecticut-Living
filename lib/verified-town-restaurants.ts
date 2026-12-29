@@ -14,6 +14,13 @@ export type VerifiedRestaurant = {
   verifiedOn: string;
 };
 export const verifiedTownRestaurants: Record<string, VerifiedRestaurant[]> = {
+  "south-windsor": [
+    {"name":"Sawadee Thai Cuisine","address":"465 Buckland Road, South Windsor, CT 06074","cuisineEn":"Thai","cuisineEs":"Cocina tailandesa","descriptionEn":"Thai restaurant with a weekday lunch menu.","descriptionEs":"Restaurante tailandés con menú de almuerzo entre semana.","sourceUrl":"https://www.sawadeethaicuisine.com/","verifiedOn":"2026-12-29"},
+    {"name":"Alexia's Pizza","address":"950 Sullivan Avenue, South Windsor, CT 06074","cuisineEn":"Pizza and Italian","cuisineEs":"Pizza y cocina italiana","descriptionEn":"Family-run pizzeria serving pizza, grinders and pasta.","descriptionEs":"Pizzería familiar con pizzas, bocadillos y pasta.","sourceUrl":"https://www.alexiaspizza.com/","verifiedOn":"2026-12-29"},
+    {"name":"The Red Cabin","address":"976 Sullivan Avenue, South Windsor, CT 06074","cuisineEn":"Breakfast and lunch","cuisineEs":"Desayuno y almuerzo","descriptionEn":"Family-run restaurant offering breakfast and lunch.","descriptionEs":"Restaurante familiar que ofrece desayunos y almuerzos.","sourceUrl":"https://www.theredcabin.com/","verifiedOn":"2026-12-29"},
+    {"name":"Bear's Smokehouse Express","address":"454 Ellington Road, South Windsor, CT 06074","cuisineEn":"Barbecue","cuisineEs":"Barbacoa","descriptionEn":"Barbecue restaurant with dine-in and takeout.","descriptionEs":"Restaurante de barbacoa con servicio en el local y comida para llevar.","sourceUrl":"https://bearsbbq.com/south-windsor","verifiedOn":"2026-12-29"},
+    {"name":"Oscar's All American Grill","address":"855 Sullivan Avenue, South Windsor, CT 06074","cuisineEn":"American","cuisineEs":"Cocina estadounidense","descriptionEn":"Restaurant serving breakfast, lunch and dinner.","descriptionEs":"Restaurante que sirve desayunos, almuerzos y cenas.","sourceUrl":"https://www.oscarsallamericangrill.com/","verifiedOn":"2026-12-29"}
+  ],
   enfield: [
     {"name":"Buona Vita","address":"284 North Maple Street, Enfield, CT 06082","cuisineEn":"Italian","cuisineEs":"Cocina italiana","descriptionEn":"Family-run restaurant offering lunch and dinner.","descriptionEs":"Restaurante familiar que ofrece almuerzo y cena.","sourceUrl":"https://buonavitaenfield.com/","verifiedOn":"2026-12-29"},
     {"name":"Keltic Table & Tap","address":"89 Enfield Street, Enfield, CT 06082","cuisineEn":"Pub","cuisineEs":"Pub","descriptionEn":"Pub serving sandwiches, appetizers and main dishes.","descriptionEs":"Pub con sándwiches, entrantes y platos principales.","sourceUrl":"https://www.keltictableandtap.com/","verifiedOn":"2026-12-29"},
