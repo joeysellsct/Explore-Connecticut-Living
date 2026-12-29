@@ -14,6 +14,13 @@ export type VerifiedRestaurant = {
   verifiedOn: string;
 };
 export const verifiedTownRestaurants: Record<string, VerifiedRestaurant[]> = {
+  bloomfield: [
+    {"name":"Republic Gastropub","address":"39 Jerome Avenue, Bloomfield, CT 06002","cuisineEn":"Gastropub","cuisineEs":"Gastropub","descriptionEn":"Gastropub offering lunch, dinner and Sunday brunch.","descriptionEs":"Gastropub con almuerzo, cena y brunch dominical.","sourceUrl":"https://republicct.com/","verifiedOn":"2026-12-29"},
+    {"name":"Carbone's Kitchen","address":"6 Wintonbury Mall, Bloomfield, CT 06002","cuisineEn":"Italian-American","cuisineEs":"Cocina italoestadounidense","descriptionEn":"Restaurant serving family-style Italian-American dishes.","descriptionEs":"Restaurante con platos italoestadounidenses de estilo familiar.","sourceUrl":"https://www.carboneskitchen.com/","verifiedOn":"2026-12-29"},
+    {"name":"Thai Palace","address":"18 Wintonbury Avenue, Bloomfield, CT 06002","cuisineEn":"Thai","cuisineEs":"Cocina tailandesa","descriptionEn":"Thai restaurant serving noodles, soups and curries.","descriptionEs":"Restaurante tailandés con fideos, sopas y curris.","sourceUrl":"https://www.thaipalaceblooomfield.com/","verifiedOn":"2026-12-29"},
+    {"name":"Osaka Sushi & Hibachi & Asian Bistro","address":"772 Park Avenue, Bloomfield, CT 06002","cuisineEn":"Japanese and Asian","cuisineEs":"Cocina japonesa y asiática","descriptionEn":"Restaurant offering sushi, hibachi and ramen.","descriptionEs":"Restaurante con sushi, hibachi y ramen.","sourceUrl":"https://osakabloomfield.com/","verifiedOn":"2026-12-29"},
+    {"name":"Sarah's on Park","address":"774 Park Avenue, Bloomfield, CT 06002","cuisineEn":"Italian-American","cuisineEs":"Cocina italoestadounidense","descriptionEn":"Restaurant offering pasta, salads and sandwiches.","descriptionEs":"Restaurante con pastas, ensaladas y sándwiches.","sourceUrl":"https://sarahsonpark.com/","verifiedOn":"2026-12-29"},
+  ],
   berlin: [
     {"name":"Hop Häus","address":"9 Steele Boulevard, Berlin, CT 06037","cuisineEn":"American gastropub","cuisineEs":"Gastropub estadounidense","descriptionEn":"The Berlin menu includes burgers, tacos and salads.","descriptionEs":"El menú de Berlin incluye hamburguesas, tacos y ensaladas.","sourceUrl":"https://hophauscraftbeer.com/berlin-menu/","verifiedOn":"2026-12-28"},
     {"name":"Square Peg Pizzeria","address":"151 Webster Square Road, Berlin, CT 06037","cuisineEn":"Italian-American","cuisineEs":"Cocina italoestadounidense","descriptionEn":"The Truck Bar location serves wood-fired pizza and pasta.","descriptionEs":"El local Truck Bar sirve pizzas al horno de leña y pastas.","sourceUrl":"https://squarepegpizzeria.com/locations/berlin-ct/","verifiedOn":"2026-12-28"},
