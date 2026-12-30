@@ -14,6 +14,13 @@ export type VerifiedRestaurant = {
   verifiedOn: string;
 };
 export const verifiedTownRestaurants: Record<string, VerifiedRestaurant[]> = {
+  windsor: [
+    {"name":"Station 1633 Table & Tavern","address":"20 Union Street, Windsor, CT 06095","cuisineEn":"American tavern","cuisineEs":"Taberna estadounidense","descriptionEn":"Tavern serving burgers and main dishes.","descriptionEs":"Taberna con hamburguesas y platos principales.","sourceUrl":"https://www.station1633.com/","verifiedOn":"2026-12-29"},
+    {"name":"Tulsi","address":"216 Broad Street, Windsor, CT 06095","cuisineEn":"Indian","cuisineEs":"Cocina india","descriptionEn":"Indian restaurant offering lunch and dinner.","descriptionEs":"Restaurante indio con almuerzo y cena.","sourceUrl":"https://tulsict.com/contact/","verifiedOn":"2026-12-29"},
+    {"name":"The BOP","address":"150 Broad Street, Suite 300, Windsor, CT 06095","cuisineEn":"Cafe","cuisineEs":"Cafetería","descriptionEn":"Cafe serving breakfast, lunch and coffee.","descriptionEs":"Cafetería con desayunos, almuerzos y café.","sourceUrl":"https://www.thebopcoffee.com/","verifiedOn":"2026-12-29"},
+    {"name":"Tunxis Grill & Pizzeria","address":"3 Tunxis Street, Windsor, CT 06095","cuisineEn":"American and pizza","cuisineEs":"Cocina estadounidense y pizza","descriptionEn":"Restaurant offering pizza, pasta and sandwiches.","descriptionEs":"Restaurante con pizzas, pastas y sándwiches.","sourceUrl":"https://www.tunxisgrill.com/","verifiedOn":"2026-12-29"},
+    {"name":"Dom's Broad St Eatery","address":"330 Broad Street, Windsor, CT 06095","cuisineEn":"Breakfast and lunch","cuisineEs":"Desayuno y almuerzo","descriptionEn":"Restaurant serving breakfast and lunch classics.","descriptionEs":"Restaurante con platos clásicos de desayuno y almuerzo.","sourceUrl":"https://domsbroadsteatery.com/","verifiedOn":"2026-12-29"}
+  ],
   "windsor-locks": [
     {"name":"Skyline Restaurant & Banquet","address":"106 Ella Grasso Turnpike, Windsor Locks, CT 06096","cuisineEn":"Italian steakhouse","cuisineEs":"Asador italiano","descriptionEn":"Restaurant serving steaks and Italian dishes.","descriptionEs":"Restaurante con cortes de carne y platos italianos.","sourceUrl":"https://skylinerestaurantct.com/","verifiedOn":"2026-12-29"},
     {"name":"White Lotus Thai & Pho","address":"73 Old County Road, Suite A1, Windsor Locks, CT 06096","cuisineEn":"Thai and pho","cuisineEs":"Cocina tailandesa y pho","descriptionEn":"Menu includes Thai curries, fried rice and pho.","descriptionEs":"El menú incluye curris tailandeses, arroz frito y pho.","sourceUrl":"https://whitelotusthaict.com/","verifiedOn":"2026-12-29"},
