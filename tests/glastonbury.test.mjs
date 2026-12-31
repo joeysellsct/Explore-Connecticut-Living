@@ -56,8 +56,10 @@ test('Glastonbury official links and photographs have bilingual labels and licen
   for (const part of ['property-assessment', 'town-clerk/land-records', 'building-inspection-zoning', 'facilitydirectory/112/180']) {
     assert.ok(links.includes(part), part);
   }
-  assert.equal(links.split('"url":').length - 1, 11);
-  assert.equal(links.split('"es":').length - 1, 11);
+  assert.equal(links.split('"url":').length - 1, 13);
+  assert.equal(links.split('"es":').length - 1, 13);
+  assert.ok(links.includes("https://themdc.com/drinking-water/"));
+  assert.ok(links.includes("https://thecleanwaterproject.com/about-project/faqs"));
   const photos = entry('lib/town-photography.ts', 'glastonbury');
   assert.equal(photos.split('"file":').length - 1, 2);
   assert.equal(photos.split('"titleEs":').length - 1, 2);
