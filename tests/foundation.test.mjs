@@ -202,7 +202,11 @@ test('Farmington bilingual guide and official dining sources',()=>{
  for(const name of ['Fork & Fire','Butchers & Bakers','Piccolo Arancio','Naples Pizza','Bamboo Asian Cuisine'])
   assert.ok(match[1].includes(name),name);
  const links=townOfficialLinks.farmington;
- assertResources(links, 6);
+ assertResources(links, 7);
+ const water = links.find(link=>link.url === 'https://themdc.com/drinking-water/');
+ assert.ok(water, 'MDC drinking-water source retained');
+ assert.match(water.en, /parts of town; confirm service for the exact property/);
+ assert.match(water.es, /algunas zonas del municipio; confirma el servicio para la propiedad específica/);
  assert.ok(links.some(link=>/farmington-ct\.org\/departments\/town-clerk\/land-records/.test(link.url)));
 });
 
