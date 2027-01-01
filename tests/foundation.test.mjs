@@ -274,7 +274,15 @@ test('Canton has sourced bilingual town, restaurant and municipal guides',()=>{
  assert.equal((dining[1].match(/"rating":/g)||[]).length,0,'No invented restaurant ratings');
  for(const name of ['LaSalle Market & Deli','Crown & Hammer Restaurant & Pub','Mercato Italian Kitchen & Bar','American Flatbread','Saybrook Fish House'])assert.ok(dining[1].includes(name),name);
  const links=townOfficialLinks.canton;
- assertResources(links, 11);
+ assertResources(links, 12);
+ const utility=links.find(link=>link.url.includes('utility-by-town.pdf') && link.url.endsWith('#page=23'));
+ assert.ok(utility,'Canton CTDOT utility source exists');
+ for(const provider of ['Eversource','Connecticut Natural Gas','Connecticut Water']) {
+  assert.ok(utility.en.includes(provider),provider+' English utility guidance');
+  assert.ok(utility.es.includes(provider),provider+' Spanish utility guidance');
+ }
+ assert.match(utility.en,/exact property/);
+ assert.match(utility.es,/dirección exacta/);
  assert.ok(links.some(link=>/townofcantonct\.gov\/756\/Building-Department/.test(link.url)));
  const picks=read('lib/town-restaurants.ts').split('export const joeyTopPicks')[1]||'';
  assert.doesNotMatch(picks,/^\s*'canton':/m,'Canton must not appear among Joey personal picks');
